@@ -159,7 +159,7 @@ export function ProposalView({
                 </div>
               </div>
               <div className="mt-4 text-[11px] text-[#9B9890]">
-                Valores netos en CLP + IVA. Crecimiento incremental sin perder datos ni rehacer el sistema.
+                Valores finales en CLP (transferencia bancaria o boleta de honorarios). Crecimiento incremental sin perder datos ni rehacer el sistema.
               </div>
             </div>
           </div>
@@ -287,7 +287,7 @@ export function ProposalView({
                     <span className="font-mono-num text-3xl sm:text-4xl font-bold text-white">
                       {clp(plan.priceClp)}
                     </span>
-                    <span className="text-xs text-[#9B9890]">+ IVA</span>
+                    <span className="text-xs text-[#9B9890]">CLP</span>
                   </div>
                   <div className="mt-1.5 text-xs text-[#C86D3B] font-medium">
                     {plan.upgradeText}
@@ -296,7 +296,7 @@ export function ProposalView({
                     Hosting incluido (Netlify + Supabase) · Garantía 6 meses
                   </div>
                   <div className="mt-0.5 text-[11px] text-[#A9A69E]">
-                    Soporte opcional desde el mes 7: {clp(plan.supportMonthlyClp)} + IVA / mes
+                    Soporte opcional desde el mes 7: {clp(plan.supportMonthlyClp)} / mes
                   </div>
                 </div>
 
@@ -529,7 +529,7 @@ export function ProposalView({
               6 meses de garantía incluidos
             </h3>
             <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
-              Cobertura técnica sin costo durante los primeros 6 meses. A partir del mes 7, soporte opcional por <strong className="text-white font-mono-num">$45.000 + IVA / mes</strong>.
+              Cobertura técnica sin costo durante los primeros 6 meses. A partir del mes 7, soporte opcional por <strong className="text-white font-mono-num">$45.000 / mes</strong>.
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-[#181B1F] p-5">

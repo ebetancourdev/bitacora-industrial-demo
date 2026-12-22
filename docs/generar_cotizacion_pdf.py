@@ -3,10 +3,10 @@
 Generador oficial de Cotización Comercial PDF — Bitácora Industrial
 Motor: Python ReportLab (Platypus + Canvas vectorial A4, 3 páginas exactas).
 Incluye 4 opciones incrementales:
-  - Opción 1  · Base Operativa           ($650.000 + IVA)
-  - Opción 1B · Base Multi-Empresa       ($800.000 + IVA)
-  - Opción 2  · Multi-Empresa + Terreno  ($1.250.000 + IVA)
-  - Opción 3  · Suite Inteligente IA     ($1.850.000 + IVA) ★ RECOMENDADA
+  - Opción 1  · Base Operativa           ($650.000 CLP)
+  - Opción 1B · Base Multi-Empresa       ($800.000 CLP)
+  - Opción 2  · Multi-Empresa + Terreno  ($1.250.000 CLP)
+  - Opción 3  · Suite Inteligente IA     ($1.850.000 CLP) ★ RECOMENDADA
 Salidas:
   - <repo>/Cotizacion-Bitacora-Industrial.pdf
   - <repo>/web/public/Cotizacion-Bitacora-Industrial.pdf
@@ -138,7 +138,7 @@ def _draw_footer(canvas, page_num: int, total_pages: int = 3):
     canvas.drawString(
         MARGIN_X,
         20.5,
-        f"Bitácora Industrial  |  Propuesta Comercial {FOLIO}  |  Valores en CLP netos más IVA",
+        f"Bitácora Industrial  |  Propuesta Comercial {FOLIO}  |  Valores finales en CLP · Transferencia o boleta de honorarios",
     )
     canvas.setFont("Consolas", 7.1)
     canvas.setFillColor(C_SLATE)
@@ -198,7 +198,7 @@ def draw_cover_page(canvas, doc):
         ("FOLIO", FOLIO),
         ("EMISIÓN", DATE_STR),
         ("VIGENCIA", VALIDITY_STR),
-        ("MONEDA", "CLP (+ IVA 19%)"),
+        ("MONEDA", "CLP (Valores finales)"),
     ]
     ry = meta_y + meta_h - 15.5
     for label, val in rows:
@@ -448,7 +448,7 @@ def build_option_card(
     price_band = Table(
         [[
             Paragraph(
-                f"{price}<br/><font name='SegoeUI' size='6.0' color='{(C_DARK_MUTED if dark else C_MUTED).hexval()}'>CLP netos + IVA · pago único</font>",
+                f"{price}<br/><font name='SegoeUI' size='6.0' color='{(C_DARK_MUTED if dark else C_MUTED).hexval()}'>CLP · pago único final</font>",
                 ParagraphStyle(
                     "pbp",
                     fontName="Consolas-Bold",
@@ -541,7 +541,7 @@ def build_option_card(
         rows.append([Spacer(1, 2.0)])
 
     rows.append([Paragraph(
-        "Garantía 6 meses ($0)  ·  Hosting $0/mes  ·  Soporte mes 7: <b>$45.000 + IVA/mes</b>",
+        "Garantía 6 meses ($0)  ·  Hosting $0/mes  ·  Soporte mes 7: <b>$45.000/mes</b>",
         ParagraphStyle(
             "cf",
             fontName="SegoeUI",
@@ -642,7 +642,7 @@ def build_page_1() -> list:
         scope_tag="Hasta 3 empresas",
         pill_text="INICIO MULTI-EMPRESA",
         payment_line="<b>50% inicio:</b> $400.000  |  <b>50% entrega:</b> $400.000",
-        upgrade_line="Upgrade desde Opción 1: +$150.000 + IVA",
+        upgrade_line="Upgrade desde Opción 1: +$150.000",
         includes_heading="TODO LO DE OPCIÓN 1, MÁS:",
         features=[
             "<b>Hasta 3 empresas</b> aisladas por RUT con seguridad RLS.",
@@ -662,7 +662,7 @@ def build_page_1() -> list:
         timeline="6 semanas",
         scope_tag="Hasta 3 empresas",
         payment_line="<b>50% inicio:</b> $625.000  |  <b>50% entrega:</b> $625.000",
-        upgrade_line="Upgrade desde Opción 1B: +$450.000 + IVA",
+        upgrade_line="Upgrade desde Opción 1B: +$450.000",
         includes_heading="TODO LO DE OPCIÓN 1B, MÁS:",
         features=[
             "Roles granulares por empresa (Gerencia, Coord., Admin., Técnico).",
@@ -683,7 +683,7 @@ def build_page_1() -> list:
         scope_tag="Hasta 6 emp. + IA",
         pill_text="RECOMENDADA",
         payment_line="<b>50% inicio:</b> $925.000  |  <b>50% entrega:</b> $925.000",
-        upgrade_line="Upgrade desde Opción 2: +$600.000 + IVA",
+        upgrade_line="Upgrade desde Opción 2: +$600.000",
         includes_heading="TODO LO DE OPCIONES 1, 1B Y 2, MÁS:",
         features=[
             "<b>Hasta 6 empresas</b> en Holding con EERR consolidado.",
@@ -736,7 +736,7 @@ def build_page_1() -> list:
             pillar(
                 "GARANTÍA Y SOPORTE",
                 "6 meses $0",
-                "Garantía total incluida por 6 meses. Desde el mes 7: soporte opcional $45.000 + IVA/mes.",
+                "Garantía total incluida por 6 meses. Desde el mes 7: soporte opcional $45.000/mes.",
                 C_NAVY,
             ),
             "",
@@ -762,9 +762,9 @@ def build_page_1() -> list:
     note_tbl = Table(
         [[Paragraph(
             "<b>¿Cómo decidir?</b> Si quieres partir con tus empresas separadas al menor costo inicial, "
-            "la <b>Opción 1B ($800.000 + IVA)</b> incluye toda la operación base más multi-empresa y Vista Holding. "
+            "la <b>Opción 1B ($800.000)</b> incluye toda la operación base más multi-empresa y Vista Holding. "
             "Si buscas máximo retorno desde el primer mes eliminando digitación manual y fugas de margen, "
-            "la <b>Opción 3 · Suite Inteligente IA ($1.850.000 + IVA)</b> se paga sola en menos de 2 meses.",
+            "la <b>Opción 3 · Suite Inteligente IA ($1.850.000)</b> se paga sola en menos de 2 meses.",
             ParagraphStyle("note1", fontName="SegoeUI", fontSize=7.0, leading=10.0, textColor=C_SLATE),
         )]],
         colWidths=[CONTENT_W],
@@ -818,10 +818,10 @@ def build_page_2() -> list:
     data = [
         [
             Paragraph("MÓDULO / CAPACIDAD", S["th_left"]),
-            Paragraph("OP. 1 · BASE<br/><font size='5.9' color='#CBD5E1'>$650.000 + IVA</font>", S["th_center"]),
-            Paragraph("OP. 1B · MULTI<br/><font size='5.9' color='#B8DFCE'>$800.000 + IVA</font>", S["th_center"]),
-            Paragraph("OP. 2 · TERRENO<br/><font size='5.9' color='#CBD5E1'>$1.250.000 + IVA</font>", S["th_center"]),
-            Paragraph("OP. 3 · SUITE IA<br/><font size='5.9' color='#F7C6A8'>$1.850.000 + IVA</font>", S["th_center"]),
+            Paragraph("OP. 1 · BASE<br/><font size='5.9' color='#CBD5E1'>$650.000 CLP</font>", S["th_center"]),
+            Paragraph("OP. 1B · MULTI<br/><font size='5.9' color='#B8DFCE'>$800.000 CLP</font>", S["th_center"]),
+            Paragraph("OP. 2 · TERRENO<br/><font size='5.9' color='#CBD5E1'>$1.250.000 CLP</font>", S["th_center"]),
+            Paragraph("OP. 3 · SUITE IA<br/><font size='5.9' color='#F7C6A8'>$1.850.000 CLP</font>", S["th_center"]),
         ],
         [
             Paragraph("<b>Empresas incluidas (por RUT)</b>", S["td_left"]),
@@ -1137,7 +1137,7 @@ def build_page_3() -> list:
                     "Soporte Opcional (Mes 7+)",
                     "$45.000/MES",
                     "Finalizada la garantía de 6 meses, puedes contratar de forma opcional un plan de soporte "
-                    "continuo con tarifa plana de <b>$45.000 + IVA/mes</b> para cualquiera de las 4 opciones "
+                    "continuo con tarifa plana de <b>$45.000/mes</b> para cualquiera de las 4 opciones "
                     "(atención prioritaria, monitoreo y ajustes menores).",
                     C_COPPER,
                 ),
@@ -1147,7 +1147,7 @@ def build_page_3() -> list:
                     "Escalabilidad Incremental",
                     "SOLO DIF.",
                     "Puedes subir de nivel pagando solo la diferencia: <b>1 → 1B (+$150.000)</b>, "
-                    "<b>1B → 2 (+$450.000)</b> o <b>2 → 3 (+$600.000)</b> + IVA, preservando el 100% "
+                    "<b>1B → 2 (+$450.000)</b> o <b>2 → 3 (+$600.000)</b>, preservando el 100% "
                     "de tus clientes, activos, historial y documentos.",
                     C_GRAPHITE,
                 ),
@@ -1180,7 +1180,7 @@ def build_page_3() -> list:
     pay_data = [
         [
             Paragraph("OPCIÓN", S["th_left"]),
-            Paragraph("VALOR NETO", S["th_right"]),
+            Paragraph("VALOR TOTAL", S["th_right"]),
             Paragraph("50% ADELANTO", S["th_right"]),
             Paragraph("50% ENTREGA", S["th_right"]),
             Paragraph("PLAZO", S["th_center"]),
@@ -1241,9 +1241,9 @@ def build_page_3() -> list:
     story.append(pay_table)
     story.append(Spacer(1, 6.5))
     story.append(Paragraph(
-        "• Todos los montos están expresados en pesos chilenos (CLP) netos más IVA (19%). "
+        "• Todos los montos son valores finales en pesos chilenos (CLP), pagaderos vía transferencia bancaria o boleta de honorarios. "
         "• El adelanto del 50% habilita el inicio del desarrollo y la configuración del entorno online. "
-        "• El 50% final se factura contra entrega operativa y puesta en marcha en producción. "
+        "• El 50% final se abona contra entrega operativa y puesta en marcha en producción. "
         "• Vigencia de la cotización: 30 días corridos desde su emisión.",
         ParagraphStyle("notes3", fontName="SegoeUI", fontSize=6.85, leading=9.9, textColor=C_SLATE),
     ))
@@ -1328,12 +1328,12 @@ def build_page_3() -> list:
     cb_grid = Table(
         [
             [
-                checkbox_opt("Opción 1 · Base Operativa  ($650.000 + IVA)", width_lbl=cb_inner * 0.46),
-                checkbox_opt("Opción 1B · Base Multi-Empresa  ($800.000 + IVA)", color_hex="#1A7F5A", bold=True, width_lbl=cb_inner * 0.46),
+                checkbox_opt("Opción 1 · Base Operativa  ($650.000)", width_lbl=cb_inner * 0.46),
+                checkbox_opt("Opción 1B · Base Multi-Empresa  ($800.000)", color_hex="#1A7F5A", bold=True, width_lbl=cb_inner * 0.46),
             ],
             [
-                checkbox_opt("Opción 2 · Multi + Terreno  ($1.250.000 + IVA)", width_lbl=cb_inner * 0.46),
-                checkbox_opt("Opción 3 · Suite IA  ($1.850.000 + IVA)", color_hex="#B85A28", bold=True, width_lbl=cb_inner * 0.46),
+                checkbox_opt("Opción 2 · Multi + Terreno  ($1.250.000)", width_lbl=cb_inner * 0.46),
+                checkbox_opt("Opción 3 · Suite IA  ($1.850.000)", color_hex="#B85A28", bold=True, width_lbl=cb_inner * 0.46),
             ],
         ],
         colWidths=[cb_inner * 0.50, cb_inner * 0.50],

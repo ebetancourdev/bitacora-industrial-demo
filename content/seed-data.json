@@ -1136,7 +1136,7 @@
       "tagline": "Toda la operación base más gestión multi-empresa (hasta 3 razones sociales) y Vista Holding.",
       "priceClp": 800000,
       "timeline": "4–5 semanas",
-      "upgradeText": "Upgrade desde Plan 1: +$150.000 + IVA",
+      "upgradeText": "Upgrade desde Plan 1: +$150.000",
       "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
@@ -1154,7 +1154,7 @@
       "tagline": "Opera varias razones sociales y coordina cuadrillas y clientes desde un solo lugar.",
       "priceClp": 1250000,
       "timeline": "6 semanas",
-      "upgradeText": "Upgrade desde Plan 1B: +$450.000 + IVA",
+      "upgradeText": "Upgrade desde Plan 1B: +$450.000",
       "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
@@ -1172,7 +1172,7 @@
       "tagline": "Elimina la digitación manual de facturas y protege tu margen en tiempo real.",
       "priceClp": 1850000,
       "timeline": "8 semanas",
-      "upgradeText": "Upgrade desde Plan 2: +$600.000 + IVA",
+      "upgradeText": "Upgrade desde Plan 2: +$600.000",
       "supportMonthlyClp": 45000,
       "recommended": true,
       "features": [
