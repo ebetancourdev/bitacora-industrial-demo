@@ -1,0 +1,19 @@
+# Dependencies & builds
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+
+# Netlify local state (MUST NOT be committed)
+.netlify/
+web/.netlify/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Internal raw conversation draft (keep local only)
+chat-Software Mantenimiento Industrial.txt
