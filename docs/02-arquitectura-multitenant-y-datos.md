@@ -13,8 +13,7 @@
 | **Autenticación y Roles** | Supabase Auth + `tenant_memberships` | Un mismo usuario dueño puede alternar entre empresas o entrar en Vista Holding; un técnico solo ve sus OT. |
 | **Almacenamiento Privado** | Supabase Storage + URLs firmadas | Respaldo de fotos de facturas/boletas, evidencia antes/después, firmas digitales e informes PDF. |
 | **Automatización y Tiempo Real** | `pg_cron` + Edge Functions + Supabase Realtime | Generación automática de OTs preventivas, alertas de margen/SLA, snapshot mensual y despacho en vivo. |
-| **Capa de Inteligencia Artificial** | Gemini Vision / LLM API vía Edge Function segura | Extracción OCR estructurada (JSON) de facturas/boletas, detección de desviaciones y proyecciones de falla. |
-| **Alcance Excluido** | — | No se contempla **Finanzas Pro** ni integraciones con aplicaciones externas de terceros (conciliación bancaria Fintoc, WhatsApp, emisión DTE/APIs tributarias externas). El sistema exporta CSV/Excel limpio para el contador. |
+| **Capa de Inteligencia Artificial** | Gemini Vision / LLM API vía Edge Function segura | Extracción OCR estructurada (JSON) de facturas/boletas y detección de desviaciones de presupuesto/margen. |
 
 ---
 

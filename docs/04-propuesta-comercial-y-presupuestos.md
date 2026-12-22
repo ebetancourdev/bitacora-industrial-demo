@@ -25,7 +25,7 @@ Las empresas de mantenimiento industrial pierden rentabilidad en tres fugas sile
 | **Inversión única de desarrollo** | **$750.000 + IVA** | **$1.250.000 + IVA** | **$1.850.000 + IVA** |
 | **Plazo estimado de entrega** | 4 semanas | 6 semanas | 8 semanas |
 | **Costo de upgrade incremental** | Plan inicial | **+$550.000 + IVA** desde Plan 1 | **+$650.000 + IVA** desde Plan 2 |
-| **Empresas (Multi-Tenant)** | 1 empresa activa *(núcleo listo para crecer)* | Hasta 3 empresas + **Vista Consolidada Holding** | **Empresas ilimitadas** + Consolidación Holding |
+| **Empresas (Multi-Tenant)** | 1 empresa activa *(núcleo listo para crecer)* | Hasta 3 empresas + **Vista Consolidada Holding** | **Hasta 6 empresas** + Consolidación Holding |
 | **Aislamiento RLS y roles por empresa** | Básico (oficina + admin) | Completo (Gerencia, Coord., Admin., Técnico, Cliente) | Completo + auditoría avanzada |
 | **Maestros, activos y bitácora por edificio** | Incluido | Incluido | Incluido |
 | **Historial completo de visitas realizadas** *(detalle, checklist, horarios, firma e informe PDF)* | **Incluido** | **Incluido** | **Incluido** |
@@ -75,12 +75,10 @@ Pensado para dueños con **dos o más empresas** y cuadrillas en terreno que nec
 
 ### Plan 3 · Suite Inteligente IA — `$1.850.000 CLP + IVA` ★ Recomendado
 La plataforma completa que automatiza la captura de facturas y protege tu margen en tiempo real.
-- Todo el Plan 1 y Plan 2, con **empresas ilimitadas en el Holding**.
+- Todo el Plan 1 y Plan 2, con **hasta 6 empresas en el Holding**.
 - **Escáner OCR de Facturas y Boletas con IA:** fotografía una factura desde oficina o terreno y la plataforma extrae RUT, folio, ítems, neto, IVA y total, imputándola a la OT correspondiente en segundos.
 - **Centinela IA de Presupuestos y Márgenes:** detecta en tiempo real cuando una intervención se está comiendo el margen o supera el presupuesto antes de cerrar, explica la causa y sugiere el monto exacto de adicional a cotizar.
 - Cierre contable mensual congelado, auditoría de acciones sensibles y exportación limpia CSV/Excel para contabilidad.
-
-> **Exclusiones explícitas de alcance:** Esta primera propuesta se concentra en el corazón operativo, documental, financiero por intervención y automatización IA práctica (OCR y alertas de margen). **No incluye proyección predictiva de fallas, módulos de Finanzas Pro** (contabilidad tributaria completa o flujo de caja bancario avanzado) **ni integraciones con aplicaciones externas de terceros** (como Fintoc, WhatsApp u otras APIs bancarias/mensajería). Todos los módulos mostrados en la demo se entregan productivos dentro de sus respectivos planes, sin postergar funcionalidades clave a fases indefinidas.
 
 ---
 

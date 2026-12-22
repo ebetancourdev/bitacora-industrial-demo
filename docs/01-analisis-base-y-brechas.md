@@ -55,8 +55,6 @@ La revisión del prototipo v0.1 y los nuevos requerimientos del cliente revelan 
   1. **Escáner OCR de Facturas y Boletas con IA:** Permite subir una foto o PDF de una factura/boleta y extraer automáticamente RUT proveedor, folio, fecha, ítems, neto, IVA y total, imputándola directo a la OT correspondiente.
   2. **Centinela IA de Presupuestos y Márgenes Bajos:** Monitorea desviaciones en tiempo real antes de cerrar la OT, explica la causa del sobrecosto y habilita en 1 clic la emisión de un **Presupuesto Adicional**.
 
-> *Nota de alcance:* La **proyección predictiva de fallas** queda fuera de esta primera versión para garantizar entregas medibles, confiables y de retorno inmediato.
-
 ### Brecha 4 · Dirección Visual y Experiencia Editorial (`editorial-product-studio`)
 - **Situación v0.1:** Un archivo HTML monolítico de 2.011 líneas con estética SaaS genérica azul/navy y sin separación entre la presentación comercial ejecutiva y la herramienta operativa.
 - **Solución implementada en Bitácora v2:** Arquitectura modular React + TypeScript + Vite con sistema dual-theme:
@@ -70,10 +68,10 @@ La revisión del prototipo v0.1 y los nuevos requerimientos del cliente revelan 
 
 | Dimensión | Base v0.1 (Chat previo) | Bitácora v2 (Propuesta + Demo) |
 |---|---|---|
-| Modelo de negocio | 1 empresa única | **Multi-tenant real (Holding + N empresas con RUT propio)** |
+| Modelo de negocio | 1 empresa única | **Multi-tenant real (Holding + hasta 6 empresas con RUT propio)** |
 | Consolidación OT | Costeo básico sin documentos | **P&L unitario completo: presupuesto vs. real + facturas compra/venta + beneficio** |
 | Trazabilidad de visitas | Sin vista consolidada de visitas cerradas | **Historial de Visitas con diagnóstico, checklist, horarios, firma e informe PDF** |
-| Módulos propuestos | Etiquetas artificiales de "Fase 2" | **Todo módulo presentado en la propuesta se entrega dentro de los 3 planes** *(se excluyen Finanzas Pro e integraciones externas como Fintoc o WhatsApp)* |
+| Módulos propuestos | Etiquetas artificiales de "Fase 2" | **Todo módulo presentado en la propuesta se entrega dentro de los 3 planes** |
 | Carga de facturas | 100% manual | **Escáner OCR con IA desde imagen/foto + validación humana** |
 | Alertas de margen | Ninguna (reactivo a fin de mes) | **Centinela IA en tiempo real + flujo de adicional** |
 | Mantenimiento | Preventivo por calendario fijo | **Preventivo y correctivo con Agenda Drag & Drop e Inventario desde Plan Base** |

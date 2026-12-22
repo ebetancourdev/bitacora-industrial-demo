@@ -205,7 +205,7 @@ export function FinanceView({
         </div>
 
         <p className="text-[11px] text-[#6D6A63] border-t border-[#ECE7DC] pt-4">
-          Nota: Bitácora entrega consolidación operacional y financiera por intervención con exportación CSV/Excel limpia para tu contador. No sustituye contabilidad tributaria formal ni incluye integraciones bancarias externas.
+          Exportación CSV/Excel limpia lista para tu contador.
         </p>
       </article>
     </div>

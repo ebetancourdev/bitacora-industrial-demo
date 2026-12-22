@@ -305,12 +305,7 @@ export function ProposalView({
           ))}
         </div>
 
-        <div className="mt-8 rounded-xl border border-white/10 bg-[#181B1F]/70 p-4 flex items-start gap-3 text-xs text-[#A9A69E]">
-          <ShieldCheck className="w-4 h-4 text-[#27A876] flex-none mt-0.5" />
-          <div>
-            <strong className="text-[#F5F2EB]">Alcance transparente:</strong> Todos los módulos presentados en esta propuesta y en la demo (incluidos Agenda Drag &amp; Drop, Inventario, Historial de Visitas, Portal Cliente, App Terreno e Inteligencia Artificial OCR/Márgenes) se entregan completos según el plan elegido. <span className="text-[#D4CFC5]">No se incluyen proyección predictiva de fallas, módulos de Finanzas Pro ni integraciones externas de terceros (como Fintoc o WhatsApp)</span>, manteniendo el foco en la rentabilidad operativa y la exportación CSV limpia para tu contador.
-          </div>
-        </div>
+        <div className="mt-8" />
       </section>
 
       {/* Interactive ROI Calculator */}
@@ -460,7 +455,7 @@ export function ProposalView({
             </thead>
             <tbody className="divide-y divide-white/8 text-[13px]">
               {[
-                ['Empresas activas (Multi-Tenant)', '1 empresa', 'Hasta 3 + Holding', 'Ilimitadas + Holding'],
+                ['Empresas activas (Multi-Tenant)', '1 empresa', 'Hasta 3 + Holding', 'Hasta 6 + Holding'],
                 ['Maestros, activos y bitácora por edificio', '✓', '✓', '✓'],
                 ['Historial completo de visitas e informe PDF', '✓', '✓', '✓'],
                 ['Consolidación de gastos, facturas y beneficio por OT', '✓ Manual', '✓ Multi-empresa', '✓ + Alertas IA'],
