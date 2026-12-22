@@ -122,7 +122,6 @@ export default function App() {
             <ClientPortalView
               db={s.db}
               activeTenantId={s.activeTenantId}
-              onOpenOt={(id) => s.setSelectedOtId(id)}
               onCreatePortalRequest={s.createPortalRequest}
             />
           )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import type { DerivedOtStatus, OtPriority, OtType, SupplierDocType } from '../types/domain';
 import type { ClientInvoiceStatus } from '../utils/format';
@@ -165,9 +166,9 @@ export function ModalShell({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E1012]/65 backdrop-blur-xs animate-fade no-print"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0E1012]/65 backdrop-blur-xs animate-fade no-print"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -211,6 +212,7 @@ export function ModalShell({
         </div>
         <div className="overflow-y-auto scroll-thin flex-1">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
