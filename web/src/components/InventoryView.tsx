@@ -1,17 +1,20 @@
 import React, { useMemo, useState } from 'react';
 import { Package, Search } from 'lucide-react';
-import type { Database } from '../types/domain';
+import type { Database, UserRole } from '../types/domain';
 import { clp } from '../utils/format';
 import { KpiCard, TenantBadge } from './ui';
 
 export function InventoryView({
   db,
   activeTenantId,
+  activeRole = 'jefatura',
 }: {
   db: Database;
   activeTenantId: string;
+  activeRole?: UserRole;
 }) {
   const isHolding = activeTenantId === 'holding';
+  const isTech = activeRole === 'tecnico';
   const [query, setQuery] = useState('');
 
   const items = useMemo(() => {
@@ -45,7 +48,11 @@ export function InventoryView({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <KpiCard label="Valorizado en stock" value={clp(totalValue)} sub={`${items.length} SKU activos`} accent="#1E334A" />
+        {isTech ? (
+          <KpiCard label="Ítems disponibles" value={String(items.length)} sub="Bodega y camionetas" accent="#1E334A" />
+        ) : (
+          <KpiCard label="Valorizado en stock" value={clp(totalValue)} sub={`${items.length} SKU activos`} accent="#1E334A" />
+        )}
         <KpiCard label="Bajo stock mínimo" value={String(lowCount)} sub="Requieren reposición" accent={lowCount > 0 ? '#C43E3E' : '#1A7F5A'} />
         <KpiCard label="Ubicaciones" value={String(new Set(items.map((i) => i.location)).size)} sub="Bodegas y vehículos" accent="#2A5C8F" />
       </div>
@@ -69,8 +76,8 @@ export function InventoryView({
               <th className="py-3 px-3">Ubicación</th>
               <th className="py-3 px-3 text-right">Stock</th>
               <th className="py-3 px-3 text-right">Mín.</th>
-              <th className="py-3 px-3 text-right">Costo unit.</th>
-              <th className="py-3 px-3 text-right">Valorizado</th>
+              {!isTech && <th className="py-3 px-3 text-right">Costo unit.</th>}
+              {!isTech && <th className="py-3 px-3 text-right">Valorizado</th>}
               <th className="py-3 px-4 text-center">Estado</th>
             </tr>
           </thead>
@@ -95,10 +102,12 @@ export function InventoryView({
                   <td className="py-3 px-3 text-xs">{item.location}</td>
                   <td className="py-3 px-3 text-right font-mono-num font-bold">{item.stock}</td>
                   <td className="py-3 px-3 text-right font-mono-num text-[#6D6A63]">{item.min}</td>
-                  <td className="py-3 px-3 text-right font-mono-num">{clp(item.unitCost)}</td>
-                  <td className="py-3 px-3 text-right font-mono-num font-semibold">
-                    {clp(item.stock * item.unitCost)}
-                  </td>
+                  {!isTech && <td className="py-3 px-3 text-right font-mono-num">{clp(item.unitCost)}</td>}
+                  {!isTech && (
+                    <td className="py-3 px-3 text-right font-mono-num font-semibold">
+                      {clp(item.stock * item.unitCost)}
+                    </td>
+                  )}
                   <td className="py-3 px-4 text-center">
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[10.5px] font-bold ${

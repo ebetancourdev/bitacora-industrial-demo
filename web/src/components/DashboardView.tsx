@@ -38,7 +38,7 @@ export function DashboardView({
   onOpenOt: (id: string) => void;
   onOpenOcr: () => void;
 }) {
-  const isAiPlan = previewPlan === 'ia';
+  const isAiPlan = previewPlan === 'full';
   const isHolding = activeTenantId === 'holding';
   const activeTenant = db.tenants.find((t) => t.id === activeTenantId);
 

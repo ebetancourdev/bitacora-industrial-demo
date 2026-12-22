@@ -1,4 +1,5 @@
-export type PlanId = 'base' | 'base-multi' | 'multi' | 'ia';
+export type PlanId = 'base' | 'full';
+export type UserRole = 'jefatura' | 'finanzas' | 'tecnico';
 export type AppMode = 'propuesta' | 'app';
 export type AppView =
   | 'resumen'
@@ -11,7 +12,9 @@ export type AppView =
   | 'finanzas'
   | 'inventario'
   | 'portal'
-  | 'ia';
+  | 'ia'
+  | 'tech-fichas'
+  | 'tech-compras';
 
 export type OtType = 'preventiva' | 'correctiva';
 export type OtPriority = 'P1' | 'P2' | 'P3' | 'P4';
@@ -19,9 +22,60 @@ export type OtStatus = 'programada' | 'en-curso' | 'en-espera' | 'cerrada';
 export type DerivedOtStatus = OtStatus | 'vencida';
 export type ChecklistState = 'ok' | 'fail' | 'na' | null;
 
+export type ClientCategory = 'condominio' | 'mercado_publico';
+export type AssetCategory = 'bomba' | 'valvula' | 'tablero' | 'caldera' | 'clima' | 'otro';
+export type ActorRole = 'jefatura' | 'admin' | 'tecnico';
+
+export type CorrectiveStage =
+  | 'detectada'
+  | 'cotizada'
+  | 'aprobada'
+  | 'en_ejecucion'
+  | 'terminada'
+  | 'pendiente_facturar'
+  | 'facturada'
+  | 'pagada';
+
+export type PaymentModality = 'contado' | 'credito';
+
 export interface ChecklistItem {
   label: string;
   st: ChecklistState;
+}
+
+export interface WorkPlanStep {
+  id: string;
+  text: string;
+  done: boolean;
+  createdByRole: ActorRole;
+  notes?: string;
+}
+
+export interface TechParameterReading {
+  id: string;
+  param: string;
+  value: string;
+  unit?: string;
+  expectedRange?: string;
+  status: 'ok' | 'alerta' | 'critico';
+}
+
+export interface CorrectiveQuoteMaterial {
+  id: string;
+  name: string;
+  qty: number;
+  unitCost: number;
+}
+
+export interface CorrectiveQuote {
+  id: string;
+  hhEst: number;
+  hhRate: number;
+  materials: CorrectiveQuoteMaterial[];
+  totalNeto: number;
+  createdAt: string;
+  status: 'borrador' | 'enviada' | 'aprobada';
+  notes?: string;
 }
 
 export interface Holding {
@@ -71,6 +125,25 @@ export interface Contract {
   hasta: string;
 }
 
+export interface MercadoPublicoDoc {
+  id: string;
+  name: string;
+  category: 'bases' | 'oferta' | 'anexo' | 'oc' | 'resolucion';
+  uploadedAt: string;
+  sizeLabel?: string;
+}
+
+export interface MercadoPublicoData {
+  idLicitacion: string;
+  organismo: string;
+  montoOferta: number;
+  portalUrl: string;
+  estadoPostulacion: 'en_preparacion' | 'postulada' | 'adjudicada' | 'en_ejecucion' | 'cerrada';
+  fechaPostulacion: string;
+  ordenCompra?: string;
+  documentos: MercadoPublicoDoc[];
+}
+
 export interface Building {
   id: string;
   tenantId: string;
@@ -78,7 +151,18 @@ export interface Building {
   client: string;
   comuna: string;
   type: 'torre' | 'oficina' | 'clinica' | 'planta' | 'bodega' | string;
+  clientCategory: ClientCategory;
+  mercadoPublico?: MercadoPublicoData;
   contract: Contract;
+}
+
+export interface AssetChangeLog {
+  id: string;
+  date: string;
+  description: string;
+  by: string;
+  role: ActorRole;
+  otCode?: string;
 }
 
 export interface Asset {
@@ -87,6 +171,15 @@ export interface Asset {
   buildingId: string;
   name: string;
   system: string;
+  category: AssetCategory;
+  location?: string;
+  brand?: string;
+  model?: string;
+  serialNumber?: string;
+  specs: Record<string, string>;
+  createdBy: string;
+  createdByRole: ActorRole;
+  changeHistory: AssetChangeLog[];
   norma: string;
   criticity: 'Crítica' | 'Alta' | 'Media' | string;
   lastService: string;
@@ -115,6 +208,7 @@ export interface WorkOrder {
   metaMargenPct: number;
   facturada: boolean;
   fotos: number;
+  photoCaptions?: string[];
   checkin: string | null;
   checkout: string | null;
   desc: string;
@@ -125,14 +219,31 @@ export interface WorkOrder {
   cargoReceptor: string | null;
   firmaDataUrl?: string | null;
   checklist: ChecklistItem[];
+  workPlan: WorkPlanStep[];
+  technicalParams: TechParameterReading[];
+  correctiveStage?: CorrectiveStage;
+  originPreventiveOtId?: string;
+  quote?: CorrectiveQuote;
+  billingCutoffMonth?: string;
+  deliveredToSecretary?: boolean;
 }
 
 export type SupplierDocType = 'factura_compra' | 'boleta_terreno' | 'subcontrato';
 
+export interface CreditInstallment {
+  number: number;
+  dueMonth: string; // 'YYYY-MM'
+  amount: number;
+  paid: boolean;
+  paidDate?: string;
+}
+
 export interface SupplierInvoice {
   id: string;
   tenantId: string;
+  buildingId?: string;
   workOrderId: string;
+  purchasedByTechId?: string;
   tipo: SupplierDocType;
   folio: string;
   proveedor: string;
@@ -145,6 +256,11 @@ export interface SupplierInvoice {
   total: number;
   estadoPago: 'pagada' | 'pendiente';
   origen: 'ocr_ia' | 'manual';
+  paymentModality: PaymentModality;
+  creditProvider?: string;
+  installmentsCount?: number;
+  installments?: CreditInstallment[];
+  receiptFileName?: string;
   imageUrl?: string;
 }
 
@@ -219,6 +335,15 @@ export interface PricingPlan {
   features: string[];
 }
 
+export interface PricingAddon {
+  id: string;
+  code: string;
+  name: string;
+  priceClp: number;
+  tagline: string;
+  features: string[];
+}
+
 export interface Database {
   holding: Holding;
   todayIso: string;
@@ -233,6 +358,7 @@ export interface Database {
   inventory: InventoryItem[];
   monthlyHistory: Record<string, MonthlyPoint[]>;
   pricingPlans: PricingPlan[];
+  pricingAddons: PricingAddon[];
 }
 
 export interface OtFinancials {
@@ -254,6 +380,41 @@ export interface OtFinancials {
   causaRiesgo: string;
   docsCompra: SupplierInvoice[];
   facturaVenta: ClientInvoice | null;
+}
+
+export interface CreditRow {
+  invoiceId: string;
+  folio: string;
+  fechaCompra: string;
+  purchaseMonth: string;
+  origin: 'este_mes' | 'mes_anterior';
+  proveedor: string;
+  creditProvider: string;
+  descripcion: string;
+  receiptFileName?: string;
+  techName: string;
+  buildingId?: string;
+  buildingName: string;
+  workOrderId: string;
+  workOrderCode: string;
+  workOrderTitle: string;
+  installmentNumber: number;
+  installmentsCount: number;
+  dueMonth: string;
+  amount: number;
+  paid: boolean;
+  totalCompra: number;
+}
+
+export interface CreditSummary {
+  month: string;
+  rows: CreditRow[];
+  creditoDelMes: number;
+  compradoEsteMes: number;
+  vieneDeAntes: number;
+  pendienteDelMes: number;
+  pagadoDelMes: number;
+  saldoCuotasFuturas: number;
 }
 
 export interface ToastItem {

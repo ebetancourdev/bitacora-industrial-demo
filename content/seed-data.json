@@ -43,88 +43,892 @@
     }
   ],
   "technicians": [
-    { "id": "tech-1", "tenantId": "t-hvac", "name": "Pedro Muñoz", "esp": "Climatización HVAC", "costoHH": 11500, "tarifaHH": 27000, "initials": "PM", "color": "#2A5C8F" },
-    { "id": "tech-2", "tenantId": "t-hvac", "name": "Jorge Salinas", "esp": "Electromecánico", "costoHH": 11800, "tarifaHH": 26500, "initials": "JS", "color": "#1A7F5A" },
-    { "id": "tech-3", "tenantId": "t-hvac", "name": "Marco Díaz", "esp": "Ascensores · Ley 20.296", "costoHH": 12400, "tarifaHH": 29000, "initials": "MD", "color": "#5B6472" },
-    { "id": "tech-4", "tenantId": "t-vapor", "name": "Ana Rojas", "esp": "Calderas · DS 10", "costoHH": 13600, "tarifaHH": 33000, "initials": "AR", "color": "#B85A28" },
-    { "id": "tech-5", "tenantId": "t-vapor", "name": "Luis Herrera", "esp": "Eléctrico · SEC TE1", "costoHH": 12900, "tarifaHH": 30500, "initials": "LH", "color": "#1E334A" },
-    { "id": "tech-6", "tenantId": "t-vapor", "name": "Diego Soto", "esp": "Compresores y frío", "costoHH": 12100, "tarifaHH": 28500, "initials": "DS", "color": "#C67A13" }
+    {
+      "id": "tech-1",
+      "tenantId": "t-hvac",
+      "name": "Pedro Muñoz",
+      "esp": "Climatización HVAC",
+      "costoHH": 11500,
+      "tarifaHH": 27000,
+      "initials": "PM",
+      "color": "#2A5C8F"
+    },
+    {
+      "id": "tech-2",
+      "tenantId": "t-hvac",
+      "name": "Jorge Salinas",
+      "esp": "Electromecánico",
+      "costoHH": 11800,
+      "tarifaHH": 26500,
+      "initials": "JS",
+      "color": "#1A7F5A"
+    },
+    {
+      "id": "tech-3",
+      "tenantId": "t-hvac",
+      "name": "Marco Díaz",
+      "esp": "Ascensores · Ley 20.296",
+      "costoHH": 12400,
+      "tarifaHH": 29000,
+      "initials": "MD",
+      "color": "#5B6472"
+    },
+    {
+      "id": "tech-4",
+      "tenantId": "t-vapor",
+      "name": "Ana Rojas",
+      "esp": "Calderas · DS 10",
+      "costoHH": 13600,
+      "tarifaHH": 33000,
+      "initials": "AR",
+      "color": "#B85A28"
+    },
+    {
+      "id": "tech-5",
+      "tenantId": "t-vapor",
+      "name": "Luis Herrera",
+      "esp": "Eléctrico · SEC TE1",
+      "costoHH": 12900,
+      "tarifaHH": 30500,
+      "initials": "LH",
+      "color": "#1E334A"
+    },
+    {
+      "id": "tech-6",
+      "tenantId": "t-vapor",
+      "name": "Diego Soto",
+      "esp": "Compresores y frío",
+      "costoHH": 12100,
+      "tarifaHH": 28500,
+      "initials": "DS",
+      "color": "#C67A13"
+    }
   ],
   "buildings": [
     {
       "id": "b-1",
       "tenantId": "t-hvac",
-      "name": "Torre Titanium",
-      "client": "Inmobiliaria Aconcagua",
+      "name": "Condominio Parque Titanium",
+      "client": "Comunidad Parque Titanium",
       "comuna": "Providencia, Santiago",
       "type": "torre",
-      "contract": { "montoMensual": 4850000, "visitasMes": 8, "bolsaHoras": 120, "slaP1": "4 h", "slaP2": "24 h", "hasta": "2027-06-30" }
+      "contract": {
+        "montoMensual": 4850000,
+        "visitasMes": 8,
+        "bolsaHoras": 120,
+        "slaP1": "4 h",
+        "slaP2": "24 h",
+        "hasta": "2027-06-30"
+      },
+      "clientCategory": "condominio"
     },
     {
       "id": "b-2",
       "tenantId": "t-hvac",
-      "name": "Corporativo El Golf",
-      "client": "Grupo Financiero Austral",
+      "name": "Condominio Mirador El Golf",
+      "client": "Comunidad Edificio El Golf",
       "comuna": "Las Condes, Santiago",
       "type": "oficina",
-      "contract": { "montoMensual": 3200000, "visitasMes": 6, "bolsaHoras": 90, "slaP1": "4 h", "slaP2": "24 h", "hasta": "2027-08-31" }
+      "contract": {
+        "montoMensual": 3200000,
+        "visitasMes": 6,
+        "bolsaHoras": 90,
+        "slaP1": "4 h",
+        "slaP2": "24 h",
+        "hasta": "2027-08-31"
+      },
+      "clientCategory": "condominio"
     },
     {
       "id": "b-3",
       "tenantId": "t-hvac",
-      "name": "Clínica Santa Elena",
-      "client": "Red Salud Norte",
+      "name": "CESFAM & Clínica Santa Elena (MP)",
+      "client": "Servicio de Salud Metropolitano Norte",
       "comuna": "Independencia, Santiago",
       "type": "clinica",
-      "contract": { "montoMensual": 4100000, "visitasMes": 10, "bolsaHoras": 150, "slaP1": "1 h", "slaP2": "8 h", "hasta": "2027-05-31" }
+      "contract": {
+        "montoMensual": 4100000,
+        "visitasMes": 10,
+        "bolsaHoras": 150,
+        "slaP1": "1 h",
+        "slaP2": "8 h",
+        "hasta": "2027-05-31"
+      },
+      "clientCategory": "mercado_publico",
+      "mercadoPublico": {
+        "idLicitacion": "2148-45-LP26",
+        "organismo": "Servicio de Salud Metropolitano Norte",
+        "montoOferta": 49200000,
+        "portalUrl": "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?qs=2148-45-LP26",
+        "estadoPostulacion": "en_ejecucion",
+        "fechaPostulacion": "2026-04-12",
+        "ordenCompra": "2148-312-SE26",
+        "documentos": [
+          {
+            "id": "mpd-1",
+            "name": "Bases_Administrativas_2148-45-LP26.pdf",
+            "category": "bases",
+            "uploadedAt": "2026-04-02",
+            "sizeLabel": "2.4 MB"
+          },
+          {
+            "id": "mpd-2",
+            "name": "Oferta_Economica_Firmada.pdf",
+            "category": "oferta",
+            "uploadedAt": "2026-04-12",
+            "sizeLabel": "1.1 MB"
+          },
+          {
+            "id": "mpd-3",
+            "name": "Orden_de_Compra_2148-312-SE26.pdf",
+            "category": "oc",
+            "uploadedAt": "2026-05-03",
+            "sizeLabel": "480 KB"
+          }
+        ]
+      }
     },
     {
       "id": "b-4",
       "tenantId": "t-vapor",
-      "name": "Planta Quilicura",
-      "client": "Alimentos del Maipo S.A.",
+      "name": "Condominio Industrial Quilicura",
+      "client": "Administración Cond. Quilicura",
       "comuna": "Quilicura, Santiago",
       "type": "planta",
-      "contract": { "montoMensual": 5400000, "visitasMes": 12, "bolsaHoras": 180, "slaP1": "2 h", "slaP2": "12 h", "hasta": "2027-03-31" }
+      "contract": {
+        "montoMensual": 5400000,
+        "visitasMes": 12,
+        "bolsaHoras": 180,
+        "slaP1": "2 h",
+        "slaP2": "12 h",
+        "hasta": "2027-03-31"
+      },
+      "clientCategory": "condominio"
     },
     {
       "id": "b-5",
       "tenantId": "t-vapor",
-      "name": "Centro Logístico Enea",
-      "client": "TransPort Andes",
+      "name": "Edificio Consistorial Enea (MP)",
+      "client": "I. Municipalidad de Pudahuel",
       "comuna": "Pudahuel, Santiago",
       "type": "bodega",
-      "contract": { "montoMensual": 2900000, "visitasMes": 6, "bolsaHoras": 80, "slaP1": "4 h", "slaP2": "24 h", "hasta": "2027-02-15" }
+      "contract": {
+        "montoMensual": 2900000,
+        "visitasMes": 6,
+        "bolsaHoras": 80,
+        "slaP1": "4 h",
+        "slaP2": "24 h",
+        "hasta": "2027-02-15"
+      },
+      "clientCategory": "mercado_publico",
+      "mercadoPublico": {
+        "idLicitacion": "5501-19-LE26",
+        "organismo": "I. Municipalidad de Pudahuel",
+        "montoOferta": 24650000,
+        "portalUrl": "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?qs=5501-19-LE26",
+        "estadoPostulacion": "adjudicada",
+        "fechaPostulacion": "2026-09-18",
+        "ordenCompra": "5501-884-SE26",
+        "documentos": [
+          {
+            "id": "mpd-4",
+            "name": "Bases_Tecnicas_Mantencion_Municipal.pdf",
+            "category": "bases",
+            "uploadedAt": "2026-09-05",
+            "sizeLabel": "1.8 MB"
+          },
+          {
+            "id": "mpd-5",
+            "name": "Anexo_Experiencia_y_Personal.pdf",
+            "category": "anexo",
+            "uploadedAt": "2026-09-17",
+            "sizeLabel": "940 KB"
+          },
+          {
+            "id": "mpd-6",
+            "name": "Resolucion_Adjudicacion_5501.pdf",
+            "category": "resolucion",
+            "uploadedAt": "2026-10-08",
+            "sizeLabel": "620 KB"
+          }
+        ]
+      }
     },
     {
       "id": "b-6",
       "tenantId": "t-vapor",
-      "name": "Planta Frigorífica Talagante",
-      "client": "AgroFrío Central SpA",
+      "name": "Condominio Logístico Talagante",
+      "client": "Comunidad Talagante Centro",
       "comuna": "Talagante, RM",
       "type": "planta",
-      "contract": { "montoMensual": 3800000, "visitasMes": 8, "bolsaHoras": 110, "slaP1": "3 h", "slaP2": "16 h", "hasta": "2027-09-30" }
+      "contract": {
+        "montoMensual": 3800000,
+        "visitasMes": 8,
+        "bolsaHoras": 110,
+        "slaP1": "3 h",
+        "slaP2": "16 h",
+        "hasta": "2027-09-30"
+      },
+      "clientCategory": "condominio"
+    },
+    {
+      "id": "b-7",
+      "tenantId": "t-hvac",
+      "name": "Complejo Educacional Ñuñoa (MP)",
+      "client": "Corporación Municipal de Ñuñoa",
+      "comuna": "Ñuñoa, Santiago",
+      "type": "oficina",
+      "clientCategory": "mercado_publico",
+      "mercadoPublico": {
+        "idLicitacion": "3420-62-LE26",
+        "organismo": "Corporación Municipal de Ñuñoa",
+        "montoOferta": 18900000,
+        "portalUrl": "https://www.mercadopublico.cl/Procurement/Modules/RFB/DetailsAcquisition.aspx?qs=3420-62-LE26",
+        "estadoPostulacion": "postulada",
+        "fechaPostulacion": "2026-12-11",
+        "documentos": [
+          {
+            "id": "mpd-7",
+            "name": "Bases_Licitacion_3420-62-LE26.pdf",
+            "category": "bases",
+            "uploadedAt": "2026-12-01",
+            "sizeLabel": "3.1 MB"
+          },
+          {
+            "id": "mpd-8",
+            "name": "Propuesta_Tecnica_Economica_Nunoa.pdf",
+            "category": "oferta",
+            "uploadedAt": "2026-12-11",
+            "sizeLabel": "1.6 MB"
+          }
+        ]
+      },
+      "contract": {
+        "montoMensual": 2150000,
+        "visitasMes": 4,
+        "bolsaHoras": 60,
+        "slaP1": "4 h",
+        "slaP2": "24 h",
+        "hasta": "2027-12-31"
+      }
     }
   ],
   "assets": [
-    { "id": "a-1", "tenantId": "t-hvac", "buildingId": "b-1", "name": "Chiller planta superior 240 TR", "system": "Climatización", "norma": "ASHRAE", "criticity": "Alta", "lastService": "2026-12-12", "nextService": "2027-01-12", "status": "ok" },
-    { "id": "a-2", "tenantId": "t-hvac", "buildingId": "b-1", "name": "UMA pisos 1–12", "system": "Climatización", "norma": "DS 594", "criticity": "Alta", "lastService": "2026-11-22", "nextService": "2026-12-22", "status": "atencion" },
-    { "id": "a-3", "tenantId": "t-hvac", "buildingId": "b-1", "name": "Ascensores 1–4", "system": "Transporte vertical", "norma": "Ley 20.296", "criticity": "Alta", "lastService": "2026-11-18", "nextService": "2026-12-18", "status": "vencido" },
-    { "id": "a-4", "tenantId": "t-hvac", "buildingId": "b-1", "name": "Bombas de agua potable 1–3", "system": "Hidráulica", "norma": "NCh 691", "criticity": "Media", "lastService": "2026-12-10", "nextService": "2027-01-10", "status": "ok" },
-    { "id": "a-5", "tenantId": "t-hvac", "buildingId": "b-2", "name": "Chillers 1–2 azotea", "system": "Climatización", "norma": "ASHRAE", "criticity": "Alta", "lastService": "2026-12-12", "nextService": "2027-01-12", "status": "ok" },
-    { "id": "a-6", "tenantId": "t-hvac", "buildingId": "b-2", "name": "Sala servidores · precisión CRAC", "system": "Climatización crítica", "norma": "TIA-942", "criticity": "Crítica", "lastService": "2026-11-30", "nextService": "2026-12-22", "status": "atencion" },
-    { "id": "a-7", "tenantId": "t-hvac", "buildingId": "b-2", "name": "Fan & coils torre B", "system": "Climatización", "norma": "DS 594", "criticity": "Media", "lastService": "2026-12-08", "nextService": "2027-01-08", "status": "ok" },
-    { "id": "a-8", "tenantId": "t-hvac", "buildingId": "b-3", "name": "HVAC pabellones · filtros HEPA", "system": "Climatización clínica", "norma": "ISO 14644", "criticity": "Crítica", "lastService": "2026-12-01", "nextService": "2027-01-01", "status": "ok" },
-    { "id": "a-9", "tenantId": "t-hvac", "buildingId": "b-3", "name": "Grupo electrógeno 450 kVA", "system": "Respaldo energía", "norma": "SEC TE1", "criticity": "Crítica", "lastService": "2026-12-15", "nextService": "2026-12-22", "status": "ok" },
-    { "id": "a-10", "tenantId": "t-hvac", "buildingId": "b-3", "name": "Central de gases clínicos", "system": "Gases medicinales", "norma": "Minsal", "criticity": "Crítica", "lastService": "2026-12-08", "nextService": "2026-12-29", "status": "ok" },
-    { "id": "a-11", "tenantId": "t-vapor", "buildingId": "b-4", "name": "Caldera pirotubular N°1 · 600 BHP", "system": "Vapor", "norma": "DS 10", "criticity": "Crítica", "lastService": "2026-12-05", "nextService": "2026-12-23", "status": "ok" },
-    { "id": "a-12", "tenantId": "t-vapor", "buildingId": "b-4", "name": "Caldera pirotubular N°2 · 600 BHP", "system": "Vapor", "norma": "DS 10", "criticity": "Crítica", "lastService": "2026-11-20", "nextService": "2026-12-21", "status": "atencion" },
-    { "id": "a-13", "tenantId": "t-vapor", "buildingId": "b-4", "name": "Compresor tornillo línea 3", "system": "Aire comprimido", "norma": "ISO 8573", "criticity": "Alta", "lastService": "2026-12-05", "nextService": "2027-01-05", "status": "ok" },
-    { "id": "a-14", "tenantId": "t-vapor", "buildingId": "b-5", "name": "Tablero general + UPS 120 kVA", "system": "Eléctrico", "norma": "SEC TE1", "criticity": "Alta", "lastService": "2026-11-26", "nextService": "2026-12-26", "status": "ok" },
-    { "id": "a-15", "tenantId": "t-vapor", "buildingId": "b-5", "name": "Portones automáticos 1–5", "system": "Accesos", "norma": "DS 594", "criticity": "Media", "lastService": "2026-11-28", "nextService": "2026-12-19", "status": "vencido" },
-    { "id": "a-16", "tenantId": "t-vapor", "buildingId": "b-5", "name": "Andenes niveladores 1–8", "system": "Carga", "norma": "DS 594", "criticity": "Media", "lastService": "2026-12-02", "nextService": "2027-01-02", "status": "ok" },
-    { "id": "a-17", "tenantId": "t-vapor", "buildingId": "b-6", "name": "Túnel de enfriamiento rápido", "system": "Refrigeración industrial", "norma": "DS 594", "criticity": "Crítica", "lastService": "2026-12-14", "nextService": "2027-01-14", "status": "ok" },
-    { "id": "a-18", "tenantId": "t-vapor", "buildingId": "b-6", "name": "Subestación eléctrica 800 kVA", "system": "Eléctrico", "norma": "SEC RIC", "criticity": "Crítica", "lastService": "2026-12-09", "nextService": "2027-01-09", "status": "ok" }
+    {
+      "id": "a-1",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "name": "Chiller planta superior 240 TR",
+      "system": "Climatización",
+      "norma": "ASHRAE",
+      "criticity": "Alta",
+      "lastService": "2026-12-12",
+      "nextService": "2027-01-12",
+      "status": "ok",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "ASHRAE-STD",
+      "serialNumber": "SN-A-1-2024",
+      "specs": {
+        "Normativa": "ASHRAE",
+        "Sistema": "Climatización",
+        "Criticidad": "Alta"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-1",
+          "date": "2026-12-12",
+          "description": "Última mantención preventiva registrada (ASHRAE).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-2",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "name": "UMA pisos 1–12",
+      "system": "Climatización",
+      "norma": "DS 594",
+      "criticity": "Alta",
+      "lastService": "2026-11-22",
+      "nextService": "2026-12-22",
+      "status": "atencion",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "DS 594-STD",
+      "serialNumber": "SN-A-2-2024",
+      "specs": {
+        "Normativa": "DS 594",
+        "Sistema": "Climatización",
+        "Criticidad": "Alta"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-2",
+          "date": "2026-11-22",
+          "description": "Última mantención preventiva registrada (DS 594).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-3",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "name": "Ascensores 1–4",
+      "system": "Transporte vertical",
+      "norma": "Ley 20.296",
+      "criticity": "Alta",
+      "lastService": "2026-11-18",
+      "nextService": "2026-12-18",
+      "status": "vencido",
+      "category": "otro",
+      "location": "Sala técnica principal",
+      "brand": "Genérico industrial",
+      "model": "Ley 20.296-STD",
+      "serialNumber": "SN-A-3-2024",
+      "specs": {
+        "Normativa": "Ley 20.296",
+        "Sistema": "Transporte vertical",
+        "Criticidad": "Alta"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-3",
+          "date": "2026-11-18",
+          "description": "Última mantención preventiva registrada (Ley 20.296).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-4",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "name": "Bombas de agua potable 1–3",
+      "system": "Hidráulica",
+      "norma": "NCh 691",
+      "criticity": "Media",
+      "lastService": "2026-12-10",
+      "nextService": "2027-01-10",
+      "status": "ok",
+      "category": "bomba",
+      "location": "Sala de bombas subterráneo -2",
+      "brand": "Grundfos",
+      "model": "CR 15-4",
+      "serialNumber": "GF-2023-8841",
+      "specs": {
+        "Potencia (HP)": "7,5 HP",
+        "Caudal (L/min)": "250 L/min",
+        "Altura (m.c.a.)": "62 m",
+        "Presión trabajo": "5,4 bar",
+        "Diámetro succión/desc.": "DN50 / DN50",
+        "Sello mecánico": "SiC/Carbon 1\""
+      },
+      "createdBy": "Jorge Salinas",
+      "createdByRole": "tecnico",
+      "changeHistory": [
+        {
+          "id": "ach-1",
+          "date": "2026-12-10",
+          "description": "Cambio de 2 rodamientos SKF 6205 y sello mecánico 1\" en bomba N°2.",
+          "by": "Jorge Salinas",
+          "role": "tecnico",
+          "otCode": "OT-2612-028"
+        },
+        {
+          "id": "ach-2",
+          "date": "2026-09-14",
+          "description": "Calibración de presostatos y alternancia de tablero.",
+          "by": "Pedro Muñoz",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-5",
+      "tenantId": "t-hvac",
+      "buildingId": "b-2",
+      "name": "Chillers 1–2 azotea",
+      "system": "Climatización",
+      "norma": "ASHRAE",
+      "criticity": "Alta",
+      "lastService": "2026-12-12",
+      "nextService": "2027-01-12",
+      "status": "ok",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "ASHRAE-STD",
+      "serialNumber": "SN-A-5-2024",
+      "specs": {
+        "Normativa": "ASHRAE",
+        "Sistema": "Climatización",
+        "Criticidad": "Alta"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-5",
+          "date": "2026-12-12",
+          "description": "Última mantención preventiva registrada (ASHRAE).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-6",
+      "tenantId": "t-hvac",
+      "buildingId": "b-2",
+      "name": "Sala servidores · precisión CRAC",
+      "system": "Climatización crítica",
+      "norma": "TIA-942",
+      "criticity": "Crítica",
+      "lastService": "2026-11-30",
+      "nextService": "2026-12-22",
+      "status": "atencion",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "TIA-942-STD",
+      "serialNumber": "SN-A-6-2024",
+      "specs": {
+        "Normativa": "TIA-942",
+        "Sistema": "Climatización crítica",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-6",
+          "date": "2026-11-30",
+          "description": "Última mantención preventiva registrada (TIA-942).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-7",
+      "tenantId": "t-hvac",
+      "buildingId": "b-2",
+      "name": "Fan & coils torre B",
+      "system": "Climatización",
+      "norma": "DS 594",
+      "criticity": "Media",
+      "lastService": "2026-12-08",
+      "nextService": "2027-01-08",
+      "status": "ok",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "DS 594-STD",
+      "serialNumber": "SN-A-7-2024",
+      "specs": {
+        "Normativa": "DS 594",
+        "Sistema": "Climatización",
+        "Criticidad": "Media"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-7",
+          "date": "2026-12-08",
+          "description": "Última mantención preventiva registrada (DS 594).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-8",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "name": "HVAC pabellones · filtros HEPA",
+      "system": "Climatización clínica",
+      "norma": "ISO 14644",
+      "criticity": "Crítica",
+      "lastService": "2026-12-01",
+      "nextService": "2027-01-01",
+      "status": "ok",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "ISO 14644-STD",
+      "serialNumber": "SN-A-8-2024",
+      "specs": {
+        "Normativa": "ISO 14644",
+        "Sistema": "Climatización clínica",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-8",
+          "date": "2026-12-01",
+          "description": "Última mantención preventiva registrada (ISO 14644).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-9",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "name": "Grupo electrógeno 450 kVA",
+      "system": "Respaldo energía",
+      "norma": "SEC TE1",
+      "criticity": "Crítica",
+      "lastService": "2026-12-15",
+      "nextService": "2026-12-22",
+      "status": "ok",
+      "category": "tablero",
+      "location": "Sala técnica principal",
+      "brand": "Siemens",
+      "model": "SEC TE1-STD",
+      "serialNumber": "SN-A-9-2024",
+      "specs": {
+        "Normativa": "SEC TE1",
+        "Sistema": "Respaldo energía",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-9",
+          "date": "2026-12-15",
+          "description": "Última mantención preventiva registrada (SEC TE1).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-10",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "name": "Central de gases clínicos",
+      "system": "Gases medicinales",
+      "norma": "Minsal",
+      "criticity": "Crítica",
+      "lastService": "2026-12-08",
+      "nextService": "2026-12-29",
+      "status": "ok",
+      "category": "otro",
+      "location": "Sala técnica principal",
+      "brand": "Genérico industrial",
+      "model": "Minsal-STD",
+      "serialNumber": "SN-A-10-2024",
+      "specs": {
+        "Normativa": "Minsal",
+        "Sistema": "Gases medicinales",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-10",
+          "date": "2026-12-08",
+          "description": "Última mantención preventiva registrada (Minsal).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-11",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "name": "Caldera pirotubular N°1 · 600 BHP",
+      "system": "Vapor",
+      "norma": "DS 10",
+      "criticity": "Crítica",
+      "lastService": "2026-12-05",
+      "nextService": "2026-12-23",
+      "status": "ok",
+      "category": "caldera",
+      "location": "Sala térmica nivel -1",
+      "brand": "Thermotec",
+      "model": "PT-600 BHP",
+      "serialNumber": "TT-2020-0118",
+      "specs": {
+        "Capacidad (BHP)": "600 BHP",
+        "Presión diseño": "10 bar",
+        "Combustible": "Gas natural",
+        "Año fabricación": "2020",
+        "N° Registro DS 10": "RM-44291",
+        "Última prueba hidrost.": "2026-06-15"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-5",
+          "date": "2026-12-05",
+          "description": "Purga y ajuste de relación aire-combustible en quemador.",
+          "by": "Ana Rojas",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-12",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "name": "Caldera pirotubular N°2 · 600 BHP",
+      "system": "Vapor",
+      "norma": "DS 10",
+      "criticity": "Crítica",
+      "lastService": "2026-11-20",
+      "nextService": "2026-12-21",
+      "status": "atencion",
+      "category": "valvula",
+      "location": "Línea principal caldera N°2",
+      "brand": "Spirax Sarco",
+      "model": "SV607 DN50",
+      "serialNumber": "SS-2021-4402",
+      "specs": {
+        "Tipo válvula": "Seguridad resorte",
+        "Diámetro nominal": "2\" (DN50)",
+        "Presión nominal (PN)": "PN16",
+        "Material cuerpo": "Bronce fundido",
+        "Fluido": "Vapor saturado",
+        "Temperatura máx.": "200 °C"
+      },
+      "createdBy": "Ana Rojas",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-3",
+          "date": "2026-12-21",
+          "description": "Desmontaje por deformación de asiento; pendiente calibración y empaquetadura grafito.",
+          "by": "Ana Rojas",
+          "role": "tecnico",
+          "otCode": "OT-2612-042"
+        }
+      ]
+    },
+    {
+      "id": "a-13",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "name": "Compresor tornillo línea 3",
+      "system": "Aire comprimido",
+      "norma": "ISO 8573",
+      "criticity": "Alta",
+      "lastService": "2026-12-05",
+      "nextService": "2027-01-05",
+      "status": "ok",
+      "category": "otro",
+      "location": "Sala técnica principal",
+      "brand": "Genérico industrial",
+      "model": "ISO 8573-STD",
+      "serialNumber": "SN-A-13-2024",
+      "specs": {
+        "Normativa": "ISO 8573",
+        "Sistema": "Aire comprimido",
+        "Criticidad": "Alta"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-13",
+          "date": "2026-12-05",
+          "description": "Última mantención preventiva registrada (ISO 8573).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-14",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "name": "Tablero general + UPS 120 kVA",
+      "system": "Eléctrico",
+      "norma": "SEC TE1",
+      "criticity": "Alta",
+      "lastService": "2026-11-26",
+      "nextService": "2026-12-26",
+      "status": "ok",
+      "category": "tablero",
+      "location": "Sala eléctrica piso 1",
+      "brand": "Schneider Electric",
+      "model": "PrismaSet P",
+      "serialNumber": "SE-2022-9103",
+      "specs": {
+        "Tensión nominal": "380/220 V",
+        "Corriente máx. (A)": "400 A",
+        "N° circuitos": "24",
+        "Protección diferencial": "30 mA / 300 mA",
+        "Grado IP": "IP54",
+        "Certificación SEC": "TE1 vigente"
+      },
+      "createdBy": "Luis Herrera",
+      "createdByRole": "admin",
+      "changeHistory": [
+        {
+          "id": "ach-4",
+          "date": "2026-11-26",
+          "description": "Revisión visual y verificación de protecciones diferenciales.",
+          "by": "Luis Herrera",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-15",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "name": "Portones automáticos 1–5",
+      "system": "Accesos",
+      "norma": "DS 594",
+      "criticity": "Media",
+      "lastService": "2026-11-28",
+      "nextService": "2026-12-19",
+      "status": "vencido",
+      "category": "otro",
+      "location": "Sala técnica principal",
+      "brand": "Genérico industrial",
+      "model": "DS 594-STD",
+      "serialNumber": "SN-A-15-2024",
+      "specs": {
+        "Normativa": "DS 594",
+        "Sistema": "Accesos",
+        "Criticidad": "Media"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-15",
+          "date": "2026-11-28",
+          "description": "Última mantención preventiva registrada (DS 594).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-16",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "name": "Andenes niveladores 1–8",
+      "system": "Carga",
+      "norma": "DS 594",
+      "criticity": "Media",
+      "lastService": "2026-12-02",
+      "nextService": "2027-01-02",
+      "status": "ok",
+      "category": "otro",
+      "location": "Sala técnica principal",
+      "brand": "Genérico industrial",
+      "model": "DS 594-STD",
+      "serialNumber": "SN-A-16-2024",
+      "specs": {
+        "Normativa": "DS 594",
+        "Sistema": "Carga",
+        "Criticidad": "Media"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-16",
+          "date": "2026-12-02",
+          "description": "Última mantención preventiva registrada (DS 594).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-17",
+      "tenantId": "t-vapor",
+      "buildingId": "b-6",
+      "name": "Túnel de enfriamiento rápido",
+      "system": "Refrigeración industrial",
+      "norma": "DS 594",
+      "criticity": "Crítica",
+      "lastService": "2026-12-14",
+      "nextService": "2027-01-14",
+      "status": "ok",
+      "category": "clima",
+      "location": "Sala técnica principal",
+      "brand": "Carrier",
+      "model": "DS 594-STD",
+      "serialNumber": "SN-A-17-2024",
+      "specs": {
+        "Normativa": "DS 594",
+        "Sistema": "Refrigeración industrial",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-17",
+          "date": "2026-12-14",
+          "description": "Última mantención preventiva registrada (DS 594).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    },
+    {
+      "id": "a-18",
+      "tenantId": "t-vapor",
+      "buildingId": "b-6",
+      "name": "Subestación eléctrica 800 kVA",
+      "system": "Eléctrico",
+      "norma": "SEC RIC",
+      "criticity": "Crítica",
+      "lastService": "2026-12-09",
+      "nextService": "2027-01-09",
+      "status": "ok",
+      "category": "tablero",
+      "location": "Sala técnica principal",
+      "brand": "Siemens",
+      "model": "SEC RIC-STD",
+      "serialNumber": "SN-A-18-2024",
+      "specs": {
+        "Normativa": "SEC RIC",
+        "Sistema": "Eléctrico",
+        "Criticidad": "Crítica"
+      },
+      "createdBy": "Camila Torres",
+      "createdByRole": "jefatura",
+      "changeHistory": [
+        {
+          "id": "ach-a-18",
+          "date": "2026-12-09",
+          "description": "Última mantención preventiva registrada (SEC RIC).",
+          "by": "Equipo técnico",
+          "role": "tecnico"
+        }
+      ]
+    }
   ],
   "workOrders": [
     {
@@ -156,11 +960,77 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Limpieza de filtros y serpentines", "st": "ok" },
-        { "label": "Presión de refrigerante", "st": "fail" },
-        { "label": "Consumo eléctrico del equipo", "st": "ok" },
-        { "label": "Drenajes y bandejas de condensado", "st": "ok" },
-        { "label": "Ruidos y vibración anormal", "st": null }
+        {
+          "label": "Limpieza de filtros y serpentines",
+          "st": "ok"
+        },
+        {
+          "label": "Presión de refrigerante",
+          "st": "fail"
+        },
+        {
+          "label": "Consumo eléctrico del equipo",
+          "st": "ok"
+        },
+        {
+          "label": "Drenajes y bandejas de condensado",
+          "st": "ok"
+        },
+        {
+          "label": "Ruidos y vibración anormal",
+          "st": null
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-041",
+        "Registro fotográfico 2 · OT-2612-041",
+        "Registro fotográfico 3 · OT-2612-041"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-1-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-1-2",
+          "text": "Ejecutar pauta específica en Mantención mensual climatización · pisos 1–12",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-1-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-1-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [
+        {
+          "id": "tp-ot1-1",
+          "param": "Saturación filtros piso 6–10",
+          "value": "78",
+          "unit": "%",
+          "expectedRange": "< 60%",
+          "status": "alerta"
+        },
+        {
+          "id": "tp-ot1-2",
+          "param": "Presión refrigerante UMA-08",
+          "value": "92",
+          "unit": "psi",
+          "expectedRange": "115–130 psi",
+          "status": "critico"
+        }
       ]
     },
     {
@@ -193,11 +1063,82 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Bloqueo y despresurización LOTO", "st": "ok" },
-        { "label": "Desmontaje válvula dañada", "st": "ok" },
-        { "label": "Soldadura homologada ASME", "st": "ok" },
-        { "label": "Prueba hidrostática DS 10", "st": null }
-      ]
+        {
+          "label": "Bloqueo y despresurización LOTO",
+          "st": "ok"
+        },
+        {
+          "label": "Desmontaje válvula dañada",
+          "st": "ok"
+        },
+        {
+          "label": "Soldadura homologada ASME",
+          "st": "ok"
+        },
+        {
+          "label": "Prueba hidrostática DS 10",
+          "st": null
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-042",
+        "Registro fotográfico 2 · OT-2612-042",
+        "Registro fotográfico 3 · OT-2612-042"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-2-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-2-2",
+          "text": "Ejecutar pauta específica en Fuga de vapor en válvula caldera N°2",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-2-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-2-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [],
+      "correctiveStage": "en_ejecucion",
+      "originPreventiveOtId": "ot-1",
+      "quote": {
+        "id": "qt-ot-2",
+        "hhEst": 10,
+        "hhRate": 32000,
+        "materials": [
+          {
+            "id": "qm-ot-2-1",
+            "name": "Kit repuesto certificado / válvula",
+            "qty": 1,
+            "unitCost": 380000
+          },
+          {
+            "id": "qm-ot-2-2",
+            "name": "Insumos montaje y sellado",
+            "qty": 2,
+            "unitCost": 45000
+          }
+        ],
+        "totalNeto": 1620000,
+        "createdAt": "2026-12-21",
+        "status": "aprobada",
+        "notes": "Cotización generada desde hallazgo técnico con HH y materiales."
+      }
     },
     {
       "id": "ot-3",
@@ -228,11 +1169,54 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Diagnóstico de alarma y presiones", "st": null },
-        { "label": "Revisión válvula de expansión", "st": null },
-        { "label": "Verificación flujo aire frío", "st": null },
-        { "label": "Estabilización < 21 °C", "st": null }
-      ]
+        {
+          "label": "Diagnóstico de alarma y presiones",
+          "st": null
+        },
+        {
+          "label": "Revisión válvula de expansión",
+          "st": null
+        },
+        {
+          "label": "Verificación flujo aire frío",
+          "st": null
+        },
+        {
+          "label": "Estabilización < 21 °C",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-3-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-3-2",
+          "text": "Ejecutar pauta específica en Alarma temperatura sala de servidores CRAC",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-3-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-3-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [],
+      "correctiveStage": "aprobada"
     },
     {
       "id": "ot-4",
@@ -263,11 +1247,53 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Revisión de cables y poleas", "st": null },
-        { "label": "Prueba de paracaídas y limitador", "st": null },
-        { "label": "Nivelación de pisos y puertas", "st": null },
-        { "label": "Registro Ley 20.296", "st": null }
-      ]
+        {
+          "label": "Revisión de cables y poleas",
+          "st": null
+        },
+        {
+          "label": "Prueba de paracaídas y limitador",
+          "st": null
+        },
+        {
+          "label": "Nivelación de pisos y puertas",
+          "st": null
+        },
+        {
+          "label": "Registro Ley 20.296",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-4-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-4-2",
+          "text": "Ejecutar pauta específica en Inspección ascensores · Ley 20.296",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-4-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-4-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": []
     },
     {
       "id": "ot-5",
@@ -298,11 +1324,53 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Prueba válvulas de seguridad", "st": null },
-        { "label": "Análisis de gases de combustión", "st": null },
-        { "label": "Purga de fondo y nivel", "st": null },
-        { "label": "Registro libro DS 10", "st": null }
-      ]
+        {
+          "label": "Prueba válvulas de seguridad",
+          "st": null
+        },
+        {
+          "label": "Análisis de gases de combustión",
+          "st": null
+        },
+        {
+          "label": "Purga de fondo y nivel",
+          "st": null
+        },
+        {
+          "label": "Registro libro DS 10",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-5-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-5-2",
+          "text": "Ejecutar pauta específica en Purga y análisis de combustión caldera N°1",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-5-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-5-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": []
     },
     {
       "id": "ot-6",
@@ -333,10 +1401,73 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Revisión fotoceldas y finales de carrera", "st": null },
-        { "label": "Ajuste tarjeta de control", "st": null },
-        { "label": "Pruebas apertura/cierre", "st": null }
-      ]
+        {
+          "label": "Revisión fotoceldas y finales de carrera",
+          "st": null
+        },
+        {
+          "label": "Ajuste tarjeta de control",
+          "st": null
+        },
+        {
+          "label": "Pruebas apertura/cierre",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-6-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-6-2",
+          "text": "Ejecutar pauta específica en Portón automático N°3 no cierra",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-6-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-6-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [],
+      "correctiveStage": "cotizada",
+      "quote": {
+        "id": "qt-ot-6",
+        "hhEst": 4,
+        "hhRate": 32000,
+        "materials": [
+          {
+            "id": "qm-ot-6-1",
+            "name": "Kit repuesto certificado / válvula",
+            "qty": 1,
+            "unitCost": 140000
+          },
+          {
+            "id": "qm-ot-6-2",
+            "name": "Insumos montaje y sellado",
+            "qty": 2,
+            "unitCost": 45000
+          }
+        ],
+        "totalNeto": 420000,
+        "createdAt": "2026-12-19",
+        "status": "enviada",
+        "notes": "Cotización generada desde hallazgo técnico con HH y materiales."
+      }
     },
     {
       "id": "ot-7",
@@ -367,10 +1498,49 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Niveles aceite y refrigerante", "st": null },
-        { "label": "Prueba baterías y cargador", "st": null },
-        { "label": "Transferencia con carga 30 min", "st": null }
-      ]
+        {
+          "label": "Niveles aceite y refrigerante",
+          "st": null
+        },
+        {
+          "label": "Prueba baterías y cargador",
+          "st": null
+        },
+        {
+          "label": "Transferencia con carga 30 min",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-7-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-7-2",
+          "text": "Ejecutar pauta específica en Prueba semanal con carga grupo 450 kVA",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-7-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-7-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": []
     },
     {
       "id": "ot-8",
@@ -401,10 +1571,49 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Inspección serpentín y deshielo", "st": null },
-        { "label": "Calibración sondas NTC", "st": null },
-        { "label": "Revisión presión succión", "st": null }
-      ]
+        {
+          "label": "Inspección serpentín y deshielo",
+          "st": null
+        },
+        {
+          "label": "Calibración sondas NTC",
+          "st": null
+        },
+        {
+          "label": "Revisión presión succión",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-8-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-8-2",
+          "text": "Ejecutar pauta específica en Revisión evaporadores túnel de enfriamiento",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-8-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-8-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": []
     },
     {
       "id": "ot-9",
@@ -435,10 +1644,50 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Diagnóstico compuertas y correas", "st": null },
-        { "label": "Limpieza/reemplazo filtro", "st": null },
-        { "label": "Validación temperatura salida", "st": null }
-      ]
+        {
+          "label": "Diagnóstico compuertas y correas",
+          "st": null
+        },
+        {
+          "label": "Limpieza/reemplazo filtro",
+          "st": null
+        },
+        {
+          "label": "Validación temperatura salida",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-9-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-9-2",
+          "text": "Ejecutar pauta específica en Solicitud portal: flujo bajo UMA piso 8",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-9-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-9-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [],
+      "correctiveStage": "detectada"
     },
     {
       "id": "ot-10",
@@ -469,10 +1718,49 @@
       "recibidoPor": null,
       "cargoReceptor": null,
       "checklist": [
-        { "label": "Captura termográfica por fase", "st": null },
-        { "label": "Reapriete bornes de potencia", "st": null },
-        { "label": "Informe técnico SEC", "st": null }
-      ]
+        {
+          "label": "Captura termográfica por fase",
+          "st": null
+        },
+        {
+          "label": "Reapriete bornes de potencia",
+          "st": null
+        },
+        {
+          "label": "Informe técnico SEC",
+          "st": null
+        }
+      ],
+      "photoCaptions": [],
+      "workPlan": [
+        {
+          "id": "wp-ot-10-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-10-2",
+          "text": "Ejecutar pauta específica en Termografía semestral tablero general y UPS",
+          "done": false,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-10-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": false,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-10-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": false,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": []
     },
     {
       "id": "ot-11",
@@ -503,11 +1791,85 @@
       "recibidoPor": "Rodrigo Valdés",
       "cargoReceptor": "Jefe de Operaciones Edificio",
       "checklist": [
-        { "label": "Limpieza de filtros y serpentines", "st": "ok" },
-        { "label": "Presión de refrigerante", "st": "ok" },
-        { "label": "Consumo eléctrico del equipo", "st": "ok" },
-        { "label": "Drenajes y bandejas de condensado", "st": "ok" },
-        { "label": "Ruidos y vibración anormal", "st": "ok" }
+        {
+          "label": "Limpieza de filtros y serpentines",
+          "st": "ok"
+        },
+        {
+          "label": "Presión de refrigerante",
+          "st": "ok"
+        },
+        {
+          "label": "Consumo eléctrico del equipo",
+          "st": "ok"
+        },
+        {
+          "label": "Drenajes y bandejas de condensado",
+          "st": "ok"
+        },
+        {
+          "label": "Ruidos y vibración anormal",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-030",
+        "Registro fotográfico 2 · OT-2612-030",
+        "Registro fotográfico 3 · OT-2612-030"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-11-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-11-2",
+          "text": "Ejecutar pauta específica en Limpieza química de condensadores chillers",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-11-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-11-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [
+        {
+          "id": "tp-5",
+          "param": "Presión succión / descarga R410A",
+          "value": "122 / 348",
+          "unit": "psi",
+          "expectedRange": "115–130 / 330–360",
+          "status": "ok"
+        },
+        {
+          "id": "tp-6",
+          "param": "Delta T serpentín evaporador",
+          "value": "9,8",
+          "unit": "°C",
+          "expectedRange": "8–12 °C",
+          "status": "ok"
+        },
+        {
+          "id": "tp-7",
+          "param": "Consumo compresor",
+          "value": "34,2",
+          "unit": "A",
+          "expectedRange": "< 40 A",
+          "status": "ok"
+        }
       ]
     },
     {
@@ -539,10 +1901,89 @@
       "recibidoPor": "Marcela Pinto",
       "cargoReceptor": "Administradora Torre Titanium",
       "checklist": [
-        { "label": "Inspección de vibraciones y ruidos", "st": "ok" },
-        { "label": "Cambio de rodamientos bomba 2", "st": "ok" },
-        { "label": "Prueba de sellos y presión", "st": "ok" },
-        { "label": "Limpieza sala de bombas", "st": "ok" }
+        {
+          "label": "Inspección de vibraciones y ruidos",
+          "st": "ok"
+        },
+        {
+          "label": "Cambio de rodamientos bomba 2",
+          "st": "ok"
+        },
+        {
+          "label": "Prueba de sellos y presión",
+          "st": "ok"
+        },
+        {
+          "label": "Limpieza sala de bombas",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-028",
+        "Registro fotográfico 2 · OT-2612-028",
+        "Registro fotográfico 3 · OT-2612-028"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-12-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-12-2",
+          "text": "Ejecutar pauta específica en Mantención mensual bombas y estanques",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-12-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-12-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [
+        {
+          "id": "tp-1",
+          "param": "Presión descarga bomba 2",
+          "value": "5,4",
+          "unit": "bar",
+          "expectedRange": "5,0–6,0 bar",
+          "status": "ok"
+        },
+        {
+          "id": "tp-2",
+          "param": "Amperaje motor fase R/S/T",
+          "value": "10,8 / 11,0 / 10,9",
+          "unit": "A",
+          "expectedRange": "< 12,5 A",
+          "status": "ok"
+        },
+        {
+          "id": "tp-3",
+          "param": "Vibración rodamiento lado acople",
+          "value": "1,4",
+          "unit": "mm/s",
+          "expectedRange": "< 2,8 mm/s",
+          "status": "ok"
+        },
+        {
+          "id": "tp-4",
+          "param": "Temperatura carcasa",
+          "value": "48",
+          "unit": "°C",
+          "expectedRange": "< 65 °C",
+          "status": "ok"
+        }
       ]
     },
     {
@@ -575,11 +2016,99 @@
       "recibidoPor": "Héctor Sepúlveda",
       "cargoReceptor": "Subgerente de Planta",
       "checklist": [
-        { "label": "Diagnóstico de fuga y presión", "st": "ok" },
-        { "label": "Instalación kit sellos compresor", "st": "ok" },
-        { "label": "Alineación y rectificado acople", "st": "ok" },
-        { "label": "Prueba continua 2 horas", "st": "ok" }
-      ]
+        {
+          "label": "Diagnóstico de fuga y presión",
+          "st": "ok"
+        },
+        {
+          "label": "Instalación kit sellos compresor",
+          "st": "ok"
+        },
+        {
+          "label": "Alineación y rectificado acople",
+          "st": "ok"
+        },
+        {
+          "label": "Prueba continua 2 horas",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-022",
+        "Registro fotográfico 2 · OT-2612-022",
+        "Registro fotográfico 3 · OT-2612-022"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-13-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-13-2",
+          "text": "Ejecutar pauta específica en Reparación compresor tornillo · línea 3",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-13-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-13-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": false,
+      "technicalParams": [
+        {
+          "id": "tp-ot-13-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-13-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
+      ],
+      "correctiveStage": "pendiente_facturar",
+      "originPreventiveOtId": "ot-5",
+      "quote": {
+        "id": "qt-ot-13",
+        "hhEst": 12,
+        "hhRate": 32000,
+        "materials": [
+          {
+            "id": "qm-ot-13-1",
+            "name": "Kit repuesto certificado / válvula",
+            "qty": 1,
+            "unitCost": 140000
+          },
+          {
+            "id": "qm-ot-13-2",
+            "name": "Insumos montaje y sellado",
+            "qty": 2,
+            "unitCost": 45000
+          }
+        ],
+        "totalNeto": 1480000,
+        "createdAt": "2026-12-05",
+        "status": "aprobada",
+        "notes": "Cotización generada desde hallazgo técnico con HH y materiales."
+      }
     },
     {
       "id": "ot-14",
@@ -610,10 +2139,73 @@
       "recibidoPor": "Dra. Carolina Vega",
       "cargoReceptor": "Jefa de Infraestructura Clínica",
       "checklist": [
-        { "label": "Medición presión diferencial inicial", "st": "ok" },
-        { "label": "Instalación filtros HEPA H14", "st": "ok" },
-        { "label": "Test estanqueidad y partículas", "st": "ok" },
-        { "label": "Entrega acta sanitaria", "st": "ok" }
+        {
+          "label": "Medición presión diferencial inicial",
+          "st": "ok"
+        },
+        {
+          "label": "Instalación filtros HEPA H14",
+          "st": "ok"
+        },
+        {
+          "label": "Test estanqueidad y partículas",
+          "st": "ok"
+        },
+        {
+          "label": "Entrega acta sanitaria",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-019",
+        "Registro fotográfico 2 · OT-2612-019",
+        "Registro fotográfico 3 · OT-2612-019"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-14-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-14-2",
+          "text": "Ejecutar pauta específica en Certificación filtros HEPA pabellones",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-14-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-14-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": true,
+      "technicalParams": [
+        {
+          "id": "tp-ot-14-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-14-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
       ]
     },
     {
@@ -645,11 +2237,75 @@
       "recibidoPor": "Mauricio Lagos",
       "cargoReceptor": "Jefe de Bodega Enea",
       "checklist": [
-        { "label": "Verificación eléctrica tablero", "st": "ok" },
-        { "label": "Reemplazo contactores 25A", "st": "ok" },
-        { "label": "Ajuste protección térmica", "st": "ok" },
-        { "label": "Pruebas con carga", "st": "ok" }
-      ]
+        {
+          "label": "Verificación eléctrica tablero",
+          "st": "ok"
+        },
+        {
+          "label": "Reemplazo contactores 25A",
+          "st": "ok"
+        },
+        {
+          "label": "Ajuste protección térmica",
+          "st": "ok"
+        },
+        {
+          "label": "Pruebas con carga",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2611-097",
+        "Registro fotográfico 2 · OT-2611-097",
+        "Registro fotográfico 3 · OT-2611-097"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-15-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-15-2",
+          "text": "Ejecutar pauta específica en Cambio contactores andenes niveladores 1–4",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-15-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-15-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": true,
+      "technicalParams": [
+        {
+          "id": "tp-ot-15-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-15-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
+      ],
+      "correctiveStage": "facturada"
     },
     {
       "id": "ot-16",
@@ -681,10 +2337,73 @@
       "recibidoPor": "Álvaro Contreras",
       "cargoReceptor": "Gerente de Operaciones AgroFrío",
       "checklist": [
-        { "label": "Puesta a tierra temporal y LOTO", "st": "ok" },
-        { "label": "Limpieza dieléctrica aisladores", "st": "ok" },
-        { "label": "Toma muestra aceite transformador", "st": "ok" },
-        { "label": "Reenergización controlada", "st": "ok" }
+        {
+          "label": "Puesta a tierra temporal y LOTO",
+          "st": "ok"
+        },
+        {
+          "label": "Limpieza dieléctrica aisladores",
+          "st": "ok"
+        },
+        {
+          "label": "Toma muestra aceite transformador",
+          "st": "ok"
+        },
+        {
+          "label": "Reenergización controlada",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-014",
+        "Registro fotográfico 2 · OT-2612-014",
+        "Registro fotográfico 3 · OT-2612-014"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-16-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-16-2",
+          "text": "Ejecutar pauta específica en Mantención preventiva subestación 800 kVA",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-16-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-16-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": true,
+      "technicalParams": [
+        {
+          "id": "tp-ot-16-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-16-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
       ]
     },
     {
@@ -716,9 +2435,69 @@
       "recibidoPor": "Rodrigo Valdés",
       "cargoReceptor": "Jefe de Operaciones Edificio",
       "checklist": [
-        { "label": "Limpieza mallas filtrantes", "st": "ok" },
-        { "label": "Desobstrucción drenajes", "st": "ok" },
-        { "label": "Medición velocidad aire", "st": "ok" }
+        {
+          "label": "Limpieza mallas filtrantes",
+          "st": "ok"
+        },
+        {
+          "label": "Desobstrucción drenajes",
+          "st": "ok"
+        },
+        {
+          "label": "Medición velocidad aire",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-009",
+        "Registro fotográfico 2 · OT-2612-009",
+        "Registro fotográfico 3 · OT-2612-009"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-17-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-17-2",
+          "text": "Ejecutar pauta específica en Limpieza y balanceo fan & coils torre B",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-17-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-17-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": true,
+      "technicalParams": [
+        {
+          "id": "tp-ot-17-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-17-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
       ]
     },
     {
@@ -750,10 +2529,71 @@
       "recibidoPor": "Dra. Carolina Vega",
       "cargoReceptor": "Jefa de Infraestructura Clínica",
       "checklist": [
-        { "label": "Verificación presión red O2 y vacío", "st": "ok" },
-        { "label": "Reemplazo manómetro certificado", "st": "ok" },
-        { "label": "Prueba alarma sonora y visual", "st": "ok" }
-      ]
+        {
+          "label": "Verificación presión red O2 y vacío",
+          "st": "ok"
+        },
+        {
+          "label": "Reemplazo manómetro certificado",
+          "st": "ok"
+        },
+        {
+          "label": "Prueba alarma sonora y visual",
+          "st": "ok"
+        }
+      ],
+      "photoCaptions": [
+        "Registro fotográfico 1 · OT-2612-004",
+        "Registro fotográfico 2 · OT-2612-004",
+        "Registro fotográfico 3 · OT-2612-004"
+      ],
+      "workPlan": [
+        {
+          "id": "wp-ot-18-1",
+          "text": "Verificar accesos, permisos y bloqueo de seguridad (LOTO)",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-18-2",
+          "text": "Ejecutar pauta específica en Calibración manómetros central gases clínicos",
+          "done": true,
+          "createdByRole": "jefatura"
+        },
+        {
+          "id": "wp-ot-18-3",
+          "text": "Registrar parámetros medidos y fotos de evidencia",
+          "done": true,
+          "createdByRole": "tecnico"
+        },
+        {
+          "id": "wp-ot-18-4",
+          "text": "Validación operativa y firma de recepción en sitio",
+          "done": true,
+          "createdByRole": "jefatura"
+        }
+      ],
+      "billingCutoffMonth": "2026-12",
+      "deliveredToSecretary": true,
+      "technicalParams": [
+        {
+          "id": "tp-ot-18-1",
+          "param": "Voltaje alimentación",
+          "value": "382",
+          "unit": "V",
+          "expectedRange": "380 V ±5%",
+          "status": "ok"
+        },
+        {
+          "id": "tp-ot-18-2",
+          "param": "Estado general de operación",
+          "value": "Estable",
+          "unit": "",
+          "expectedRange": "Conforme",
+          "status": "ok"
+        }
+      ],
+      "correctiveStage": "pagada"
     }
   ],
   "supplierInvoices": [
@@ -767,13 +2607,20 @@
       "rutProveedor": "76.814.920-5",
       "fecha": "2026-12-21",
       "descripcion": "Válvula de seguridad bronce 2\" DS 10 + empaquetaduras",
-      "items": ["1x Válvula seguridad bronce 2\" DS 10", "2x Empaquetadura grafito"],
+      "items": [
+        "1x Válvula seguridad bronce 2\" DS 10",
+        "2x Empaquetadura grafito"
+      ],
       "neto": 460000,
       "iva": 87400,
       "total": 547400,
       "estadoPago": "pendiente",
       "origen": "ocr_ia",
-      "imageUrl": "/images/sample-invoice-cl.svg"
+      "imageUrl": "/images/sample-invoice-cl.svg",
+      "buildingId": "b-4",
+      "purchasedByTechId": "tech-4",
+      "paymentModality": "contado",
+      "receiptFileName": "F-48102.pdf"
     },
     {
       "id": "si-2",
@@ -785,13 +2632,19 @@
       "rutProveedor": "76.954.018-K",
       "fecha": "2026-12-21",
       "descripcion": "Soldadura homologada urgente turno extendido",
-      "items": ["Servicio soldador ASME emergencia"],
+      "items": [
+        "Servicio soldador ASME emergencia"
+      ],
       "neto": 490000,
       "iva": 93100,
       "total": 583100,
       "estadoPago": "pendiente",
       "origen": "ocr_ia",
-      "imageUrl": "/images/sample-invoice-sub.svg"
+      "imageUrl": "/images/sample-invoice-sub.svg",
+      "buildingId": "b-4",
+      "purchasedByTechId": "tech-4",
+      "paymentModality": "contado",
+      "receiptFileName": "F-1194.pdf"
     },
     {
       "id": "si-3",
@@ -803,12 +2656,18 @@
       "rutProveedor": "77.210.450-1",
       "fecha": "2026-12-21",
       "descripcion": "Pernos alta temperatura y cinta teflón vapor",
-      "items": ["Kit pernos ASTM A193"],
+      "items": [
+        "Kit pernos ASTM A193"
+      ],
       "neto": 48000,
       "iva": 9120,
       "total": 57120,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-4",
+      "purchasedByTechId": "tech-4",
+      "paymentModality": "contado",
+      "receiptFileName": "B-78321.pdf"
     },
     {
       "id": "si-4",
@@ -820,13 +2679,20 @@
       "rutProveedor": "78.302.115-4",
       "fecha": "2026-12-22",
       "descripcion": "Filtros plisados G4 UMA pisos 1–12 y desengrasante",
-      "items": ["16x Filtro G4 24x24", "2x Galón limpiador serpentines"],
+      "items": [
+        "16x Filtro G4 24x24",
+        "2x Galón limpiador serpentines"
+      ],
       "neto": 365000,
       "iva": 69350,
       "total": 434350,
       "estadoPago": "pendiente",
       "origen": "ocr_ia",
-      "imageUrl": "/images/sample-invoice-hvac.svg"
+      "imageUrl": "/images/sample-invoice-hvac.svg",
+      "buildingId": "b-1",
+      "purchasedByTechId": "tech-1",
+      "paymentModality": "contado",
+      "receiptFileName": "F-90912.pdf"
     },
     {
       "id": "si-5",
@@ -838,12 +2704,18 @@
       "rutProveedor": "96.512.000-4",
       "fecha": "2026-12-22",
       "descripcion": "Estacionamiento camioneta cuadrilla y traslado insumos",
-      "items": ["Peaje y estacionamiento jornada"],
+      "items": [
+        "Peaje y estacionamiento jornada"
+      ],
       "neto": 28000,
       "iva": 5320,
       "total": 33320,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-1",
+      "purchasedByTechId": "tech-1",
+      "paymentModality": "contado",
+      "receiptFileName": "B-41022.pdf"
     },
     {
       "id": "si-6",
@@ -855,12 +2727,19 @@
       "rutProveedor": "76.440.192-3",
       "fecha": "2026-12-11",
       "descripcion": "Refrigerante R410A (4 kg) y químico biodegradable",
-      "items": ["4x kg R410A", "3x Desengrasante condensadores"],
+      "items": [
+        "4x kg R410A",
+        "3x Desengrasante condensadores"
+      ],
       "neto": 245000,
       "iva": 46550,
       "total": 291550,
       "estadoPago": "pagada",
-      "origen": "ocr_ia"
+      "origen": "ocr_ia",
+      "buildingId": "b-2",
+      "purchasedByTechId": "tech-1",
+      "paymentModality": "contado",
+      "receiptFileName": "F-88401.pdf"
     },
     {
       "id": "si-7",
@@ -872,12 +2751,18 @@
       "rutProveedor": "77.018.300-2",
       "fecha": "2026-12-12",
       "descripcion": "Nitrógeno recarga prueba de estanqueidad",
-      "items": ["Carga nitrógeno seco"],
+      "items": [
+        "Carga nitrógeno seco"
+      ],
       "neto": 36000,
       "iva": 6840,
       "total": 42840,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-2",
+      "purchasedByTechId": "tech-1",
+      "paymentModality": "contado",
+      "receiptFileName": "B-19204.pdf"
     },
     {
       "id": "si-8",
@@ -889,12 +2774,19 @@
       "rutProveedor": "76.120.884-7",
       "fecha": "2026-12-10",
       "descripcion": "Rodamientos SKF 6205 y sello mecánico 1\"",
-      "items": ["2x Rodamiento SKF 6205", "1x Sello mecánico 1\""],
+      "items": [
+        "2x Rodamiento SKF 6205",
+        "1x Sello mecánico 1\""
+      ],
       "neto": 148000,
       "iva": 28120,
       "total": 176120,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-1",
+      "purchasedByTechId": "tech-2",
+      "paymentModality": "contado",
+      "receiptFileName": "F-33091.pdf"
     },
     {
       "id": "si-9",
@@ -906,12 +2798,19 @@
       "rutProveedor": "96.883.104-9",
       "fecha": "2026-12-04",
       "descripcion": "Kit de sellos original y aceite sintético 8 L",
-      "items": ["1x Kit sellos tornillo", "8x L Aceite sintético"],
+      "items": [
+        "1x Kit sellos tornillo",
+        "8x L Aceite sintético"
+      ],
       "neto": 410000,
       "iva": 77900,
       "total": 487900,
       "estadoPago": "pagada",
-      "origen": "ocr_ia"
+      "origen": "ocr_ia",
+      "buildingId": "b-4",
+      "purchasedByTechId": "tech-6",
+      "paymentModality": "contado",
+      "receiptFileName": "F-77214.pdf"
     },
     {
       "id": "si-10",
@@ -923,12 +2822,18 @@
       "rutProveedor": "76.332.519-0",
       "fecha": "2026-12-05",
       "descripcion": "Rectificado de acople elástico en torno CNC (urgencia)",
-      "items": ["Mecanizado urgencia fin de semana"],
+      "items": [
+        "Mecanizado urgencia fin de semana"
+      ],
       "neto": 420000,
       "iva": 79800,
       "total": 499800,
       "estadoPago": "pendiente",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-4",
+      "purchasedByTechId": "tech-6",
+      "paymentModality": "contado",
+      "receiptFileName": "F-5591.pdf"
     },
     {
       "id": "si-11",
@@ -940,12 +2845,18 @@
       "rutProveedor": "76.720.119-6",
       "fecha": "2026-12-02",
       "descripcion": "4 bancos filtros absolutos HEPA H14 certificados",
-      "items": ["4x Filtro HEPA H14 con certificado"],
+      "items": [
+        "4x Filtro HEPA H14 con certificado"
+      ],
       "neto": 590000,
       "iva": 112100,
       "total": 702100,
       "estadoPago": "pagada",
-      "origen": "ocr_ia"
+      "origen": "ocr_ia",
+      "buildingId": "b-3",
+      "purchasedByTechId": "tech-1",
+      "paymentModality": "contado",
+      "receiptFileName": "F-61088.pdf"
     },
     {
       "id": "si-12",
@@ -957,12 +2868,19 @@
       "rutProveedor": "77.501.290-3",
       "fecha": "2026-11-28",
       "descripcion": "3 contactores tripolares 25A + bornes",
-      "items": ["3x Contactor 25A 220V", "Juego bornes riel DIN"],
+      "items": [
+        "3x Contactor 25A 220V",
+        "Juego bornes riel DIN"
+      ],
       "neto": 132000,
       "iva": 25080,
       "total": 157080,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-5",
+      "purchasedByTechId": "tech-5",
+      "paymentModality": "contado",
+      "receiptFileName": "F-22048.pdf"
     },
     {
       "id": "si-13",
@@ -974,12 +2892,18 @@
       "rutProveedor": "76.609.233-5",
       "fecha": "2026-12-09",
       "descripcion": "Análisis físico-químico aceite dieléctrico transformador",
-      "items": ["Ensayo rigidez dieléctrica + gases disueltos"],
+      "items": [
+        "Ensayo rigidez dieléctrica + gases disueltos"
+      ],
       "neto": 395000,
       "iva": 75050,
       "total": 470050,
       "estadoPago": "pagada",
-      "origen": "ocr_ia"
+      "origen": "ocr_ia",
+      "buildingId": "b-6",
+      "purchasedByTechId": "tech-5",
+      "paymentModality": "contado",
+      "receiptFileName": "F-8892.pdf"
     },
     {
       "id": "si-14",
@@ -991,12 +2915,18 @@
       "rutProveedor": "77.110.902-8",
       "fecha": "2026-12-08",
       "descripcion": "Materiales menores y limpiador de drenaje",
-      "items": ["Desinfectante bandejas y paños"],
+      "items": [
+        "Desinfectante bandejas y paños"
+      ],
       "neto": 52000,
       "iva": 9880,
       "total": 61880,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-2",
+      "purchasedByTechId": "tech-2",
+      "paymentModality": "contado",
+      "receiptFileName": "B-55190.pdf"
     },
     {
       "id": "si-15",
@@ -1008,27 +2938,387 @@
       "rutProveedor": "76.890.411-2",
       "fecha": "2026-12-01",
       "descripcion": "Manómetro patrón certificado oxígeno + calibración",
-      "items": ["1x Manómetro O2 0–10 bar certificado"],
+      "items": [
+        "1x Manómetro O2 0–10 bar certificado"
+      ],
       "neto": 265000,
       "iva": 50350,
       "total": 315350,
       "estadoPago": "pagada",
-      "origen": "manual"
+      "origen": "manual",
+      "buildingId": "b-3",
+      "purchasedByTechId": "tech-3",
+      "paymentModality": "contado",
+      "receiptFileName": "F-44021.pdf"
+    },
+    {
+      "id": "si-cred-1",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "workOrderId": "ot-1",
+      "purchasedByTechId": "tech-1",
+      "tipo": "factura_compra",
+      "folio": "F-51208",
+      "proveedor": "Sodimac Constructor",
+      "rutProveedor": "96.792.430-K",
+      "fecha": "2026-10-18",
+      "descripcion": "Herramientas y sensores presión UMA (compra en 3 cuotas)",
+      "items": [
+        "Manómetro digital",
+        "Kit sensores NTC"
+      ],
+      "neto": 360000,
+      "iva": 68400,
+      "total": 428400,
+      "estadoPago": "pendiente",
+      "origen": "manual",
+      "paymentModality": "credito",
+      "creditProvider": "Tarjeta Empresa Visa",
+      "installmentsCount": 3,
+      "receiptFileName": "boleta-sodimac-51208.jpg",
+      "installments": [
+        {
+          "number": 1,
+          "dueMonth": "2026-10",
+          "amount": 142800,
+          "paid": true,
+          "paidDate": "2026-10-30"
+        },
+        {
+          "number": 2,
+          "dueMonth": "2026-11",
+          "amount": 142800,
+          "paid": true,
+          "paidDate": "2026-11-30"
+        },
+        {
+          "number": 3,
+          "dueMonth": "2026-12",
+          "amount": 142800,
+          "paid": false
+        }
+      ]
+    },
+    {
+      "id": "si-cred-2",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "workOrderId": "ot-2",
+      "purchasedByTechId": "tech-4",
+      "tipo": "factura_compra",
+      "folio": "F-60344",
+      "proveedor": "Ferretería Industrial Imperial",
+      "rutProveedor": "76.501.220-4",
+      "fecha": "2026-11-12",
+      "descripcion": "Bridas acero carbono y aislación térmica (crédito 3 cuotas)",
+      "items": [
+        "4x Brida ANSI 150",
+        "Manta fibra cerámica"
+      ],
+      "neto": 510000,
+      "iva": 96900,
+      "total": 606900,
+      "estadoPago": "pendiente",
+      "origen": "manual",
+      "paymentModality": "credito",
+      "creditProvider": "Línea Crédito Proveedor 90d",
+      "installmentsCount": 3,
+      "receiptFileName": "factura-imperial-60344.pdf",
+      "installments": [
+        {
+          "number": 1,
+          "dueMonth": "2026-11",
+          "amount": 202300,
+          "paid": true,
+          "paidDate": "2026-11-28"
+        },
+        {
+          "number": 2,
+          "dueMonth": "2026-12",
+          "amount": 202300,
+          "paid": false
+        },
+        {
+          "number": 3,
+          "dueMonth": "2027-01",
+          "amount": 202300,
+          "paid": false
+        }
+      ]
+    },
+    {
+      "id": "si-cred-3",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "workOrderId": "ot-14",
+      "purchasedByTechId": "tech-2",
+      "tipo": "boleta_terreno",
+      "folio": "B-88412",
+      "proveedor": "Casa Royal / Electrónica",
+      "rutProveedor": "76.220.410-3",
+      "fecha": "2026-12-06",
+      "descripcion": "Relés, borneras y cableado apantallado sensores (3 cuotas)",
+      "items": [
+        "Pack relés 24V",
+        "Rollo cable apantallado"
+      ],
+      "neto": 180000,
+      "iva": 34200,
+      "total": 214200,
+      "estadoPago": "pendiente",
+      "origen": "manual",
+      "paymentModality": "credito",
+      "creditProvider": "Tarjeta Empresa Mastercard",
+      "installmentsCount": 3,
+      "receiptFileName": "boleta-casaroyal-88412.jpg",
+      "installments": [
+        {
+          "number": 1,
+          "dueMonth": "2026-12",
+          "amount": 71400,
+          "paid": false
+        },
+        {
+          "number": 2,
+          "dueMonth": "2027-01",
+          "amount": 71400,
+          "paid": false
+        },
+        {
+          "number": 3,
+          "dueMonth": "2027-02",
+          "amount": 71400,
+          "paid": false
+        }
+      ]
+    },
+    {
+      "id": "si-cred-4",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "workOrderId": "ot-6",
+      "purchasedByTechId": "tech-5",
+      "tipo": "factura_compra",
+      "folio": "F-77901",
+      "proveedor": "Automatización y Control SpA",
+      "rutProveedor": "77.318.990-2",
+      "fecha": "2026-12-14",
+      "descripcion": "Tarjeta control portón y par de fotoceldas industriales (2 cuotas)",
+      "items": [
+        "1x Tarjeta control",
+        "1x Kit fotoceldas IP65"
+      ],
+      "neto": 290000,
+      "iva": 55100,
+      "total": 345100,
+      "estadoPago": "pendiente",
+      "origen": "manual",
+      "paymentModality": "credito",
+      "creditProvider": "Crédito Proveedor 60d",
+      "installmentsCount": 2,
+      "receiptFileName": "factura-auto-77901.pdf",
+      "installments": [
+        {
+          "number": 1,
+          "dueMonth": "2026-12",
+          "amount": 172550,
+          "paid": false
+        },
+        {
+          "number": 2,
+          "dueMonth": "2027-01",
+          "amount": 172550,
+          "paid": false
+        }
+      ]
     }
   ],
   "clientInvoices": [
-    { "id": "ci-1", "tenantId": "t-hvac", "buildingId": "b-1", "folio": "FV-2041", "client": "Inmobiliaria Aconcagua", "workOrderIds": [], "neto": 4850000, "emision": "2026-12-01", "vence": "2026-12-31", "base": "emitida", "abonos": [] },
-    { "id": "ci-2", "tenantId": "t-hvac", "buildingId": "b-1", "folio": "FV-2019", "client": "Inmobiliaria Aconcagua", "workOrderIds": [], "neto": 1500000, "emision": "2026-10-15", "vence": "2026-11-14", "base": "emitida", "abonos": [] },
-    { "id": "ci-3", "tenantId": "t-hvac", "buildingId": "b-2", "folio": "FV-2042", "client": "Grupo Financiero Austral", "workOrderIds": ["ot-17"], "neto": 2500000, "emision": "2026-12-10", "vence": "2027-01-09", "base": "emitida", "abonos": [{ "fecha": "2026-12-15", "monto": 2975000 }] },
-    { "id": "ci-4", "tenantId": "t-hvac", "buildingId": "b-2", "folio": "FV-1998", "client": "Grupo Financiero Austral", "workOrderIds": [], "neto": 2100000, "emision": "2026-08-20", "vence": "2026-09-19", "base": "emitida", "abonos": [] },
-    { "id": "ci-5", "tenantId": "t-hvac", "buildingId": "b-3", "folio": "FV-2043", "client": "Red Salud Norte", "workOrderIds": ["ot-14", "ot-18"], "neto": 3400000, "emision": "2026-12-04", "vence": "2027-01-03", "base": "emitida", "abonos": [{ "fecha": "2026-12-18", "monto": 2000000 }] },
-    { "id": "ci-6", "tenantId": "t-hvac", "buildingId": "b-3", "folio": "FV-2010", "client": "Red Salud Norte", "workOrderIds": [], "neto": 2950000, "emision": "2026-11-05", "vence": "2026-12-05", "base": "emitida", "abonos": [{ "fecha": "2026-12-10", "monto": 3510500 }] },
-    { "id": "ci-7", "tenantId": "t-vapor", "buildingId": "b-4", "folio": "FV-3081", "client": "Alimentos del Maipo S.A.", "workOrderIds": [], "neto": 4400000, "emision": "2026-12-05", "vence": "2027-01-04", "base": "emitida", "abonos": [] },
-    { "id": "ci-8", "tenantId": "t-vapor", "buildingId": "b-4", "folio": "FV-3064", "client": "Alimentos del Maipo S.A.", "workOrderIds": [], "neto": 3200000, "emision": "2026-10-25", "vence": "2026-11-24", "base": "emitida", "abonos": [] },
-    { "id": "ci-9", "tenantId": "t-vapor", "buildingId": "b-5", "folio": "FV-3078", "client": "TransPort Andes", "workOrderIds": ["ot-15"], "neto": 2300000, "emision": "2026-11-29", "vence": "2026-12-29", "base": "emitida", "abonos": [] },
-    { "id": "ci-10", "tenantId": "t-vapor", "buildingId": "b-5", "folio": "FV-3084", "client": "TransPort Andes", "workOrderIds": [], "neto": 1200000, "emision": "2026-12-15", "vence": "2027-01-15", "base": "borrador", "abonos": [] },
-    { "id": "ci-11", "tenantId": "t-vapor", "buildingId": "b-6", "folio": "FV-3082", "client": "AgroFrío Central SpA", "workOrderIds": ["ot-16"], "neto": 3800000, "emision": "2026-12-11", "vence": "2027-01-10", "base": "emitida", "abonos": [{ "fecha": "2026-12-19", "monto": 2500000 }] },
-    { "id": "ci-12", "tenantId": "t-vapor", "buildingId": "b-6", "folio": "FV-3055", "client": "AgroFrío Central SpA", "workOrderIds": [], "neto": 1950000, "emision": "2026-10-02", "vence": "2026-11-01", "base": "emitida", "abonos": [] }
+    {
+      "id": "ci-1",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "folio": "FV-2041",
+      "client": "Inmobiliaria Aconcagua",
+      "workOrderIds": [],
+      "neto": 4850000,
+      "emision": "2026-12-01",
+      "vence": "2026-12-31",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-2",
+      "tenantId": "t-hvac",
+      "buildingId": "b-1",
+      "folio": "FV-2019",
+      "client": "Inmobiliaria Aconcagua",
+      "workOrderIds": [],
+      "neto": 1500000,
+      "emision": "2026-10-15",
+      "vence": "2026-11-14",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-3",
+      "tenantId": "t-hvac",
+      "buildingId": "b-2",
+      "folio": "FV-2042",
+      "client": "Grupo Financiero Austral",
+      "workOrderIds": [
+        "ot-17"
+      ],
+      "neto": 2500000,
+      "emision": "2026-12-10",
+      "vence": "2027-01-09",
+      "base": "emitida",
+      "abonos": [
+        {
+          "fecha": "2026-12-15",
+          "monto": 2975000
+        }
+      ]
+    },
+    {
+      "id": "ci-4",
+      "tenantId": "t-hvac",
+      "buildingId": "b-2",
+      "folio": "FV-1998",
+      "client": "Grupo Financiero Austral",
+      "workOrderIds": [],
+      "neto": 2100000,
+      "emision": "2026-08-20",
+      "vence": "2026-09-19",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-5",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "folio": "FV-2043",
+      "client": "Red Salud Norte",
+      "workOrderIds": [
+        "ot-14",
+        "ot-18"
+      ],
+      "neto": 3400000,
+      "emision": "2026-12-04",
+      "vence": "2027-01-03",
+      "base": "emitida",
+      "abonos": [
+        {
+          "fecha": "2026-12-18",
+          "monto": 2000000
+        }
+      ]
+    },
+    {
+      "id": "ci-6",
+      "tenantId": "t-hvac",
+      "buildingId": "b-3",
+      "folio": "FV-2010",
+      "client": "Red Salud Norte",
+      "workOrderIds": [],
+      "neto": 2950000,
+      "emision": "2026-11-05",
+      "vence": "2026-12-05",
+      "base": "emitida",
+      "abonos": [
+        {
+          "fecha": "2026-12-10",
+          "monto": 3510500
+        }
+      ]
+    },
+    {
+      "id": "ci-7",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "folio": "FV-3081",
+      "client": "Alimentos del Maipo S.A.",
+      "workOrderIds": [],
+      "neto": 4400000,
+      "emision": "2026-12-05",
+      "vence": "2027-01-04",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-8",
+      "tenantId": "t-vapor",
+      "buildingId": "b-4",
+      "folio": "FV-3064",
+      "client": "Alimentos del Maipo S.A.",
+      "workOrderIds": [],
+      "neto": 3200000,
+      "emision": "2026-10-25",
+      "vence": "2026-11-24",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-9",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "folio": "FV-3078",
+      "client": "TransPort Andes",
+      "workOrderIds": [
+        "ot-15"
+      ],
+      "neto": 2300000,
+      "emision": "2026-11-29",
+      "vence": "2026-12-29",
+      "base": "emitida",
+      "abonos": []
+    },
+    {
+      "id": "ci-10",
+      "tenantId": "t-vapor",
+      "buildingId": "b-5",
+      "folio": "FV-3084",
+      "client": "TransPort Andes",
+      "workOrderIds": [],
+      "neto": 1200000,
+      "emision": "2026-12-15",
+      "vence": "2027-01-15",
+      "base": "borrador",
+      "abonos": []
+    },
+    {
+      "id": "ci-11",
+      "tenantId": "t-vapor",
+      "buildingId": "b-6",
+      "folio": "FV-3082",
+      "client": "AgroFrío Central SpA",
+      "workOrderIds": [
+        "ot-16"
+      ],
+      "neto": 3800000,
+      "emision": "2026-12-11",
+      "vence": "2027-01-10",
+      "base": "emitida",
+      "abonos": [
+        {
+          "fecha": "2026-12-19",
+          "monto": 2500000
+        }
+      ]
+    },
+    {
+      "id": "ci-12",
+      "tenantId": "t-vapor",
+      "buildingId": "b-6",
+      "folio": "FV-3055",
+      "client": "AgroFrío Central SpA",
+      "workOrderIds": [],
+      "neto": 1950000,
+      "emision": "2026-10-02",
+      "vence": "2026-11-01",
+      "base": "emitida",
+      "abonos": []
+    }
   ],
   "ocrSamples": [
     {
@@ -1043,7 +3333,10 @@
       "rutProveedor": "76.814.920-5",
       "fecha": "2026-12-20",
       "descripcion": "Válvula seguridad bronce 2\" DS 10 + 2 kits empaquetadura grafito",
-      "items": ["1x Válvula seguridad bronce 2\" DS 10 ($380.000)", "2x Kit empaquetadura grafito ($80.000)"],
+      "items": [
+        "1x Válvula seguridad bronce 2\" DS 10 ($380.000)",
+        "2x Kit empaquetadura grafito ($80.000)"
+      ],
       "neto": 460000,
       "confianza": 98
     },
@@ -1059,7 +3352,10 @@
       "rutProveedor": "78.302.115-4",
       "fecha": "2026-12-21",
       "descripcion": "10 filtros plisados G4 + cilindro refrigerante R410A",
-      "items": ["10x Filtro plisado G4 24x24 ($185.000)", "1x Cilindro R410A 11,3 kg ($110.000)"],
+      "items": [
+        "10x Filtro plisado G4 24x24 ($185.000)",
+        "1x Cilindro R410A 11,3 kg ($110.000)"
+      ],
       "neto": 295000,
       "confianza": 96
     },
@@ -1075,114 +3371,334 @@
       "rutProveedor": "76.954.018-K",
       "fecha": "2026-12-19",
       "descripcion": "Soldadura homologada ASME cámara de vapor caldera N°1",
-      "items": ["1x Soldadura homologada + líquidos penetrantes ($380.000)"],
+      "items": [
+        "1x Soldadura homologada + líquidos penetrantes ($380.000)"
+      ],
       "neto": 380000,
       "confianza": 97
     }
   ],
   "inventory": [
-    { "id": "inv-1", "tenantId": "t-hvac", "name": "Filtro plisado G4 24x24\"", "sku": "FLT-G4-24", "location": "Bodega HVAC Central", "stock": 28, "min": 12, "unitCost": 18500 },
-    { "id": "inv-2", "tenantId": "t-hvac", "name": "Refrigerante R410A (kg)", "sku": "REF-410A", "location": "Vehículo 1 · P. Muñoz", "stock": 14, "min": 10, "unitCost": 29500 },
-    { "id": "inv-3", "tenantId": "t-hvac", "name": "Rodamiento SKF 6205", "sku": "ROD-6205", "location": "Bodega HVAC Central", "stock": 6, "min": 8, "unitCost": 23000 },
-    { "id": "inv-4", "tenantId": "t-hvac", "name": "Sello mecánico 1\"", "sku": "SEL-100", "location": "Vehículo 2 · J. Salinas", "stock": 3, "min": 2, "unitCost": 78000 },
-    { "id": "inv-5", "tenantId": "t-hvac", "name": "Correa B-52", "sku": "COR-B52", "location": "Vehículo 1 · P. Muñoz", "stock": 11, "min": 6, "unitCost": 9800 },
-    { "id": "inv-6", "tenantId": "t-vapor", "name": "Válvula seguridad bronce 2\"", "sku": "VLV-CAL-200", "location": "Bodega Vapor Quilicura", "stock": 1, "min": 2, "unitCost": 380000 },
-    { "id": "inv-7", "tenantId": "t-vapor", "name": "Empaquetadura grafito", "sku": "EMP-GRF-02", "location": "Bodega Vapor Quilicura", "stock": 9, "min": 6, "unitCost": 40000 },
-    { "id": "inv-8", "tenantId": "t-vapor", "name": "Contactor tripolar 25A", "sku": "CTR-25A", "location": "Vehículo 4 · L. Herrera", "stock": 4, "min": 6, "unitCost": 32500 },
-    { "id": "inv-9", "tenantId": "t-vapor", "name": "Aceite sintético compresor (L)", "sku": "ACE-CMP-S", "location": "Bodega Vapor Quilicura", "stock": 24, "min": 12, "unitCost": 18500 },
-    { "id": "inv-10", "tenantId": "t-vapor", "name": "Kit sellos compresor tornillo", "sku": "KIT-CMP3", "location": "Bodega Vapor Quilicura", "stock": 2, "min": 2, "unitCost": 260000 }
+    {
+      "id": "inv-1",
+      "tenantId": "t-hvac",
+      "name": "Filtro plisado G4 24x24\"",
+      "sku": "FLT-G4-24",
+      "location": "Bodega HVAC Central",
+      "stock": 28,
+      "min": 12,
+      "unitCost": 18500
+    },
+    {
+      "id": "inv-2",
+      "tenantId": "t-hvac",
+      "name": "Refrigerante R410A (kg)",
+      "sku": "REF-410A",
+      "location": "Vehículo 1 · P. Muñoz",
+      "stock": 14,
+      "min": 10,
+      "unitCost": 29500
+    },
+    {
+      "id": "inv-3",
+      "tenantId": "t-hvac",
+      "name": "Rodamiento SKF 6205",
+      "sku": "ROD-6205",
+      "location": "Bodega HVAC Central",
+      "stock": 6,
+      "min": 8,
+      "unitCost": 23000
+    },
+    {
+      "id": "inv-4",
+      "tenantId": "t-hvac",
+      "name": "Sello mecánico 1\"",
+      "sku": "SEL-100",
+      "location": "Vehículo 2 · J. Salinas",
+      "stock": 3,
+      "min": 2,
+      "unitCost": 78000
+    },
+    {
+      "id": "inv-5",
+      "tenantId": "t-hvac",
+      "name": "Correa B-52",
+      "sku": "COR-B52",
+      "location": "Vehículo 1 · P. Muñoz",
+      "stock": 11,
+      "min": 6,
+      "unitCost": 9800
+    },
+    {
+      "id": "inv-6",
+      "tenantId": "t-vapor",
+      "name": "Válvula seguridad bronce 2\"",
+      "sku": "VLV-CAL-200",
+      "location": "Bodega Vapor Quilicura",
+      "stock": 1,
+      "min": 2,
+      "unitCost": 380000
+    },
+    {
+      "id": "inv-7",
+      "tenantId": "t-vapor",
+      "name": "Empaquetadura grafito",
+      "sku": "EMP-GRF-02",
+      "location": "Bodega Vapor Quilicura",
+      "stock": 9,
+      "min": 6,
+      "unitCost": 40000
+    },
+    {
+      "id": "inv-8",
+      "tenantId": "t-vapor",
+      "name": "Contactor tripolar 25A",
+      "sku": "CTR-25A",
+      "location": "Vehículo 4 · L. Herrera",
+      "stock": 4,
+      "min": 6,
+      "unitCost": 32500
+    },
+    {
+      "id": "inv-9",
+      "tenantId": "t-vapor",
+      "name": "Aceite sintético compresor (L)",
+      "sku": "ACE-CMP-S",
+      "location": "Bodega Vapor Quilicura",
+      "stock": 24,
+      "min": 12,
+      "unitCost": 18500
+    },
+    {
+      "id": "inv-10",
+      "tenantId": "t-vapor",
+      "name": "Kit sellos compresor tornillo",
+      "sku": "KIT-CMP3",
+      "location": "Bodega Vapor Quilicura",
+      "stock": 2,
+      "min": 2,
+      "unitCost": 260000
+    }
   ],
   "monthlyHistory": {
     "t-hvac": [
-      { "month": "2026-07", "label": "Jul 2026", "ingresos": 8200000, "costos": 5100000, "hhTotal": 520, "hhProd": 406, "cumplimiento": 89, "prev": 28, "corr": 11 },
-      { "month": "2026-08", "label": "Ago 2026", "ingresos": 8750000, "costos": 5320000, "hhTotal": 548, "hhProd": 430, "cumplimiento": 91, "prev": 30, "corr": 12 },
-      { "month": "2026-09", "label": "Sep 2026", "ingresos": 9400000, "costos": 5650000, "hhTotal": 580, "hhProd": 458, "cumplimiento": 92, "prev": 31, "corr": 10 },
-      { "month": "2026-10", "label": "Oct 2026", "ingresos": 9120000, "costos": 5580000, "hhTotal": 562, "hhProd": 442, "cumplimiento": 90, "prev": 29, "corr": 13 },
-      { "month": "2026-11", "label": "Nov 2026", "ingresos": 10150000, "costos": 5980000, "hhTotal": 610, "hhProd": 488, "cumplimiento": 94, "prev": 33, "corr": 11 },
-      { "month": "2026-12", "label": "Dic 2026", "ingresos": 10850000, "costos": 6250000, "hhTotal": 640, "hhProd": 518, "cumplimiento": 93, "prev": 35, "corr": 10 }
+      {
+        "month": "2026-07",
+        "label": "Jul 2026",
+        "ingresos": 8200000,
+        "costos": 5100000,
+        "hhTotal": 520,
+        "hhProd": 406,
+        "cumplimiento": 89,
+        "prev": 28,
+        "corr": 11
+      },
+      {
+        "month": "2026-08",
+        "label": "Ago 2026",
+        "ingresos": 8750000,
+        "costos": 5320000,
+        "hhTotal": 548,
+        "hhProd": 430,
+        "cumplimiento": 91,
+        "prev": 30,
+        "corr": 12
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep 2026",
+        "ingresos": 9400000,
+        "costos": 5650000,
+        "hhTotal": 580,
+        "hhProd": 458,
+        "cumplimiento": 92,
+        "prev": 31,
+        "corr": 10
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct 2026",
+        "ingresos": 9120000,
+        "costos": 5580000,
+        "hhTotal": 562,
+        "hhProd": 442,
+        "cumplimiento": 90,
+        "prev": 29,
+        "corr": 13
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov 2026",
+        "ingresos": 10150000,
+        "costos": 5980000,
+        "hhTotal": 610,
+        "hhProd": 488,
+        "cumplimiento": 94,
+        "prev": 33,
+        "corr": 11
+      },
+      {
+        "month": "2026-12",
+        "label": "Dic 2026",
+        "ingresos": 10850000,
+        "costos": 6250000,
+        "hhTotal": 640,
+        "hhProd": 518,
+        "cumplimiento": 93,
+        "prev": 35,
+        "corr": 10
+      }
     ],
     "t-vapor": [
-      { "month": "2026-07", "label": "Jul 2026", "ingresos": 7900000, "costos": 5300000, "hhTotal": 510, "hhProd": 388, "cumplimiento": 86, "prev": 24, "corr": 13 },
-      { "month": "2026-08", "label": "Ago 2026", "ingresos": 8400000, "costos": 5520000, "hhTotal": 540, "hhProd": 412, "cumplimiento": 88, "prev": 26, "corr": 12 },
-      { "month": "2026-09", "label": "Sep 2026", "ingresos": 9100000, "costos": 5980000, "hhTotal": 572, "hhProd": 440, "cumplimiento": 90, "prev": 28, "corr": 14 },
-      { "month": "2026-10", "label": "Oct 2026", "ingresos": 8800000, "costos": 5840000, "hhTotal": 555, "hhProd": 424, "cumplimiento": 88, "prev": 27, "corr": 15 },
-      { "month": "2026-11", "label": "Nov 2026", "ingresos": 9750000, "costos": 6120000, "hhTotal": 605, "hhProd": 472, "cumplimiento": 91, "prev": 30, "corr": 12 },
-      { "month": "2026-12", "label": "Dic 2026", "ingresos": 10450000, "costos": 6680000, "hhTotal": 638, "hhProd": 498, "cumplimiento": 90, "prev": 31, "corr": 14 }
+      {
+        "month": "2026-07",
+        "label": "Jul 2026",
+        "ingresos": 7900000,
+        "costos": 5300000,
+        "hhTotal": 510,
+        "hhProd": 388,
+        "cumplimiento": 86,
+        "prev": 24,
+        "corr": 13
+      },
+      {
+        "month": "2026-08",
+        "label": "Ago 2026",
+        "ingresos": 8400000,
+        "costos": 5520000,
+        "hhTotal": 540,
+        "hhProd": 412,
+        "cumplimiento": 88,
+        "prev": 26,
+        "corr": 12
+      },
+      {
+        "month": "2026-09",
+        "label": "Sep 2026",
+        "ingresos": 9100000,
+        "costos": 5980000,
+        "hhTotal": 572,
+        "hhProd": 440,
+        "cumplimiento": 90,
+        "prev": 28,
+        "corr": 14
+      },
+      {
+        "month": "2026-10",
+        "label": "Oct 2026",
+        "ingresos": 8800000,
+        "costos": 5840000,
+        "hhTotal": 555,
+        "hhProd": 424,
+        "cumplimiento": 88,
+        "prev": 27,
+        "corr": 15
+      },
+      {
+        "month": "2026-11",
+        "label": "Nov 2026",
+        "ingresos": 9750000,
+        "costos": 6120000,
+        "hhTotal": 605,
+        "hhProd": 472,
+        "cumplimiento": 91,
+        "prev": 30,
+        "corr": 12
+      },
+      {
+        "month": "2026-12",
+        "label": "Dic 2026",
+        "ingresos": 10450000,
+        "costos": 6680000,
+        "hhTotal": 638,
+        "hhProd": 498,
+        "cumplimiento": 90,
+        "prev": 31,
+        "corr": 14
+      }
     ]
   },
   "pricingPlans": [
     {
       "id": "base",
-      "name": "Plan 1 · Base Operativa",
-      "tagline": "Ordena hoy la operación, la agenda, el inventario, las visitas y la rentabilidad por OT.",
-      "priceClp": 650000,
-      "timeline": "4 semanas",
-      "upgradeText": "Punto de partida (núcleo listo para crecer)",
-      "supportMonthlyClp": 45000,
-      "recommended": false,
-      "features": [
-        "1 empresa activa (base preparada multi-tenant)",
-        "Clientes, edificios, activos y bitácora por edificio",
-        "Historial completo de visitas realizadas con checklist e informe PDF",
-        "Agenda semanal Drag & Drop con barras de capacidad HH",
-        "Inventario por bodega y vehículo con alerta de stock mínimo",
-        "Consolidación de gastos, facturas de compra/venta y beneficio neto por OT",
-        "Cuentas por cobrar con Aging y exportación CSV para el contador"
-      ]
-    },
-    {
-      "id": "base-multi",
-      "name": "Plan 1B · Base Multi-Empresa",
-      "tagline": "Toda la operación base más gestión multi-empresa (hasta 3 razones sociales) y Vista Holding.",
+      "name": "Plan 1 · Base Operativo MVP",
+      "tagline": "Todo lo levantado en reunión: Condominios, Mercado Público, inventario técnico, planificación diaria, corte día 15 y créditos en Finanzas.",
       "priceClp": 800000,
-      "timeline": "4–5 semanas",
-      "upgradeText": "Upgrade desde Plan 1: +$150.000",
+      "timeline": "2 semanas",
+      "upgradeText": "Upgrade a Full Suite + IA: +$600.000 (ahorras $200.000)",
       "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
-        "Todo lo incluido en el Plan 1 · Base Operativa",
-        "Hasta 3 empresas aisladas por RUT con seguridad RLS",
-        "Selector superior de empresas y Vista Consolidada Holding",
-        "Consolidación de costos, facturas y beneficio por empresa y Holding",
-        "Edificios, agenda Drag & Drop, inventario y reportes separados por RUT",
-        "Base lista para sumar App Terreno, Portal Cliente o IA cuando lo necesites"
+        "Condominios y Mercado Público (ID licitación, oferta, link y carga de documentos)",
+        "Preventivas con planificación mensual y vista diaria fácilmente modificable + Drag & Drop",
+        "Correctivas (solicitud o detectadas en preventiva) con HH + materiales → cotización",
+        "Inventario técnico por cliente (bombas, válvulas, tableros, historial — técnico/jefatura/admin)",
+        "Planes de trabajo paso a paso dinámicos por mantención (jefatura o técnico)",
+        "Ficha de atención técnica (versión web) con parámetros medidos, fotos, recepción e historial PDF",
+        "Facturación diferenciada (preventivas directas vs. estados correctivas) + Corte Día 15",
+        "Centro de costos + Planillas de Créditos y Cuotas (mes actual vs. anteriores) en Finanzas",
+        "3 perfiles en versión web: Jefatura/Admin, Finanzas/Facturación (dinero y Corte 15) y Técnicos con pestañas propias (fichas, visitas, inventario y boletas sin ver márgenes)"
       ]
     },
     {
-      "id": "multi",
-      "name": "Plan 2 · Multi-Empresa + Terreno",
-      "tagline": "Opera varias razones sociales y coordina cuadrillas y clientes desde un solo lugar.",
-      "priceClp": 1250000,
-      "timeline": "6 semanas",
-      "upgradeText": "Upgrade desde Plan 1B: +$450.000",
-      "supportMonthlyClp": 45000,
-      "recommended": false,
-      "features": [
-        "Todo lo incluido en el Plan 1B · Base Multi-Empresa",
-        "Roles y permisos diferenciados (Gerencia, Coord., Admin., Técnico, Cliente)",
-        "App Móvil Terreno (PWA) con agenda mensual, horas, trabajo realizado y firma digital",
-        "Portal de clientes de solo lectura (sin costos ni márgenes internos)",
-        "Descuento automático de inventario desde terreno",
-        "Reporte mensual editorial imprimible en PDF"
-      ]
-    },
-    {
-      "id": "ia",
-      "name": "Plan 3 · Suite Inteligente IA",
-      "tagline": "Elimina la digitación manual de facturas y protege tu margen en tiempo real.",
-      "priceClp": 1850000,
-      "timeline": "8 semanas",
-      "upgradeText": "Upgrade desde Plan 2: +$600.000",
+      "id": "full",
+      "name": "Plan 2 · Modelo Full Suite + IA",
+      "tagline": "Incluye el 100% del Plan Base MVP más la App Móvil Terreno (PWA) para técnicos y los 3 módulos extra: Informes PDF con IA iterativa, OCR de boletas y Portal Cliente.",
+      "priceClp": 1400000,
+      "timeline": "1 mes (2 sem. Base + 2 sem. resto)",
+      "upgradeText": "Incluye los 3 extras ($800k sep.) · Ahorro de $200.000",
       "supportMonthlyClp": 45000,
       "recommended": true,
       "features": [
-        "Todo lo incluido en los Planes 1 y 2",
-        "Hasta 6 empresas en el Holding con EERR consolidado",
-        "Escáner OCR de Facturas y Boletas con IA (foto/PDF → imputación a OT)",
-        "Centinela IA de Presupuestos y Márgenes Bajos + adicional sugerido",
-        "Alertas de sobrecosto en tiempo real y cálculo automático de presupuesto adicional",
-        "Cierre mensual congelado y auditoría de acciones sensibles",
-        "Exportación CSV/Excel limpia para contabilidad"
+        "Todo lo incluido en el Plan 1 · Base Operativo MVP (9 módulos web + 3 perfiles)",
+        "App Móvil Terreno (PWA) dedicada para teléfono (check-in/out, pauta, boletas y firma táctil)",
+        "Extra 1 · Informes PDF para Clientes con IA Iterativa (API + fotos + ficha + cotización)",
+        "Extra 2 · Escáner OCR IA de Boletas y Facturas imputado directo al centro de costos / OT",
+        "Extra 2 · Centinela IA de Presupuestos y Márgenes con adicional sugerido",
+        "Extra 3 · Portal Cliente de solo lectura (sin costos ni márgenes internos)",
+        "Extra 3 · Multi-Empresa / Holding (hasta 3 razones sociales + Vista Consolidada)",
+        "Capacitación completa a jefatura, cuadrillas y secretaría/finanzas"
+      ]
+    }
+  ],
+  "pricingAddons": [
+    {
+      "id": "addon-ia-informes",
+      "code": "EXTRA 1",
+      "name": "Informes PDF para Clientes con IA Iterativa",
+      "priceClp": 350000,
+      "tagline": "Integración vía API de IA para redactar y pulir iterativamente informes PDF a partir de fotos, ficha de atención y cotización.",
+      "features": [
+        "Carga automática de ficha técnica, pasos, parámetros y cotización",
+        "Refinamiento iterativo con instrucciones o prompts rápidos (v1 → v2 → v3)",
+        "Vista previa profesional sin costos internos + exportación a PDF",
+        "Conectable a API de IA (Gemini u otra) con llave propia del cliente"
+      ]
+    },
+    {
+      "id": "addon-ocr-centinela",
+      "code": "EXTRA 2",
+      "name": "Escáner OCR IA + Centinela de Márgenes",
+      "priceClp": 250000,
+      "tagline": "Digitaliza boletas y facturas desde foto/PDF directo a la OT y alerta desviaciones antes del cierre.",
+      "features": [
+        "Extracción de RUT, folio, ítems, neto, IVA y total en segundos",
+        "Imputación directa a centro de costos / presupuesto / crédito",
+        "Alertas tempranas cuando una OT baja de la meta de margen",
+        "Cálculo automático de adicional sugerido a cotizar"
+      ]
+    },
+    {
+      "id": "addon-portal-multi",
+      "code": "EXTRA 3",
+      "name": "Portal Cliente + Multi-Empresa / Holding",
+      "priceClp": 200000,
+      "tagline": "Transparencia para administradores de condominios y soporte para hasta 3 razones sociales.",
+      "features": [
+        "Portal de solo lectura para condominios y mandantes (sin costos internos)",
+        "Ingreso de solicitudes correctivas directamente desde el portal",
+        "Hasta 3 empresas aisladas por RUT con selector superior y Vista Holding",
+        "Auditoría y reportes consolidados por empresa"
       ]
     }
   ]

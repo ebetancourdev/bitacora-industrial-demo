@@ -22,7 +22,7 @@ import {
   Wrench,
   X,
 } from 'lucide-react';
-import type { AppView, Database, PlanId } from '../types/domain';
+import type { AppView, Database, PlanId, UserRole } from '../types/domain';
 import { computeOtFinancials, derivedStatus } from '../utils/format';
 import { ModalShell } from './ui';
 
@@ -32,23 +32,50 @@ interface NavItem {
   icon: React.ElementType;
   section?: string;
   minPlan: PlanId;
+  roles: UserRole[];
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: 'resumen', label: 'Resumen', icon: LayoutDashboard, section: 'Operación', minPlan: 'base' },
-  { id: 'consolidacion', label: 'Consolidación OT', icon: FileSpreadsheet, minPlan: 'base' },
-  { id: 'historial', label: 'Historial de visitas', icon: ClipboardCheck, minPlan: 'base' },
-  { id: 'edificios', label: 'Edificios', icon: Building2, minPlan: 'base' },
-  { id: 'ordenes', label: 'Órdenes de trabajo', icon: Wrench, minPlan: 'base' },
-  { id: 'agenda', label: 'Agenda y despacho', icon: Calendar, minPlan: 'base' },
-  { id: 'facturacion', label: 'Facturas y cobranza', icon: Receipt, section: 'Comercial', minPlan: 'base' },
-  { id: 'finanzas', label: 'Reporte mensual', icon: BarChart3, minPlan: 'base' },
-  { id: 'inventario', label: 'Inventario', icon: Package, section: 'Operación ampliada', minPlan: 'base' },
-  { id: 'portal', label: 'Portal cliente', icon: Globe, minPlan: 'multi' },
-  { id: 'ia', label: 'Inteligencia Artificial', icon: Sparkles, section: 'Inteligencia', minPlan: 'ia' },
+  // Technician dedicated tabs
+  { id: 'tech-fichas', label: 'Mis visitas y fichas', icon: ClipboardCheck, section: 'Espacio Técnico', minPlan: 'base', roles: ['tecnico'] },
+  { id: 'tech-compras', label: 'Mis compras y boletas', icon: Receipt, minPlan: 'base', roles: ['tecnico'] },
+
+  // Shared / Management / Finance tabs
+  { id: 'resumen', label: 'Resumen', icon: LayoutDashboard, section: 'Operación', minPlan: 'base', roles: ['jefatura', 'finanzas'] },
+  { id: 'consolidacion', label: 'Consolidación OT', icon: FileSpreadsheet, minPlan: 'base', roles: ['jefatura', 'finanzas'] },
+  { id: 'historial', label: 'Historial y fichas', icon: ClipboardCheck, minPlan: 'base', roles: ['jefatura', 'tecnico'] },
+  { id: 'edificios', label: 'Condominios y MP', icon: Building2, minPlan: 'base', roles: ['jefatura', 'finanzas', 'tecnico'] },
+  { id: 'ordenes', label: 'Órdenes de trabajo', icon: Wrench, minPlan: 'base', roles: ['jefatura'] },
+  { id: 'agenda', label: 'Agenda mensual/diaria', icon: Calendar, minPlan: 'base', roles: ['jefatura', 'tecnico'] },
+  { id: 'facturacion', label: 'Facturación y Corte 15', icon: Receipt, section: 'Comercial y Finanzas', minPlan: 'base', roles: ['jefatura', 'finanzas'] },
+  { id: 'finanzas', label: 'Finanzas y créditos', icon: BarChart3, minPlan: 'base', roles: ['jefatura', 'finanzas'] },
+  { id: 'inventario', label: 'Bodega e insumos', icon: Package, section: 'Bodega y Extras', minPlan: 'base', roles: ['jefatura', 'tecnico'] },
+  { id: 'portal', label: 'Portal cliente', icon: Globe, minPlan: 'full', roles: ['jefatura'] },
+  { id: 'ia', label: 'Informes e IA', icon: Sparkles, section: 'Inteligencia', minPlan: 'full', roles: ['jefatura', 'finanzas'] },
 ];
 
-const PLAN_RANK: Record<PlanId, number> = { base: 1, 'base-multi': 2, multi: 3, ia: 4 };
+const PLAN_RANK: Record<PlanId, number> = { base: 1, full: 2 };
+
+const ROLE_META: Record<UserRole, { short: string; label: string; desc: string; badgeCls: string }> = {
+  jefatura: {
+    short: 'Jefatura',
+    label: 'Jefatura / Admin',
+    desc: 'Control total operativo y comercial',
+    badgeCls: 'bg-[#FBF1EB] text-[#9E4B20] border-[#E6C9B5]',
+  },
+  finanzas: {
+    short: 'Finanzas',
+    label: 'Finanzas / Fact.',
+    desc: 'Corte día 15, créditos y costos',
+    badgeCls: 'bg-[#E4F3EC] text-[#15694A] border-[#9CD1BA]',
+  },
+  tecnico: {
+    short: 'Técnico',
+    label: 'Técnico',
+    desc: 'Fichas, visitas, inventario y boletas',
+    badgeCls: 'bg-[#E8F0F8] text-[#1E4B7A] border-[#BFD3EA]',
+  },
+};
 
 export function Layout({
   db,
@@ -58,6 +85,10 @@ export function Layout({
   setActiveTenantId,
   previewPlan,
   setPreviewPlan,
+  activeRole,
+  onSwitchRole,
+  activeTechId,
+  setActiveTechId,
   onBackToProposal,
   onOpenOcr,
   onOpenFieldMode,
@@ -73,6 +104,10 @@ export function Layout({
   setActiveTenantId: (id: string) => void;
   previewPlan: PlanId;
   setPreviewPlan: (p: PlanId) => void;
+  activeRole: UserRole;
+  onSwitchRole: (r: UserRole) => void;
+  activeTechId: string;
+  setActiveTechId: (id: string) => void;
   onBackToProposal: () => void;
   onOpenOcr: () => void;
   onOpenFieldMode: () => void;
@@ -107,9 +142,9 @@ export function Layout({
     [db, visibleOts],
   );
 
-  const hasMultiTenant = previewPlan !== 'base';
-  const hasFieldAndPortal = previewPlan === 'multi' || previewPlan === 'ia';
-  const maxTenants = previewPlan === 'base' ? 1 : previewPlan === 'ia' ? 6 : 3;
+  const hasMultiTenant = previewPlan === 'full';
+  const hasFieldMode = previewPlan === 'full'; // App Móvil Terreno (PWA) incluida en Full Suite + IA (en Base usan versión web)
+  const maxTenants = previewPlan === 'base' ? 1 : 3;
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -128,10 +163,22 @@ export function Layout({
 
   const currentNav = NAV_ITEMS.find((n) => n.id === activeView);
   const visibleNavItems = useMemo(
-    () => NAV_ITEMS.filter((item) => PLAN_RANK[previewPlan] >= PLAN_RANK[item.minPlan]),
-    [previewPlan],
+    () =>
+      NAV_ITEMS.filter(
+        (item) =>
+          PLAN_RANK[previewPlan] >= PLAN_RANK[item.minPlan] &&
+          item.roles.includes(activeRole),
+      ),
+    [previewPlan, activeRole],
   );
   const singleTenant = db.tenants[0];
+  const scopedTechs = useMemo(
+    () =>
+      activeTenantId === 'holding'
+        ? db.technicians
+        : db.technicians.filter((t) => t.tenantId === activeTenantId),
+    [db.technicians, activeTenantId],
+  );
 
   const handlePlanChange = (next: PlanId) => {
     const wasBase = previewPlan === 'base';
@@ -195,7 +242,7 @@ export function Layout({
                 Bitácora
               </div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-[#8E8B83] mt-0.5">
-                {previewPlan === 'base' ? 'Mantención industrial' : 'Multi-Empresa'}
+                {previewPlan === 'base' ? 'Plan Base MVP' : 'Full Suite + IA'}
               </div>
             </div>
           </button>
@@ -227,10 +274,8 @@ export function Layout({
             <div className="space-y-1">
               {(
                 [
-                  { id: 'base', name: '1 · Base Operativa', price: '$650k', desc: '1 empresa · operación' },
-                  { id: 'base-multi', name: '1B · Base Multi', price: '$800k', desc: 'Hasta 3 emp. · solo multi' },
-                  { id: 'multi', name: '2 · Multi + Terreno', price: '$1.25M', desc: 'Holding + Terreno + Portal' },
-                  { id: 'ia', name: '3 · Suite IA ★', price: '$1.85M', desc: 'Hasta 6 emp. + OCR e IA' },
+                  { id: 'base', name: '1 · Plan Base MVP', price: '$800k', desc: '9 módulos web + 3 roles + Créditos' },
+                  { id: 'full', name: '2 · Full Suite + IA ★', price: '$1.40M', desc: 'Base + App PWA + IA + OCR + Portal' },
                 ] as { id: PlanId; name: string; price: string; desc: string }[]
               ).map((opt) => {
                 const on = previewPlan === opt.id;
@@ -262,10 +307,64 @@ export function Layout({
           </div>
         </div>
 
-        {/* Navigation Links — strictly shows only modules included in active plan */}
+        {/* Role / User Profile Switcher (RBAC) */}
+        <div className="px-3 pb-2.5">
+          <div className="rounded-xl border border-white/10 bg-white/[0.04] p-2">
+            <div className="text-[9.5px] uppercase tracking-[0.16em] text-[#8E8B83] font-bold px-1.5 mb-1.5">
+              Usuario activo (rol)
+            </div>
+            <div className="grid grid-cols-3 gap-1">
+              {(['jefatura', 'finanzas', 'tecnico'] as UserRole[]).map((role) => {
+                const on = activeRole === role;
+                return (
+                  <button
+                    key={role}
+                    onClick={() => onSwitchRole(role)}
+                    className={`py-1.5 px-1 rounded-lg text-[10.5px] font-bold transition cursor-pointer ${
+                      on
+                        ? 'bg-[#2A5C8F] text-white'
+                        : 'bg-transparent text-[#B8B4AC] hover:bg-white/8 hover:text-white'
+                    }`}
+                  >
+                    {ROLE_META[role].short}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="text-[9.5px] text-[#9B9890] px-1 mt-1 leading-tight">
+              {ROLE_META[activeRole].desc}
+            </div>
+            {activeRole === 'tecnico' && (
+              <select
+                value={activeTechId}
+                onChange={(e) => setActiveTechId(e.target.value)}
+                aria-label="Seleccionar técnico"
+                className="mt-1.5 w-full rounded-lg bg-[#1D2127] border border-white/15 px-2 py-1 text-[11px] text-white outline-none"
+              >
+                {scopedTechs.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    {t.name} ({t.initials})
+                  </option>
+                ))}
+              </select>
+            )}
+          </div>
+        </div>
+
+        {/* Navigation Links — strictly shows only modules included in active plan and role */}
         <nav className="flex-1 overflow-y-auto scroll-thin px-3 pb-4">
           {visibleNavItems.map((item) => {
             const active = activeView === item.id;
+            const navLabel =
+              activeRole === 'tecnico' && item.id === 'edificios'
+                ? 'Inventario por cliente'
+                : activeRole === 'tecnico' && item.id === 'agenda'
+                  ? 'Planificar visitas'
+                  : activeRole === 'finanzas' && item.id === 'consolidacion'
+                    ? 'Centros de costo OT'
+                    : activeRole === 'finanzas' && item.id === 'resumen'
+                      ? 'Resumen financiero'
+                      : item.label;
             return (
               <React.Fragment key={item.id}>
                 {item.section && (
@@ -289,12 +388,12 @@ export function Layout({
                       active ? 'text-[#E29362]' : 'opacity-75'
                     }`}
                   />
-                  <span className="truncate">{item.label}</span>
+                  <span className="truncate">{navLabel}</span>
                   {item.id === 'ordenes' && overdueCount > 0 ? (
                     <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#C43E3E]/25 text-[#F6A5A5] text-[10px] font-bold font-mono-num">
                       {overdueCount}
                     </span>
-                  ) : item.id === 'ia' && previewPlan === 'ia' && riskCount > 0 ? (
+                  ) : item.id === 'ia' && previewPlan === 'full' && riskCount > 0 ? (
                     <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#C86D3B]/30 text-[#F4BFA0] text-[10px] font-bold font-mono-num">
                       {riskCount}
                     </span>
@@ -307,7 +406,7 @@ export function Layout({
 
         {/* Bottom Utility Actions */}
         <div className="p-3 border-t border-white/8 space-y-2">
-          {hasFieldAndPortal && (
+          {hasFieldMode && activeRole !== 'finanzas' && (
             <button
               onClick={onOpenFieldMode}
               className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E334A] to-[#26415E] border border-[#3B618A]/50 text-white text-xs font-semibold hover:brightness-110 transition cursor-pointer"
@@ -316,7 +415,7 @@ export function Layout({
               <div className="text-left leading-tight flex-1 min-w-0">
                 <div>Modo Terreno (PWA)</div>
                 <div className="text-[10px] font-normal text-[#BBD2EE]">
-                  Agenda mensual, horas y firma
+                  Plan de trabajo, ficha, boletas y firma
                 </div>
               </div>
             </button>
@@ -390,16 +489,17 @@ export function Layout({
               )}
             </div>
 
+            {/* Active Role Pill */}
+            <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${ROLE_META[activeRole].badgeCls}`}>
+              <span>{ROLE_META[activeRole].label}</span>
+            </div>
+
             {/* Active Plan Badge (clean topbar — switching happens in sidebar) */}
-            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#E2DBD0] text-[11px] font-semibold text-[#3B3E45]">
+            <div className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#E2DBD0] text-[11px] font-semibold text-[#3B3E45]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B85A28]" />
               {previewPlan === 'base'
-                ? 'Plan 1 Base · $650.000'
-                : previewPlan === 'base-multi'
-                  ? 'Plan 1B Base Multi · $800.000'
-                  : previewPlan === 'multi'
-                    ? 'Plan 2 Multi + Terreno · $1.250.000'
-                    : 'Plan 3 Suite IA · $1.850.000'}
+                ? 'Plan Base MVP · $800.000'
+                : 'Modelo Full Suite + IA · $1.400.000'}
             </div>
 
             {/* Right Controls: Search + AI OCR 1-click */}
@@ -439,7 +539,7 @@ export function Layout({
                 )}
               </div>
 
-              {previewPlan === 'ia' && (
+              {previewPlan === 'full' && activeRole !== 'tecnico' && (
                 <button
                   onClick={onOpenOcr}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"

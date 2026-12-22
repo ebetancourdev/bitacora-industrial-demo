@@ -17,11 +17,16 @@ import {
   X,
 } from 'lucide-react';
 import type {
+  Asset,
   ChecklistItem,
   Database,
   DerivedOtStatus,
+  OtPriority,
   OtStatus,
+  PaymentModality,
+  TechParameterReading,
   WorkOrder,
+  WorkPlanStep,
 } from '../types/domain';
 import {
   clp,
@@ -57,6 +62,8 @@ export function FieldModeModal({
   activeTenantId,
   onCloseOtFromField,
   onUpdateFieldProgress,
+  onCreateCorrectiveFromPreventive,
+  onAddAsset,
 }: {
   open: boolean;
   onClose: () => void;
@@ -68,6 +75,8 @@ export function FieldModeModal({
     checkout: string;
     hhReal: number;
     checklist: ChecklistItem[];
+    workPlan?: WorkPlanStep[];
+    technicalParams?: TechParameterReading[];
     diagnostico: string;
     trabajoRealizado: string;
     observaciones?: string;
@@ -76,12 +85,26 @@ export function FieldModeModal({
     firmaDataUrl: string | null;
     gastoDesc?: string;
     gastoNeto?: number;
+    gastoModality?: PaymentModality;
+    gastoCuotas?: number;
+    gastoBoleta?: string;
+    gastoTechId?: string;
     fotosAdded: number;
   }) => void;
   onUpdateFieldProgress: (
     otId: string,
     patch: { estado?: OtStatus; checkin?: string | null },
   ) => void;
+  onCreateCorrectiveFromPreventive?: (payload: {
+    originPreventiveOtId: string;
+    title: string;
+    prioridad: OtPriority;
+    desc: string;
+    hhEst: number;
+    hhRate: number;
+    materials: Array<{ name: string; qty: number; unitCost: number }>;
+  }) => unknown;
+  onAddAsset?: (asset: Omit<Asset, 'id' | 'changeHistory'> & { initialNote?: string }) => unknown;
 }) {
   const isHolding = activeTenantId === 'holding';
   const scopedTechs = useMemo(
@@ -112,6 +135,22 @@ export function FieldModeModal({
   const [hhTras, setHhTras] = useState(1);
   const [gastoDesc, setGastoDesc] = useState('');
   const [gastoNeto, setGastoNeto] = useState('');
+  const [gastoModality, setGastoModality] = useState<PaymentModality>('contado');
+  const [gastoCuotas, setGastoCuotas] = useState('3');
+  const [gastoBoleta, setGastoBoleta] = useState('');
+  const [workPlan, setWorkPlan] = useState<WorkPlanStep[]>([]);
+  const [newPlanStep, setNewPlanStep] = useState('');
+  const [techParams, setTechParams] = useState<TechParameterReading[]>([]);
+  const [tpName, setTpName] = useState('');
+  const [tpValue, setTpValue] = useState('');
+  const [tpUnit, setTpUnit] = useState('');
+  const [hallazgoOpen, setHallazgoOpen] = useState(false);
+  const [hTitle, setHTitle] = useState('');
+  const [hHH, setHHH] = useState('3');
+  const [hMatName, setHMatName] = useState('');
+  const [hMatCost, setHMatCost] = useState('45000');
+  const [quickAssetOpen, setQuickAssetOpen] = useState(false);
+  const [qaName, setQaName] = useState('');
   const [recibidoPor, setRecibidoPor] = useState('Jefe de operaciones');
   const [cargoReceptor, setCargoReceptor] = useState('Administración edificio');
   const [hasSigned, setHasSigned] = useState(false);
@@ -184,6 +223,11 @@ export function FieldModeModal({
     setStep(0);
     setCheckin(ot.checkin ?? '09:15');
     setChecklist(ot.checklist.map((c) => ({ ...c })));
+    setWorkPlan((ot.workPlan ?? []).map((s) => ({ ...s })));
+    setTechParams((ot.technicalParams ?? []).map((p) => ({ ...p })));
+    setNewPlanStep('');
+    setHallazgoOpen(false);
+    setQuickAssetOpen(false);
     setFotosAdded(0);
     setDiagnostico(ot.diagnostico ?? '');
     setTrabajoRealizado(ot.trabajoRealizado ?? '');
@@ -193,6 +237,9 @@ export function FieldModeModal({
     setHhTras(est > 1 ? 1 : 0);
     setGastoDesc('');
     setGastoNeto('');
+    setGastoModality('contado');
+    setGastoCuotas('3');
+    setGastoBoleta('');
     setRecibidoPor(ot.recibidoPor ?? 'Jefe de operaciones');
     setCargoReceptor(ot.cargoReceptor ?? 'Administración edificio');
     setHasSigned(false);
@@ -225,6 +272,8 @@ export function FieldModeModal({
       checkout,
       hhReal: hhProd + hhTras,
       checklist,
+      workPlan,
+      technicalParams: techParams,
       diagnostico: diagnostico.trim(),
       trabajoRealizado: trabajoRealizado.trim() || diagnostico.trim() || activeOt.desc,
       observaciones: observaciones.trim(),
@@ -233,6 +282,10 @@ export function FieldModeModal({
       firmaDataUrl,
       gastoDesc: gastoDesc.trim() || undefined,
       gastoNeto: Number(gastoNeto) || undefined,
+      gastoModality,
+      gastoCuotas: gastoModality === 'credito' ? Number(gastoCuotas) || 3 : undefined,
+      gastoBoleta: gastoBoleta.trim() || undefined,
+      gastoTechId: currentTech?.id,
       fotosAdded,
     });
     setActiveOtId(null);
@@ -561,6 +614,107 @@ export function FieldModeModal({
                     <Camera className="w-4 h-4 text-[#E29362]" />
                     Adjuntar foto evidencia ({activeOt.fotos + fotosAdded} total)
                   </button>
+
+                  {/* Plan de trabajo editable por el técnico */}
+                  <div className="pt-2 border-t border-white/10 space-y-2">
+                    <div className="text-[10.5px] uppercase font-bold text-[#E29362]">
+                      Plan de trabajo del día (editable por técnico)
+                    </div>
+                    {workPlan.map((wp) => (
+                      <button
+                        key={wp.id}
+                        type="button"
+                        onClick={() =>
+                          setWorkPlan((prev) =>
+                            prev.map((x) => (x.id === wp.id ? { ...x, done: !x.done } : x)),
+                          )
+                        }
+                        className="w-full p-2.5 rounded-xl bg-[#1A1F26] border border-white/10 flex items-center justify-between text-xs text-left cursor-pointer"
+                      >
+                        <span className={wp.done ? 'line-through text-[#9B9890]' : 'text-white'}>
+                          {wp.text}
+                        </span>
+                        <span className={`text-[10px] font-bold ${wp.done ? 'text-[#86EFAC]' : 'text-[#9B9890]'}`}>
+                          {wp.done ? '✓' : '○'}
+                        </span>
+                      </button>
+                    ))}
+                    <div className="flex gap-1.5">
+                      <input
+                        value={newPlanStep}
+                        onChange={(e) => setNewPlanStep(e.target.value)}
+                        placeholder="Agregar paso propio…"
+                        className="flex-1 px-2.5 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!newPlanStep.trim()) return;
+                          setWorkPlan((prev) => [
+                            ...prev,
+                            { id: `wp-f-${Date.now()}`, text: newPlanStep.trim(), done: false, createdByRole: 'tecnico' },
+                          ]);
+                          setNewPlanStep('');
+                        }}
+                        className="px-3 rounded-xl bg-[#D47A42] text-white text-xs font-bold cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Quick create equipment in client inventory */}
+                  {onAddAsset && (
+                    <div className="pt-2 border-t border-white/10 space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setQuickAssetOpen((v) => !v)}
+                        className="w-full py-2 rounded-xl bg-white/6 hover:bg-white/10 text-xs font-semibold text-[#93C5FD] cursor-pointer"
+                      >
+                        {quickAssetOpen ? 'Ocultar alta de equipo' : '+ Agregar equipo al inventario del cliente'}
+                      </button>
+                      {quickAssetOpen && (
+                        <div className="flex gap-1.5">
+                          <input
+                            value={qaName}
+                            onChange={(e) => setQaName(e.target.value)}
+                            placeholder="Ej: Válvula retención 2''"
+                            className="flex-1 px-2.5 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (!qaName.trim()) return;
+                              onAddAsset({
+                                tenantId: activeOt.tenantId,
+                                buildingId: activeOt.buildingId,
+                                name: qaName.trim(),
+                                system: 'Terreno',
+                                category: 'valvula',
+                                location: 'Sala técnica',
+                                brand: 'Por definir',
+                                model: '—',
+                                serialNumber: '—',
+                                specs: { Origen: `Alta en terreno (${activeOt.code})` },
+                                createdBy: currentTech?.name ?? 'Técnico',
+                                createdByRole: 'tecnico',
+                                norma: 'DS 594',
+                                criticity: 'Media',
+                                lastService: TODAY_ISO,
+                                nextService: '2027-01-22',
+                                status: 'ok',
+                              });
+                              setQaName('');
+                              setQuickAssetOpen(false);
+                            }}
+                            className="px-3 rounded-xl bg-[#1A7F5A] text-white text-xs font-bold cursor-pointer"
+                          >
+                            Guardar
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -602,6 +756,86 @@ export function FieldModeModal({
                       className="w-full px-3 py-2.5 rounded-xl bg-[#1A1F26] border border-white/15 text-xs outline-none focus:border-[#D47A42]"
                     />
                   </div>
+
+                  {/* Parámetros técnicos ficha de atención */}
+                  <div className="pt-2 border-t border-white/10 space-y-2">
+                    <div className="text-[10.5px] uppercase font-bold text-[#93C5FD]">
+                      Parámetros medidos (Ficha de atención)
+                    </div>
+                    {techParams.map((p) => (
+                      <div key={p.id} className="flex justify-between px-3 py-1.5 rounded-lg bg-[#1A1F26] text-[11px]">
+                        <span>{p.param}</span>
+                        <span className="font-mono-num text-[#86EFAC]">{p.value} {p.unit ?? ''}</span>
+                      </div>
+                    ))}
+                    <div className="grid grid-cols-12 gap-1.5">
+                      <input value={tpName} onChange={(e) => setTpName(e.target.value)} placeholder="Parámetro" className="col-span-5 px-2 py-1.5 rounded-lg bg-[#1A1F26] border border-white/15 text-xs" />
+                      <input value={tpValue} onChange={(e) => setTpValue(e.target.value)} placeholder="Valor" className="col-span-3 px-2 py-1.5 rounded-lg bg-[#1A1F26] border border-white/15 text-xs font-mono-num" />
+                      <input value={tpUnit} onChange={(e) => setTpUnit(e.target.value)} placeholder="Un." className="col-span-2 px-2 py-1.5 rounded-lg bg-[#1A1F26] border border-white/15 text-xs" />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!tpName.trim() || !tpValue.trim()) return;
+                          setTechParams((prev) => [
+                            ...prev,
+                            { id: `tp-f-${Date.now()}`, param: tpName.trim(), value: tpValue.trim(), unit: tpUnit.trim() || undefined, status: 'ok' },
+                          ]);
+                          setTpName('');
+                          setTpValue('');
+                          setTpUnit('');
+                        }}
+                        className="col-span-2 rounded-lg bg-[#2A5C8F] text-white text-xs font-bold cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Detectar necesidad correctiva (HH + materiales) */}
+                  {activeOt.tipo === 'preventiva' && onCreateCorrectiveFromPreventive && (
+                    <div className="pt-2 border-t border-white/10 space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => setHallazgoOpen((v) => !v)}
+                        className="w-full py-2 rounded-xl bg-[#D47A42]/20 border border-[#D47A42]/45 text-[#F4BFA0] text-xs font-semibold cursor-pointer"
+                      >
+                        {hallazgoOpen ? 'Cerrar hallazgo correctivo' : 'Detectar correctiva y cotizar (HH + mat.)'}
+                      </button>
+                      {hallazgoOpen && (
+                        <div className="p-3 rounded-xl bg-[#1A1F26] border border-white/12 space-y-2">
+                          <input value={hTitle} onChange={(e) => setHTitle(e.target.value)} placeholder="Trabajo correctivo detectado" className="w-full px-2.5 py-1.5 rounded-lg bg-[#111418] border border-white/15 text-xs" />
+                          <div className="grid grid-cols-2 gap-1.5">
+                            <input type="number" value={hHH} onChange={(e) => setHHH(e.target.value)} placeholder="HH est." className="px-2.5 py-1.5 rounded-lg bg-[#111418] border border-white/15 text-xs font-mono-num" />
+                            <input value={hMatName} onChange={(e) => setHMatName(e.target.value)} placeholder="Material principal" className="px-2.5 py-1.5 rounded-lg bg-[#111418] border border-white/15 text-xs" />
+                          </div>
+                          <div className="flex gap-1.5">
+                            <input type="number" value={hMatCost} onChange={(e) => setHMatCost(e.target.value)} placeholder="Costo mat." className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#111418] border border-white/15 text-xs font-mono-num" />
+                            <button
+                              type="button"
+                              onClick={() => {
+                                if (!hTitle.trim()) return;
+                                onCreateCorrectiveFromPreventive({
+                                  originPreventiveOtId: activeOt.id,
+                                  title: hTitle.trim(),
+                                  prioridad: 'P2',
+                                  desc: `Detectada en terreno durante ${activeOt.code}.`,
+                                  hhEst: Number(hHH) || 3,
+                                  hhRate: 28000,
+                                  materials: hMatName.trim() ? [{ name: hMatName.trim(), qty: 1, unitCost: Number(hMatCost) || 0 }] : [],
+                                });
+                                setHTitle('');
+                                setHMatName('');
+                                setHallazgoOpen(false);
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-[#1A7F5A] text-white text-xs font-bold cursor-pointer"
+                            >
+                              Cotizar
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -649,24 +883,54 @@ export function FieldModeModal({
                   </div>
                   <div className="pt-2 border-t border-white/10 space-y-2">
                     <div className="text-[10.5px] uppercase font-bold text-[#9B9890]">
-                      Gasto menor en terreno (opcional)
+                      Compra / boleta en terreno (Contado o Crédito)
                     </div>
                     <input
                       value={gastoDesc}
                       onChange={(e) => setGastoDesc(e.target.value)}
-                      placeholder="Ej: Pernos, sellante o peaje"
+                      placeholder="¿Qué compraste? Ej: Pernos, sellante o válvula"
                       className="w-full px-3 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs outline-none focus:border-[#D47A42]"
                     />
-                    <input
-                      type="number"
-                      value={gastoNeto}
-                      onChange={(e) => setGastoNeto(e.target.value)}
-                      placeholder="Monto neto CLP"
-                      className="w-full px-3 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs font-mono-num outline-none focus:border-[#D47A42]"
-                    />
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        type="number"
+                        value={gastoNeto}
+                        onChange={(e) => setGastoNeto(e.target.value)}
+                        placeholder="Monto neto CLP"
+                        className="w-full px-3 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs font-mono-num outline-none focus:border-[#D47A42]"
+                      />
+                      <select
+                        value={gastoModality}
+                        onChange={(e) => setGastoModality(e.target.value as PaymentModality)}
+                        className="w-full px-2.5 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs"
+                      >
+                        <option value="contado">Contado</option>
+                        <option value="credito">Crédito (cuotas)</option>
+                      </select>
+                    </div>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input
+                        value={gastoBoleta}
+                        onChange={(e) => setGastoBoleta(e.target.value)}
+                        placeholder="Archivo boleta (ej: b-123.jpg)"
+                        className="w-full px-3 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs"
+                      />
+                      {gastoModality === 'credito' && (
+                        <input
+                          type="number"
+                          min={1}
+                          max={24}
+                          value={gastoCuotas}
+                          onChange={(e) => setGastoCuotas(e.target.value)}
+                          placeholder="N° cuotas"
+                          className="w-full px-3 py-2 rounded-xl bg-[#1A1F26] border border-white/15 text-xs font-mono-num"
+                        />
+                      )}
+                    </div>
                     {Number(gastoNeto) > 0 && (
                       <div className="text-[11px] text-[#86EFAC] font-mono-num">
                         Total c/IVA: {clp(Math.round(Number(gastoNeto) * 1.19))}
+                        {gastoModality === 'credito' ? ` · ${gastoCuotas} cuotas → Finanzas` : ''}
                       </div>
                     )}
                   </div>

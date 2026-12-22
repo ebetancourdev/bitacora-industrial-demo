@@ -121,6 +121,9 @@ export function OcrScannerPanel({
       total: Math.round(neto * 1.19),
       estadoPago: 'pendiente',
       origen: 'ocr_ia',
+      paymentModality: 'contado',
+      buildingId: ot.buildingId,
+      receiptFileName: `${folio || 'F-0001'}.pdf`,
       imageUrl: previewSrc,
     });
   };

@@ -1,114 +1,122 @@
-# 04 · Propuesta Comercial y Presupuestos Incrementales
+# 04 · Propuesta Comercial y Presupuesto a Medida
 
-> **Cliente:** Dirección / Gerencia — Empresas de Mantenimiento Industrial (Holding Multi-Empresa)  
-> **Producto:** **Bitácora Industrial** — Plataforma de Gestión Operativa, Consolidación Financiera por Intervención e Inteligencia Artificial  
+> **Cliente:** Dirección / Gerencia — Empresa de Mantención (Condominios & Mercado Público)  
+> **Producto:** **Bitácora Industrial** — Plataforma de Gestión Operativa, Inventario Técnico, Facturación (Corte Día 15), Finanzas/Créditos e IA  
 > **Moneda:** Pesos chilenos (CLP) · Valores finales (transferencia bancaria o boleta de honorarios)  
-> **Vigencia de la propuesta:** 30 días corridos
+> **Vigencia de la propuesta:** 30 días corridos · **Folio:** `COT-2026-015`
 
 ---
 
 ## 1. Resumen Ejecutivo
 
-Las empresas de mantenimiento industrial pierden rentabilidad en tres fugas silenciosas:
-1. **Trabajo invisible entre empresas:** Cuando existen dos o más razones sociales, consolidar ingresos, gastos, facturas y márgenes en planillas separadas consume días cada mes.
-2. **Desconocimiento del margen real por intervención:** Sin vincular las facturas de proveedores, boletas de terreno, horas hombre reales y factura de venta a cada orden de trabajo (OT), los presupuestos que quedan cortos solo se detectan a fin de mes — cuando ya no es posible cobrar un adicional.
-3. **Digitación manual y falta de control de margen:** Ingresar facturas línea por línea y detectar sobrecostos recién a fin de mes encarece la administración y reduce la rentabilidad real.
-
-**Bitácora Industrial** resuelve las tres fugas sobre **una única arquitectura modular y multi-tenant**. Esto permite partir con la base operativa que aporta valor inmediato desde el primer mes y **escalar de forma incremental** hacia multi-empresa e inteligencia artificial **sin perder datos, sin rehacer código y pagando solo la diferencia**.
+Tras la reunión de levantamiento operativo, se estructuró una propuesta a medida pensada para ordenar de principio a fin la operación de **Condominios** y contratos/postulaciones de **Mercado Público**, permitiendo **partir con un Plan Base Operativo MVP bien desglosado (`$800.000 CLP`)** y escalar cuando lo necesites al **Modelo Full Suite + IA (`$1.400.000 CLP`)** pagando únicamente la diferencia (`+$600.000 CLP`), o sumando módulos extra individuales sin perder datos ni rehacer el sistema.
 
 ---
 
-## 2. Opciones de Inversión (Modelos Incrementales)
+## 2. Opciones de Inversión
 
-| Característica / Módulo | Plan 1 · Base Operativa | Plan 1B · Base Multi-Empresa | Plan 2 · Multi-Empresa + Terreno | Plan 3 · Suite Inteligente IA ★ |
-|---|---:|---:|---:|---:|
-| **Inversión única de desarrollo** | **$650.000** | **$800.000** | **$1.250.000** | **$1.850.000** |
-| **Pago 50% adelanto / 50% entrega** | $325.000 / $325.000 | $400.000 / $400.000 | $625.000 / $625.000 | $925.000 / $925.000 |
-| **Plazo estimado de entrega** | 4 semanas | 4–5 semanas | 6 semanas | 8 semanas |
-| **Costo de upgrade incremental** | Plan inicial | **+$150.000** desde Plan 1 | **+$450.000** desde Plan 1B | **+$600.000** desde Plan 2 |
-| **Empresas (Multi-Tenant)** | 1 empresa activa | **Hasta 3 empresas + Holding** | Hasta 3 empresas + **Holding** | **Hasta 6 empresas** + Holding |
-| **Aislamiento RLS y roles por empresa** | Básico (oficina + admin) | Aislamiento por RUT/RLS | Completo (Gerencia, Coord., Admin., Técnico, Cliente) | Completo + auditoría avanzada |
-| **Maestros, activos y bitácora por edificio** | Incluido | Incluido | Incluido | Incluido |
-| **Historial completo de visitas realizadas** *(detalle, checklist, horarios, firma e informe PDF)* | **Incluido** | **Incluido** | **Incluido** | **Incluido** |
-| **OTs preventivas y correctivas + Agenda Drag & Drop** | **Incluido** *(capacidad HH)* | **Incluido** | **Incluido** | **Incluido** |
-| **Inventario por bodega y vehículo** | **Incluido** *(alertas stock mín.)* | **Incluido** *(por empresa)* | **Incluido** *(+ descuento terreno)* | **Incluido** |
-| **Consolidación de gastos, facturas y beneficios por OT** | **Incluido** *(registro manual)* | **Incluido** *(por empresa y Holding)* | **Incluido** *(por empresa y Holding)* | **Incluido + alertas automáticas de margen** |
-| **Facturas de venta, cobranza y Aging** | Incluido | Incluido | Incluido | Incluido + cierre mensual congelado |
-| **Dashboard y exportación CSV para contador** | Incluido | Incluido | Incluido + Informe PDF editorial | Incluido + EERR Holding consolidado |
-| **App Móvil Terreno (PWA) con firma e informe PDF** | — | — | **Incluido** *(agenda mensual, horas, trabajo, gastos)* | **Incluido** *(+ foto de boleta al escáner IA)* |
-| **Portal Cliente (solo lectura, sin márgenes internos)** | — | — | **Incluido** | **Incluido** |
-| **Escáner OCR de Facturas y Boletas con IA** | — | — | — | **Incluido** *(imagen/PDF → datos + imputación a OT)* |
-| **Centinela IA de Presupuestos y Márgenes Bajos** | — | — | — | **Incluido** *(alerta preventiva + adicional sugerido)* |
-
----
-
-## 3. ¿Por qué el Plan 3 · Suite Inteligente IA es la Opción Recomendada?
-
-El salto desde el Plan 1 ($650.000), Plan 1B ($800.000) o Plan 2 ($1.250.000) hacia el **Plan 3 ($1.850.000)** se paga solo rápidamente gracias a **dos fuentes concretas y medibles de ahorro y margen recuperado** (estimación conservadora para una operación con 2 empresas y ~100–120 OTs mensuales):
-
-| Impacto Económico Mensual Estimado | Conservador / mes |
-|---|---:|
-| **1. Recuperación de margen por alertas tempranas de presupuesto corto** (detectar y gestionar adicionales en 2–4 OTs antes del cierre) | **$450.000 – $850.000** |
-| **2. Ahorro en digitación manual de facturas y rendiciones** (~25–35 horas administrativas al mes eliminadas con OCR IA) | **$220.000 – $350.000** |
-| **Impacto total mensual estimado** | **$670.000 – $1.200.000 / mes** |
-
-> **Retorno estimado de la inversión (Payback):** Entre **1,5 y 2,8 meses** sobre la inversión completa, y menos de **1 mes** respecto a la diferencia incremental de $600.000 frente al Plan 2.
+| Característica / Módulo | Plan 1 · Base Operativo MVP | Plan 2 · Modelo Full Suite + IA ★ |
+|---|---:|---:|
+| **Inversión única de desarrollo** | **$800.000 CLP** | **$1.400.000 CLP** |
+| **Pago 50% adelanto / 50% entrega** | $400.000 / $400.000 | $700.000 / $700.000 |
+| **Plazo estimado de entrega** | 2 semanas | 1 mes *(2 sem. Base + 2 sem. resto)* |
+| **Upgrade incremental desde Base MVP** | Plan inicial | **+$600.000 CLP** *(ahorras $200.000)* |
+| **1. Clientes Condominios + Mercado Público** *(oferta, link y docs)* | **Incluido** | **Incluido** |
+| **2. Preventivas mensuales + vista diaria modificable + Drag & Drop** | **Incluido** | **Incluido** |
+| **3. Correctivas (cliente o detectadas en preventiva) + Cotización HH y materiales** | **Incluido** | **Incluido** |
+| **4. Inventario técnico por cliente** *(bombas, válvulas, historial, ficha)* | **Incluido** *(técnico / jefatura / admin)* | **Incluido** |
+| **5. Planes de trabajo paso a paso dinámicos por mantención** | **Incluido** *(jefatura o técnico)* | **Incluido** |
+| **6. Ficha de atención técnica e historial PDF (versión web)** | **Incluido** | **Incluido** |
+| **7. Facturación diferenciada + Control Corte Día 15 (Secretaría)** | **Incluido** | **Incluido** |
+| **8. Centro de costos + Planillas de Créditos y Cuotas → Finanzas** | **Incluido** | **Incluido** |
+| **App Móvil Terreno (PWA) dedicada para teléfono** | Solo versión web | **Incluida (PWA)** |
+| **Extra 1 · Informes PDF para Clientes con IA Iterativa** *(API + fotos + ficha + cotización)* | Opcional (`+$350.000`) | **Incluido** |
+| **Extra 2 · Escáner OCR IA de Boletas/Facturas + Centinela de Márgenes** | Opcional (`+$250.000`) | **Incluido** |
+| **Extra 3 · Portal Cliente (solo lectura) + Multi-Empresa / Holding** | Opcional (`+$200.000`) | **Incluido** |
 
 ---
 
-## 4. Detalle de Valor por Etapa
+## 3. Desglose Completo del Plan Base Operativo MVP — `$800.000 CLP`
 
-### Plan 1 · Base Operativa — `$650.000 CLP`
-Pensado para ordenar inmediatamente la operación de **1 empresa** y **dejar de perder dinero a ciegas por intervención**.
-- Control completo de clientes, edificios, activos y bitácora histórica.
-- **Historial completo de visitas realizadas** con diagnóstico, checklist, horarios reales, evidencia, recepción e informe PDF.
-- Órdenes de trabajo preventivas y correctivas + **Agenda semanal Drag & Drop con capacidad HH**.
-- **Inventario por bodega y vehículo** con alertas de stock mínimo.
-- **Consolidación unitaria de costos, facturas de compra/venta y beneficio neto por cada OT.**
-- Control de cobranza (Aging), dashboard ejecutivo mensual y exportación limpia para el contador.
+### Perfiles de Usuario y Permisos Incluidos (3 Roles)
 
-### Plan 1B · Base Multi-Empresa — `$800.000 CLP` *(+$150.000 desde Plan 1)*
-Pensado para partir **desde el día 1 con hasta 3 empresas separadas por RUT**, sin pagar todavía por App de Terreno, Portal Cliente ni IA.
-- Todo lo incluido en el Plan 1 · Base Operativa.
-- **Hasta 3 empresas aisladas por RUT/RLS + selector superior y Vista Consolidada Holding.**
-- Consolidación financiera por empresa y global del Holding.
-- Base lista para escalar después hacia Terreno/Portal (`+$450.000`) o Suite IA (`+$1.050.000`).
+| Perfil de usuario | Qué ve y qué puede hacer |
+|---|---|
+| **1. Jefatura / Administración** | Control total: Condominios, licitaciones Mercado Público, planificación mensual/diaria, órdenes, inventario técnico, planes de trabajo, facturación, finanzas y supervisión general. |
+| **2. Finanzas y Facturación** *(Secretaría / Control)* | Acceso enfocado al dinero: Facturación diferenciada, nómina **Corte Día 15**, control de estados en correctivas, **Planillas de Créditos y Cuotas**, Estado de Resultados y Centros de Costo por OT. |
+| **3. Técnicos** *(Pestañas dedicadas)* | Espacio web exclusivo sin costos ni márgenes internos: **Mis visitas y fichas** (crear/completar fichas y pautas), **Planificar visitas**, **Inventario por cliente** (crear/actualizar equipos), **Mis compras y boletas** (contado o crédito en cuotas) y **Bodega/camioneta**. |
 
-### Plan 2 · Multi-Empresa + Terreno — `$1.250.000 CLP` *(+$450.000 desde Plan 1B)*
-Pensado para dueños con **dos o más empresas** y cuadrillas en terreno que necesitan eliminar planillas paralelas, correos sueltos y papeleo.
-- Todo el Plan 1B, más roles granulares por empresa y usuario.
-- **App Móvil Terreno (PWA):** agenda mensual, horas trabajadas por OT, estado, trabajo realizado, gastos y firma digital.
-- **Portal de Cliente** de solo lectura (sin costos ni márgenes internos).
-- Descuento automático de inventario desde terreno y **reporte mensual editorial en PDF**.
+### Módulos Incluidos (9 módulos completos)
 
-### Plan 3 · Suite Inteligente IA — `$1.850.000 CLP` *(+$600.000 desde Plan 2)* ★ Recomendado
-La plataforma completa que automatiza la captura de facturas y protege tu margen en tiempo real.
-- Todo el Plan 1, Plan 1B y Plan 2, con **hasta 6 empresas en el Holding**.
-- **Escáner OCR de Facturas y Boletas con IA:** fotografía una factura desde oficina o terreno y la plataforma extrae RUT, folio, ítems, neto, IVA y total, imputándola a la OT correspondiente en segundos.
-- **Centinela IA de Presupuestos y Márgenes:** detecta en tiempo real cuando una intervención se está comiendo el margen o supera el presupuesto antes de cerrar, explica la causa y sugiere el monto exacto de adicional a cotizar.
-- Cierre contable mensual congelado, auditoría de acciones sensibles y exportación limpia CSV/Excel para contabilidad.
+1. **Clientes diferenciados: Condominios y Mercado Público**
+   - **Condominios** (reemplaza etiqueta "Edificios"): administración de comunidad/cliente, comuna, contratos (mensualidad neta, visitas/mes, bolsa de horas, vigencia), SLA (P1/P2) y bitácora viva acumulada.
+   - **Mercado Público:** ID de licitación, organismo mandante, monto de oferta, estado de postulación, orden de compra (OC), **link directo al portal** y **repositorio para subir documentos adjuntos** (bases, oferta, anexos, OC, resoluciones).
+2. **Inventario Técnico Completo por Cliente**
+   - Fichas técnicas adecuadas por tipo de equipo (**bombas, válvulas, tableros eléctricos, calderas, climatización**).
+   - Marca, modelo, N° de serie, ubicación, especificaciones técnicas e **historial de cambios y mantenciones**.
+   - Creación y actualización habilitada para **técnicos, jefatura y administrador**.
+3. **Planificación Preventiva Mensual, Diaria Modificable y Agenda Drag & Drop**
+   - Calendario mensual ordenado por cliente y fecha.
+   - Vista diaria ágil para modificar fácilmente fecha, hora de inicio y técnico asignado.
+   - **Agenda semanal Drag & Drop** con columna *Sin programar* y barras de capacidad de Horas Hombre (40 h/semana).
+4. **Planes de Trabajo Dinámicos por Mantención**
+   - Pauta paso a paso específica por visita y cliente (no necesariamente igual entre visitas del mismo condominio).
+   - La **jefatura** puede prepararla y enviarla antes, o el **técnico** puede crear/ajustar su propia pauta para ese día.
+5. **Mantenciones Correctivas y Cotización desde Terreno**
+   - Ingreso por solicitud del cliente o **detectada durante una mantención preventiva** (vinculada a la visita de origen).
+   - Asignación de **horas hombre (HH) y materiales a utilizar** para generar la **cotización al cliente** directamente desde el hallazgo.
+6. **Ficha de Atención Técnica e Historial de Visitas (Versión Web)**
+   - Operación completa desde el navegador web para los técnicos: registro de horas/ejecución, pasos ejecutados, **parámetros técnicos medidos** (presiones, amperajes, temperaturas, rangos OK/alerta/crítico), fotografías, diagnóstico, observaciones y recepción/firma digital del cliente.
+   - **Historial completo de visitas** con buscador e informe imprimible en PDF **sin costos internos**. *(La App Móvil Terreno PWA dedicada para teléfono se incluye en el Modelo Full Suite + IA.)*
+7. **Facturación Diferenciada, Corte Día 15 y Cobranza (Aging)**
+   - **Preventivas:** flujo ordenado directo a factura al terminar la visita.
+   - **Correctivas:** control estricto por 8 estados (`Detectada → Cotizada → Aprobada → En ejecución → Terminada → Pendiente facturar → Facturada → Pagada`).
+   - **Bandeja Corte Día 15:** nómina lista para entregar cada 15 de mes a la secretaría con estado de entrega y exportación CSV.
+   - **Cuentas por cobrar (Aging):** al día, 1–30, 31–60 y +60 días con registro de abonos parciales o totales.
+8. **Centro de Costos por Presupuesto + Planillas de Créditos y Cuotas en Finanzas**
+   - Consolidación unitaria por OT de ingreso pactado vs. HH efectivas, facturas de proveedores, boletas de terreno y subcontratos.
+   - Los técnicos registran qué compraron, adjuntan boleta/factura y marcan **contado o crédito con cuotas**.
+   - **Planillas en Finanzas** para visualizar el **crédito del mes**, compras nuevas del mes vs. **cuotas arrastradas de meses anteriores**, agrupadas en vista **General**, **Por Cliente** y **Por Presupuesto / OT**, con control de pago por cuota.
+   - Estado de resultados mensual y exportación CSV/Excel limpia para contabilidad.
+9. **Bodega Central, Camionetas, Alertas Stock y 3 Perfiles con Privacidad**
+   - Inventario de repuestos por bodega y vehículo técnico con alertas de stock mínimo (valorizado visible solo para Jefatura/Finanzas).
+   - Dashboards ejecutivos/financieros y separación estricta de vistas para los 3 perfiles (**Jefatura/Admin**, **Finanzas/Facturación** y **Técnicos**).
+
+---
+
+## 4. Módulos Extra Opcionales (Escalabilidad Modular)
+
+Puedes partir con el **Plan Base MVP (`$800.000`)** y sumar uno o varios extras cuando lo necesites:
+
+| Módulo Extra | Inversión individual | Qué incorpora |
+|---|---:|---|
+| **Extra 1 · Informes PDF para Clientes con IA Iterativa** | **+$350.000 CLP** | Integración vía API de IA que toma **fotografías + ficha de atención + cotización**, redacta el borrador ejecutivo y permite **iterar con instrucciones** hasta exportar un informe PDF profesional (sin costos internos). |
+| **Extra 2 · Escáner OCR IA + Centinela de Márgenes** | **+$250.000 CLP** | Extracción automática de RUT, folio, ítems, neto, IVA y total desde foto/PDF de boleta o factura imputada a la OT + alertas tempranas de desviación de presupuesto/margen. |
+| **Extra 3 · Portal Cliente + Multi-Empresa / Holding** | **+$200.000 CLP** | Acceso de solo lectura para administradores de condominios/mandantes (sin costos ni márgenes internos) + soporte hasta 3 empresas aisladas por RUT con Vista Consolidada Holding. |
+
+> **Beneficio Pack Full Suite + IA:** Contratando los 3 extras por separado el total sería `$800.000 + $800.000 = $1.600.000 CLP`. Con el **Modelo Full Suite + IA (`$1.400.000 CLP`)** ahorras **`$200.000 CLP`** (upgrade único desde Base MVP: **`+$600.000 CLP`**) y además se incluye la **App Móvil Terreno (PWA)** dedicada para los técnicos en teléfono.
 
 ---
 
 ## 5. Forma de Pago
 
-Para comenzar el trabajo en cualquiera de las 4 opciones:
+Para iniciar el desarrollo en cualquiera de las opciones:
 
-1. **50% por adelantado** — Kick-off, levantamiento de empresa(s)/RUTs, tarifas HH y configuración inicial de la base de datos.
-2. **50% contra entrega en producción** — Publicación online, carga inicial asistida, capacitación al equipo y entrega de accesos.
+1. **50% por adelantado** — Kick-off, carga de estructura inicial (Condominios, Mercado Público, tarifas HH) y despliegue del entorno online.
+2. **50% contra entrega en producción** — Publicación online, capacitación al equipo (jefatura, técnicos y secretaría/finanzas) y entrega de accesos.
 
 ---
 
 ## 6. Hosting Online, Garantía y Soporte
 
-- **Hosting y base de datos incluidos sin costo mensual:** despliegue en **Netlify** con base de datos en **Supabase** (plan gratuito) para que el sistema esté disponible online desde el primer día.
-- **Garantía incluida por 6 meses (`$0`):** corrección de eventuales fallas técnicas y acompañamiento inicial durante los primeros 6 meses tras la puesta en marcha.
-- **Soporte opcional desde el mes 7 (post-garantía):** **`$45.000 CLP / mes`** — cubre mantenimiento preventivo del sistema, ajustes menores y soporte técnico prioritario (aplicable a cualquiera de las 4 opciones).
+- **Hosting y base de datos incluidos sin costo mensual (`$0/mes`):** publicación en **Netlify** con base de datos PostgreSQL en **Supabase** (plan gratuito), cuentas directamente a nombre del cliente.
+- **Garantía incluida por 6 meses (`$0`):** corrección de eventuales fallas técnicas y acompañamiento inicial sobre los módulos entregados.
+- **Soporte opcional desde el mes 7 (post-garantía):** **`$45.000 CLP / mes`** — mantenimiento preventivo, monitoreo y ajustes menores prioritarios.
 
 ---
 
 ## 7. Próximos Pasos
 
-1. Revisar en conjunto la **Demo Interactiva de Bitácora Industrial** (con la Vista Propuesta, el Selector Multi-Empresa, la Consolidación de Facturas/Beneficios por OT y el Escáner IA en vivo).
-2. Confirmar el número de razones sociales iniciales, técnicos activos y volumen promedio de OTs/facturas al mes.
-3. Elegir el plan de partida (**Base Operativa**, **Multi-Empresa** o **Suite Inteligente IA**) para fijar fecha de kick-off y cronograma de entregas.
+1. Revisar en conjunto la **Demo Interactiva MVP** (Condominios y Mercado Público, Inventario Técnico, Agenda Mensual/Diaria, Planes de Trabajo, Ficha de Atención, Corte Día 15, Planilla de Créditos y Generador de Informes con IA).
+2. Confirmar la alternativa de partida (**Plan Base MVP `$800.000`** o **Modelo Full Suite + IA `$1.400.000`**).
+3. Fijar fecha de kick-off y carga de clientes/equipos iniciales.

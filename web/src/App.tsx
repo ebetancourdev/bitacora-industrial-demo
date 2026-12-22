@@ -14,6 +14,7 @@ import { FinanceView } from './components/FinanceView';
 import { InventoryView } from './components/InventoryView';
 import { ClientPortalView } from './components/ClientPortalView';
 import { AiHubView } from './components/AiHubView';
+import { TechPurchasesView, TechVisitsFichasView } from './components/TechnicianWorkspaceView';
 import { OtDrawer } from './components/OtDrawer';
 import { OcrScannerModal } from './components/OcrScannerModal';
 import { FieldModeModal } from './components/FieldModeModal';
@@ -26,6 +27,7 @@ export default function App() {
       {s.activeMode === 'propuesta' ? (
         <ProposalView
           plans={s.db.pricingPlans}
+          addons={s.db.pricingAddons}
           onEnterDemo={s.enterDemoWithPlan}
         />
       ) : (
@@ -37,6 +39,10 @@ export default function App() {
           setActiveTenantId={s.setActiveTenantId}
           previewPlan={s.previewPlan}
           setPreviewPlan={s.setPreviewPlan}
+          activeRole={s.activeRole}
+          onSwitchRole={s.switchRole}
+          activeTechId={s.activeTechId}
+          setActiveTechId={s.setActiveTechId}
           onBackToProposal={() => {
             s.setActiveMode('propuesta');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,6 +53,31 @@ export default function App() {
           onResetDemo={s.resetDemo}
           onAddTenant={s.addTenant}
         >
+          {s.activeView === 'tech-fichas' && (
+            <TechVisitsFichasView
+              db={s.db}
+              activeTenantId={s.activeTenantId}
+              activeTechId={s.activeTechId}
+              previewPlan={s.previewPlan}
+              onOpenFieldMode={() => s.setFieldModeOpen(true)}
+              onOpenOt={(id) => s.setSelectedOtId(id)}
+              onCreateOt={s.createWorkOrder}
+              onUpdateStatus={s.updateOtStatus}
+              onAddWorkPlanStep={s.addWorkPlanStep}
+              onToggleWorkPlanStep={s.toggleWorkPlanStep}
+              onRemoveWorkPlanStep={s.removeWorkPlanStep}
+              onUpdateTechnicalParams={s.updateOtTechnicalParams}
+              onCreateCorrectiveFromPreventive={s.createCorrectiveFromPreventive}
+            />
+          )}
+          {s.activeView === 'tech-compras' && (
+            <TechPurchasesView
+              db={s.db}
+              activeTenantId={s.activeTenantId}
+              activeTechId={s.activeTechId}
+              onAddSupplierInvoice={s.addSupplierInvoice}
+            />
+          )}
           {s.activeView === 'resumen' && (
             <DashboardView
               db={s.db}
@@ -74,6 +105,7 @@ export default function App() {
             <VisitHistoryView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              activeRole={s.activeRole}
               onOpenOt={(id) => s.setSelectedOtId(id)}
             />
           )}
@@ -81,10 +113,15 @@ export default function App() {
             <BuildingsView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              activeRole={s.activeRole}
+              activeTechId={s.activeTechId}
               selectedBuildingId={s.selectedBuildingId}
               setSelectedBuildingId={s.setSelectedBuildingId}
               onOpenOt={(id) => s.setSelectedOtId(id)}
               onAddBuilding={s.addBuilding}
+              onAddMercadoPublicoDoc={s.addMercadoPublicoDoc}
+              onAddAsset={s.addAsset}
+              onAddAssetChangeLog={s.addAssetChangeLog}
             />
           )}
           {s.activeView === 'ordenes' && (
@@ -99,8 +136,12 @@ export default function App() {
             <AgendaView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              activeRole={s.activeRole}
+              activeTechId={s.activeTechId}
               onOpenOt={(id) => s.setSelectedOtId(id)}
               onRescheduleOt={s.rescheduleOt}
+              onUpdateOtSchedule={s.updateOtSchedule}
+              onCreateOt={s.createWorkOrder}
             />
           )}
           {s.activeView === 'facturacion' && (
@@ -113,13 +154,21 @@ export default function App() {
               onCreateClientInvoice={s.createClientInvoiceFromOts}
               onRecordPayment={s.recordClientPayment}
               onToggleSupplierPaid={s.toggleSupplierInvoicePaid}
+              onUpdateCorrectiveStage={s.updateCorrectiveStage}
+              onToggleSecretaryDelivery={s.toggleSecretaryDelivery}
             />
           )}
           {s.activeView === 'finanzas' && (
-            <FinanceView db={s.db} activeTenantId={s.activeTenantId} />
+            <FinanceView
+              db={s.db}
+              activeTenantId={s.activeTenantId}
+              onToggleInstallmentPaid={s.toggleInstallmentPaid}
+              onAddSupplierInvoice={s.addSupplierInvoice}
+              onOpenOt={(id) => s.setSelectedOtId(id)}
+            />
           )}
           {s.activeView === 'inventario' && (
-            <InventoryView db={s.db} activeTenantId={s.activeTenantId} />
+            <InventoryView db={s.db} activeTenantId={s.activeTenantId} activeRole={s.activeRole} />
           )}
           {s.activeView === 'portal' && (
             <ClientPortalView
@@ -145,9 +194,16 @@ export default function App() {
         db={s.db}
         otId={s.selectedOtId}
         previewPlan={s.previewPlan}
+        activeRole={s.activeRole}
         onClose={() => s.setSelectedOtId(null)}
         onUpdateStatus={s.updateOtStatus}
+        onUpdateCorrectiveStage={s.updateCorrectiveStage}
         onToggleChecklist={s.toggleChecklistItem}
+        onAddWorkPlanStep={s.addWorkPlanStep}
+        onToggleWorkPlanStep={s.toggleWorkPlanStep}
+        onRemoveWorkPlanStep={s.removeWorkPlanStep}
+        onUpdateTechnicalParams={s.updateOtTechnicalParams}
+        onCreateCorrectiveFromPreventive={s.createCorrectiveFromPreventive}
         onOpenOcrForOt={(id) => s.openOcrForOt(id)}
         onApplyAdditional={s.applyBudgetAdditional}
         onCreateClientInvoice={s.createClientInvoiceFromOts}
@@ -169,6 +225,8 @@ export default function App() {
         activeTenantId={s.activeTenantId}
         onCloseOtFromField={s.closeOtFromField}
         onUpdateFieldProgress={s.updateOtFieldProgress}
+        onCreateCorrectiveFromPreventive={s.createCorrectiveFromPreventive}
+        onAddAsset={s.addAsset}
       />
 
       {/* Toasts */}

@@ -1,5 +1,11 @@
 import type {
+  AssetCategory,
+  ClientCategory,
   ClientInvoice,
+  CorrectiveStage,
+  CreditInstallment,
+  CreditRow,
+  CreditSummary,
   Database,
   DerivedOtStatus,
   OtFinancials,
@@ -7,6 +13,7 @@ import type {
 } from '../types/domain';
 
 export const TODAY_ISO = '2026-12-22';
+export const CURRENT_MONTH = '2026-12';
 
 export function clp(n: number): string {
   const val = Math.round(n || 0);
@@ -39,6 +46,19 @@ export function addDays(iso: string, days: number): string {
   const d = parseIso(iso);
   d.setDate(d.getDate() + days);
   return toIso(d);
+}
+
+export function addMonthsToYm(ym: string, offset: number): string {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y, (m || 1) - 1 + offset, 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+}
+
+export function monthLabel(ym: string): string {
+  const [y, m] = ym.split('-').map(Number);
+  const d = new Date(y, (m || 1) - 1, 1);
+  const str = d.toLocaleDateString('es-CL', { month: 'short', year: 'numeric' }).replace('.', '');
+  return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
 export function weekMonday(iso: string): string {
@@ -102,6 +122,148 @@ export function clientInvoiceStatus(inv: ClientInvoice): ClientInvoiceStatus {
   if (inv.vence < TODAY_ISO) return 'vencida';
   if (clientInvoicePaid(inv) > 0) return 'parcial';
   return 'emitida';
+}
+
+export const CLIENT_CATEGORY_LABEL: Record<ClientCategory, string> = {
+  condominio: 'Condominio',
+  mercado_publico: 'Mercado Público',
+};
+
+export const ASSET_CATEGORY_LABEL: Record<AssetCategory, string> = {
+  bomba: 'Bomba hidráulica',
+  valvula: 'Válvula / Línea',
+  tablero: 'Tablero eléctrico',
+  caldera: 'Caldera / Vapor',
+  clima: 'Climatización',
+  otro: 'Otro equipo',
+};
+
+export const ASSET_SPEC_TEMPLATES: Record<AssetCategory, string[]> = {
+  bomba: ['Potencia (HP)', 'Caudal (L/min)', 'Altura (m.c.a.)', 'Presión trabajo', 'Diámetro succión/desc.', 'Sello mecánico'],
+  valvula: ['Tipo válvula', 'Diámetro nominal', 'Presión nominal (PN)', 'Material cuerpo', 'Fluido', 'Temperatura máx.'],
+  tablero: ['Tensión nominal', 'Corriente máx. (A)', 'N° circuitos', 'Protección diferencial', 'Grado IP', 'Certificación SEC'],
+  caldera: ['Capacidad (BHP)', 'Presión diseño', 'Combustible', 'Año fabricación', 'N° Registro DS 10', 'Última prueba hidrost.'],
+  clima: ['Capacidad (TR/BTU)', 'Refrigerante', 'Tensión/Fases', 'Caudal aire (CFM)', 'Tipo filtro', 'Nivel ruido (dB)'],
+  otro: ['Capacidad', 'Alimentación', 'Dimensiones', 'Normativa aplicable'],
+};
+
+export const CORRECTIVE_STAGES: Array<{
+  id: CorrectiveStage;
+  label: string;
+  bg: string;
+  text: string;
+}> = [
+  { id: 'detectada', label: 'Detectada', bg: 'bg-[#FBF0DC]', text: 'text-[#8A5208]' },
+  { id: 'cotizada', label: 'Cotizada', bg: 'bg-[#E8F0F8]', text: 'text-[#1E4B7A]' },
+  { id: 'aprobada', label: 'Aprobada', bg: 'bg-[#E3F2FD]', text: 'text-[#1565C0]' },
+  { id: 'en_ejecucion', label: 'En ejecución', bg: 'bg-[#EDE9FE]', text: 'text-[#5B21B6]' },
+  { id: 'terminada', label: 'Terminada', bg: 'bg-[#E0F2FE]', text: 'text-[#075985]' },
+  { id: 'pendiente_facturar', label: 'Pend. facturar', bg: 'bg-[#FEF3C7]', text: 'text-[#92400E]' },
+  { id: 'facturada', label: 'Facturada', bg: 'bg-[#E4F3EC]', text: 'text-[#15694A]' },
+  { id: 'pagada', label: 'Pagada', bg: 'bg-[#D1FAE5]', text: 'text-[#065F46]' },
+];
+
+export function correctiveStageMeta(stage?: CorrectiveStage) {
+  return (
+    CORRECTIVE_STAGES.find((s) => s.id === stage) ?? CORRECTIVE_STAGES[0]
+  );
+}
+
+export function buildInstallments(
+  purchaseDateIso: string,
+  totalAmount: number,
+  count: number,
+  firstMonthOffset = 0,
+): CreditInstallment[] {
+  const n = Math.max(1, Math.min(24, Math.round(count)));
+  const startYm = purchaseDateIso.slice(0, 7);
+  const baseAmt = Math.floor(totalAmount / n);
+  const remainder = totalAmount - baseAmt * n;
+  return Array.from({ length: n }, (_, idx) => ({
+    number: idx + 1,
+    dueMonth: addMonthsToYm(startYm, idx + firstMonthOffset),
+    amount: idx === 0 ? baseAmt + remainder : baseAmt,
+    paid: false,
+  }));
+}
+
+export function computeCreditSummary(
+  db: Database,
+  activeTenantId: string,
+  targetMonth: string,
+): CreditSummary {
+  const isHolding = activeTenantId === 'holding';
+  const creditDocs = db.supplierInvoices.filter(
+    (si) =>
+      si.paymentModality === 'credito' &&
+      (isHolding ? true : si.tenantId === activeTenantId),
+  );
+
+  const rows: CreditRow[] = [];
+  let saldoCuotasFuturas = 0;
+
+  for (const doc of creditDocs) {
+    const ot = db.workOrders.find((o) => o.id === doc.workOrderId);
+    const bId = doc.buildingId ?? ot?.buildingId;
+    const building = db.buildings.find((b) => b.id === bId);
+    const tech = doc.purchasedByTechId
+      ? db.technicians.find((t) => t.id === doc.purchasedByTechId)
+      : undefined;
+    const purchaseMonth = doc.fecha.slice(0, 7);
+    const installments = doc.installments ?? [];
+
+    for (const inst of installments) {
+      if (!inst.paid && inst.dueMonth > targetMonth) {
+        saldoCuotasFuturas += inst.amount;
+      }
+      if (inst.dueMonth === targetMonth) {
+        rows.push({
+          invoiceId: doc.id,
+          folio: doc.folio,
+          fechaCompra: doc.fecha,
+          purchaseMonth,
+          origin: purchaseMonth === targetMonth ? 'este_mes' : 'mes_anterior',
+          proveedor: doc.proveedor,
+          creditProvider: doc.creditProvider ?? 'Crédito proveedor',
+          descripcion: doc.descripcion,
+          receiptFileName: doc.receiptFileName,
+          techName: tech?.name ?? 'Oficina / Admin',
+          buildingId: building?.id,
+          buildingName: building?.name ?? 'General',
+          workOrderId: doc.workOrderId,
+          workOrderCode: ot?.code ?? 'SIN-OT',
+          workOrderTitle: ot?.title ?? doc.descripcion,
+          installmentNumber: inst.number,
+          installmentsCount: doc.installmentsCount ?? installments.length,
+          dueMonth: inst.dueMonth,
+          amount: inst.amount,
+          paid: inst.paid,
+          totalCompra: doc.total,
+        });
+      }
+    }
+  }
+
+  const creditoDelMes = rows.reduce((s, r) => s + r.amount, 0);
+  const compradoEsteMes = rows
+    .filter((r) => r.origin === 'este_mes')
+    .reduce((s, r) => s + r.amount, 0);
+  const vieneDeAntes = rows
+    .filter((r) => r.origin === 'mes_anterior')
+    .reduce((s, r) => s + r.amount, 0);
+  const pagadoDelMes = rows.filter((r) => r.paid).reduce((s, r) => s + r.amount, 0);
+  const pendienteDelMes = creditoDelMes - pagadoDelMes;
+
+  return {
+    month: targetMonth,
+    rows,
+    creditoDelMes,
+    compradoEsteMes,
+    vieneDeAntes,
+    pendienteDelMes,
+    pagadoDelMes,
+    saldoCuotasFuturas,
+  };
 }
 
 export function computeOtFinancials(db: Database, ot: WorkOrder): OtFinancials {

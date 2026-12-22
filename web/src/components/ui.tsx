@@ -1,8 +1,15 @@
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
-import type { DerivedOtStatus, OtPriority, OtType, SupplierDocType } from '../types/domain';
-import type { ClientInvoiceStatus } from '../utils/format';
+import type {
+  ClientCategory,
+  CorrectiveStage,
+  DerivedOtStatus,
+  OtPriority,
+  OtType,
+  SupplierDocType,
+} from '../types/domain';
+import { correctiveStageMeta, type ClientInvoiceStatus } from '../utils/format';
 
 export const OT_STATUS_META: Record<
   DerivedOtStatus,
@@ -99,6 +106,30 @@ export function TenantBadge({ name, accent }: { name: string; accent: string }) 
     >
       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
       {name}
+    </span>
+  );
+}
+
+export function ClientCategoryBadge({ category }: { category: ClientCategory }) {
+  const isMp = category === 'mercado_publico';
+  return (
+    <span
+      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-[0.06em] whitespace-nowrap ${
+        isMp
+          ? 'bg-[#E8F0F8] text-[#1E4B7A] border border-[#BFD3EA]'
+          : 'bg-[#F4F0E8] text-[#5C4B38] border border-[#E2DBD0]'
+      }`}
+    >
+      {isMp ? 'Mercado Público' : 'Condominio'}
+    </span>
+  );
+}
+
+export function CorrectiveStageBadge({ stage }: { stage?: CorrectiveStage }) {
+  const meta = correctiveStageMeta(stage);
+  return (
+    <span className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10.5px] font-bold whitespace-nowrap ${meta.bg} ${meta.text}`}>
+      {meta.label}
     </span>
   );
 }

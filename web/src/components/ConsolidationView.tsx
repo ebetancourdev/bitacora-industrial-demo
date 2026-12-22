@@ -50,7 +50,7 @@ export function ConsolidationView({
   onToggleSupplierPaid: (id: string) => void;
 }) {
   const isHolding = activeTenantId === 'holding';
-  const isAiPlan = previewPlan === 'ia';
+  const isAiPlan = previewPlan === 'full';
   const [filter, setFilter] = useState<'todas' | 'riesgo' | 'sin_factura_venta' | 'cerradas'>('todas');
   const [expandedId, setExpandedId] = useState<string | null>('ot-2');
   const [manualModalOtId, setManualModalOtId] = useState<string | null>(null);
@@ -62,6 +62,9 @@ export function ConsolidationView({
   const [mRut, setMRut] = useState('76.400.120-5');
   const [mDesc, setMDesc] = useState('');
   const [mNeto, setMNeto] = useState('');
+  const [mModality, setMModality] = useState<'contado' | 'credito'>('contado');
+  const [mCuotas, setMCuotas] = useState('3');
+  const [mBoleta, setMBoleta] = useState('');
 
   const rows = useMemo(() => {
     const base = isHolding
@@ -147,6 +150,7 @@ export function ConsolidationView({
     if (!targetOt || !mFolio.trim() || !mProveedor.trim() || !neto) return;
     onAddSupplierInvoice({
       tenantId: targetOt.tenantId,
+      buildingId: targetOt.buildingId,
       workOrderId: targetOt.id,
       tipo: mTipo,
       folio: mFolio.trim(),
@@ -158,14 +162,20 @@ export function ConsolidationView({
       neto,
       iva: Math.round(neto * 0.19),
       total: Math.round(neto * 1.19),
-      estadoPago: 'pendiente',
+      estadoPago: mModality === 'contado' ? 'pagada' : 'pendiente',
       origen: 'manual',
+      paymentModality: mModality,
+      creditProvider: mModality === 'credito' ? 'Crédito / Tarjeta empresa' : undefined,
+      installmentsCount: mModality === 'credito' ? Math.max(1, Number(mCuotas) || 3) : undefined,
+      receiptFileName: mBoleta.trim() || `${mFolio.trim()}.pdf`,
     });
     setManualModalOtId(null);
     setMFolio('');
     setMProveedor('');
     setMDesc('');
     setMNeto('');
+    setMModality('contado');
+    setMBoleta('');
   };
 
   return (
@@ -609,6 +619,40 @@ export function ConsolidationView({
               placeholder="125000"
               className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-white text-sm font-mono-num"
             />
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            <div>
+              <label className="block text-xs font-semibold mb-1">Modalidad pago</label>
+              <select
+                value={mModality}
+                onChange={(e) => setMModality(e.target.value as 'contado' | 'credito')}
+                className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-white text-xs"
+              >
+                <option value="contado">Contado</option>
+                <option value="credito">Crédito (cuotas)</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">N° cuotas</label>
+              <input
+                type="number"
+                min={1}
+                max={24}
+                disabled={mModality !== 'credito'}
+                value={mCuotas}
+                onChange={(e) => setMCuotas(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-white text-xs font-mono-num disabled:opacity-45"
+              />
+            </div>
+            <div>
+              <label className="block text-xs font-semibold mb-1">Boleta adjunta</label>
+              <input
+                value={mBoleta}
+                onChange={(e) => setMBoleta(e.target.value)}
+                placeholder="boleta.jpg"
+                className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-white text-xs"
+              />
+            </div>
           </div>
           <div className="pt-2 flex justify-end gap-2">
             <button

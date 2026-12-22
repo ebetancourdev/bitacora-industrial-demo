@@ -11,7 +11,7 @@ import {
   UserCheck,
   XCircle,
 } from 'lucide-react';
-import type { Database } from '../types/domain';
+import type { Database, UserRole } from '../types/domain';
 import {
   clp,
   computeOtFinancials,
@@ -31,13 +31,16 @@ import {
 export function VisitHistoryView({
   db,
   activeTenantId,
+  activeRole = 'jefatura',
   onOpenOt,
 }: {
   db: Database;
   activeTenantId: string;
+  activeRole?: UserRole;
   onOpenOt: (id: string) => void;
 }) {
   const isHolding = activeTenantId === 'holding';
+  const isTech = activeRole === 'tecnico';
   const [query, setQuery] = useState('');
   const [buildingFilter, setBuildingFilter] = useState('todos');
   const [techFilter, setTechFilter] = useState('todos');
@@ -169,12 +172,21 @@ export function VisitHistoryView({
           sub={`${summary.totalPhotos} fotos adjuntas`}
           accent="#1A7F5A"
         />
-        <KpiCard
-          label="Beneficio acumulado"
-          value={clp(summary.totalBenefit)}
-          sub="Consolidado neto visitas"
-          accent="#B85A28"
-        />
+        {isTech ? (
+          <KpiCard
+            label="Parámetros medidos"
+            value={String(visits.reduce((s, v) => s + (v.technicalParams?.length ?? 0), 0))}
+            sub="En fichas de atención"
+            accent="#B85A28"
+          />
+        ) : (
+          <KpiCard
+            label="Beneficio acumulado"
+            value={clp(summary.totalBenefit)}
+            sub="Consolidado neto visitas"
+            accent="#B85A28"
+          />
+        )}
       </div>
 
       {/* Filters */}
@@ -273,7 +285,9 @@ export function VisitHistoryView({
                       {isHolding && tn && (
                         <TenantBadge name={tn.shortName} accent={tn.accent} />
                       )}
-                      <MarginBadge margin={fin.margenPct} target={fin.metaMargenPct} />
+                      {!isTech && (
+                        <MarginBadge margin={fin.margenPct} target={fin.metaMargenPct} />
+                      )}
                     </div>
                   </div>
                 </button>
@@ -381,6 +395,47 @@ export function VisitHistoryView({
                   </div>
                 )}
 
+                {(activeDetail.ot.technicalParams ?? []).length > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-sm mb-2.5">
+                      Ficha de atención · Parámetros técnicos registrados
+                    </h3>
+                    <div className="grid sm:grid-cols-2 gap-2.5">
+                      {activeDetail.ot.technicalParams.map((p) => (
+                        <div
+                          key={p.id}
+                          className="p-3 rounded-xl bg-[#FAF8F3] border border-[#E2DBD0] flex items-center justify-between gap-2 text-xs"
+                        >
+                          <div>
+                            <div className="font-semibold text-[#17191C]">{p.param}</div>
+                            {p.expectedRange && (
+                              <div className="text-[10.5px] text-[#6D6A63]">
+                                Rango: {p.expectedRange}
+                              </div>
+                            )}
+                          </div>
+                          <div className="text-right">
+                            <div className="font-mono-num font-bold">
+                              {p.value} {p.unit ?? ''}
+                            </div>
+                            <span
+                              className={`text-[10px] font-bold uppercase ${
+                                p.status === 'ok'
+                                  ? 'text-[#15694A]'
+                                  : p.status === 'alerta'
+                                    ? 'text-[#A6650D]'
+                                    : 'text-[#A73131]'
+                              }`}
+                            >
+                              {p.status}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 {/* Complete Checklist */}
                 <div>
                   <div className="flex items-center gap-2 mb-3">
@@ -448,7 +503,8 @@ export function VisitHistoryView({
                   )}
                 </div>
 
-                {/* Internal Financial Consolidation (hidden when printing customer report) */}
+                {/* Internal Financial Consolidation (hidden when printing or for technicians) */}
+                {!isTech && (
                 <div className="no-print rounded-xl border border-[#E2DBD0] bg-white p-5">
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <div className="flex items-center gap-2">
@@ -526,6 +582,7 @@ export function VisitHistoryView({
                     </button>
                   </div>
                 </div>
+                )}
               </div>
             </div>
           )}
