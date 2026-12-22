@@ -75,5 +75,5 @@ La revisión del prototipo v0.1 y los nuevos requerimientos del cliente revelan 
 | Carga de facturas | 100% manual | **Escáner OCR con IA desde imagen/foto + validación humana** |
 | Alertas de margen | Ninguna (reactivo a fin de mes) | **Centinela IA en tiempo real + flujo de adicional** |
 | Mantenimiento | Preventivo por calendario fijo | **Preventivo y correctivo con Agenda Drag & Drop e Inventario desde Plan Base** |
-| Propuesta comercial | Ausente | **3 planes incrementales ($750k / $1.25M / $1.85M CLP) + calculadora ROI** |
+| Propuesta comercial | Ausente | **3 planes incrementales ($650k / $1.25M / $1.85M CLP) + calculadora ROI** |
 | Stack y diseño | HTML monolítico genérico | **React 19 + TS + Vite + sistema editorial dual-theme** |

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Camera,
   CheckCircle2,
@@ -43,6 +43,12 @@ export function VisitHistoryView({
   const [techFilter, setTechFilter] = useState('todos');
   const [typeFilter, setTypeFilter] = useState('todos');
   const [selectedId, setSelectedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    setBuildingFilter('todos');
+    setTechFilter('todos');
+    setSelectedId(null);
+  }, [activeTenantId]);
 
   const scopedBuildings = useMemo(
     () =>

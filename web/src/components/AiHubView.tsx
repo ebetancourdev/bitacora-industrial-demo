@@ -121,6 +121,7 @@ export function AiHubView({
         <div className="card-work p-6">
           <OcrScannerPanel
             db={db}
+            activeTenantId={activeTenantId}
             initialOtId={null}
             onConfirm={onAddSupplierInvoice}
           />

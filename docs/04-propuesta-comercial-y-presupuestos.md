@@ -22,9 +22,9 @@ Las empresas de mantenimiento industrial pierden rentabilidad en tres fugas sile
 
 | Característica / Módulo | Plan 1 · Base Operativa | Plan 2 · Gestión Multi-Empresa | Plan 3 · Suite Inteligente IA ★ |
 |---|---:|---:|---:|
-| **Inversión única de desarrollo** | **$750.000 + IVA** | **$1.250.000 + IVA** | **$1.850.000 + IVA** |
+| **Inversión única de desarrollo** | **$650.000 + IVA** | **$1.250.000 + IVA** | **$1.850.000 + IVA** |
 | **Plazo estimado de entrega** | 4 semanas | 6 semanas | 8 semanas |
-| **Costo de upgrade incremental** | Plan inicial | **+$550.000 + IVA** desde Plan 1 | **+$650.000 + IVA** desde Plan 2 |
+| **Costo de upgrade incremental** | Plan inicial | **+$600.000 + IVA** desde Plan 1 | **+$600.000 + IVA** desde Plan 2 |
 | **Empresas (Multi-Tenant)** | 1 empresa activa *(núcleo listo para crecer)* | Hasta 3 empresas + **Vista Consolidada Holding** | **Hasta 6 empresas** + Consolidación Holding |
 | **Aislamiento RLS y roles por empresa** | Básico (oficina + admin) | Completo (Gerencia, Coord., Admin., Técnico, Cliente) | Completo + auditoría avanzada |
 | **Maestros, activos y bitácora por edificio** | Incluido | Incluido | Incluido |
@@ -43,7 +43,7 @@ Las empresas de mantenimiento industrial pierden rentabilidad en tres fugas sile
 
 ## 3. ¿Por qué el Plan 3 · Suite Inteligente IA es la Opción Recomendada?
 
-El salto desde el Plan 1 ($750.000) o el Plan 2 ($1.250.000) hacia el **Plan 3 ($1.850.000)** se paga solo rápidamente gracias a **dos fuentes concretas y medibles de ahorro y margen recuperado** (estimación conservadora para una operación con 2 empresas y ~100–120 OTs mensuales):
+El salto desde el Plan 1 ($650.000) o el Plan 2 ($1.250.000) hacia el **Plan 3 ($1.850.000)** se paga solo rápidamente gracias a **dos fuentes concretas y medibles de ahorro y margen recuperado** (estimación conservadora para una operación con 2 empresas y ~100–120 OTs mensuales):
 
 | Impacto Económico Mensual Estimado | Conservador / mes |
 |---|---:|
@@ -57,7 +57,7 @@ El salto desde el Plan 1 ($750.000) o el Plan 2 ($1.250.000) hacia el **Plan 3 (
 
 ## 4. Detalle de Valor por Etapa
 
-### Plan 1 · Base Operativa — `$750.000 CLP + IVA`
+### Plan 1 · Base Operativa — `$650.000 CLP + IVA`
 Pensado para ordenar inmediatamente la operación y **dejar de perder dinero a ciegas por intervención**, manteniendo una base de datos multi-tenant preparada para sumar empresas después.
 - Control completo de clientes, edificios, activos y bitácora histórica.
 - **Historial completo de visitas realizadas** con diagnóstico, checklist, horarios reales, evidencia, recepción e informe PDF.

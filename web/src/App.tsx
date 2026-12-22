@@ -51,6 +51,7 @@ export default function App() {
             <DashboardView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              previewPlan={s.previewPlan}
               setActiveTenantId={s.setActiveTenantId}
               setActiveView={s.setActiveView}
               onOpenOt={(id) => s.setSelectedOtId(id)}
@@ -61,6 +62,7 @@ export default function App() {
             <ConsolidationView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              previewPlan={s.previewPlan}
               onOpenOt={(id) => s.setSelectedOtId(id)}
               onOpenOcrForOt={(id) => s.openOcrForOt(id)}
               onAddSupplierInvoice={s.addSupplierInvoice}
@@ -105,6 +107,7 @@ export default function App() {
             <BillingView
               db={s.db}
               activeTenantId={s.activeTenantId}
+              previewPlan={s.previewPlan}
               onOpenOt={(id) => s.setSelectedOtId(id)}
               onOpenOcr={() => s.openOcrForOt(null)}
               onCreateClientInvoice={s.createClientInvoiceFromOts}
@@ -141,6 +144,7 @@ export default function App() {
       <OtDrawer
         db={s.db}
         otId={s.selectedOtId}
+        previewPlan={s.previewPlan}
         onClose={() => s.setSelectedOtId(null)}
         onUpdateStatus={s.updateOtStatus}
         onToggleChecklist={s.toggleChecklistItem}
@@ -153,6 +157,7 @@ export default function App() {
         open={s.ocrModalOpen}
         onClose={() => s.setOcrModalOpen(false)}
         db={s.db}
+        activeTenantId={s.activeTenantId}
         initialOtId={s.ocrInitialOtId}
         onConfirm={s.addSupplierInvoice}
       />
@@ -161,7 +166,9 @@ export default function App() {
         open={s.fieldModeOpen}
         onClose={() => s.setFieldModeOpen(false)}
         db={s.db}
+        activeTenantId={s.activeTenantId}
         onCloseOtFromField={s.closeOtFromField}
+        onUpdateFieldProgress={s.updateOtFieldProgress}
       />
 
       {/* Toasts */}

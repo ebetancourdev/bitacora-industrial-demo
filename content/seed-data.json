@@ -1115,7 +1115,7 @@
       "id": "base",
       "name": "Plan 1 · Base Operativa",
       "tagline": "Ordena hoy la operación, la agenda, el inventario, las visitas y la rentabilidad por OT.",
-      "priceClp": 750000,
+      "priceClp": 650000,
       "timeline": "4 semanas",
       "upgradeText": "Punto de partida (núcleo listo para crecer)",
       "supportMonthlyClp": 95000,
@@ -1136,7 +1136,7 @@
       "tagline": "Opera varias razones sociales y coordina cuadrillas y clientes desde un solo lugar.",
       "priceClp": 1250000,
       "timeline": "6 semanas",
-      "upgradeText": "Upgrade desde Plan 1: +$550.000 + IVA",
+      "upgradeText": "Upgrade desde Plan 1: +$600.000 + IVA",
       "supportMonthlyClp": 135000,
       "recommended": false,
       "features": [
@@ -1155,7 +1155,7 @@
       "tagline": "Elimina la digitación manual de facturas y protege tu margen en tiempo real.",
       "priceClp": 1850000,
       "timeline": "8 semanas",
-      "upgradeText": "Upgrade desde Plan 2: +$650.000 + IVA",
+      "upgradeText": "Upgrade desde Plan 2: +$600.000 + IVA",
       "supportMonthlyClp": 175000,
       "recommended": true,
       "features": [

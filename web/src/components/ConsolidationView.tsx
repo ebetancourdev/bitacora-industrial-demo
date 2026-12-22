@@ -9,7 +9,7 @@ import {
   Receipt,
   ScanLine,
 } from 'lucide-react';
-import type { Database, SupplierDocType, SupplierInvoice } from '../types/domain';
+import type { Database, PlanId, SupplierDocType, SupplierInvoice } from '../types/domain';
 import {
   clientInvoiceStatus,
   clp,
@@ -33,6 +33,7 @@ import {
 export function ConsolidationView({
   db,
   activeTenantId,
+  previewPlan,
   onOpenOt,
   onOpenOcrForOt,
   onAddSupplierInvoice,
@@ -41,6 +42,7 @@ export function ConsolidationView({
 }: {
   db: Database;
   activeTenantId: string;
+  previewPlan: PlanId;
   onOpenOt: (id: string) => void;
   onOpenOcrForOt: (otId: string) => void;
   onAddSupplierInvoice: (input: Omit<SupplierInvoice, 'id'>) => void;
@@ -48,6 +50,7 @@ export function ConsolidationView({
   onToggleSupplierPaid: (id: string) => void;
 }) {
   const isHolding = activeTenantId === 'holding';
+  const isAiPlan = previewPlan === 'ia';
   const [filter, setFilter] = useState<'todas' | 'riesgo' | 'sin_factura_venta' | 'cerradas'>('todas');
   const [expandedId, setExpandedId] = useState<string | null>('ot-2');
   const [manualModalOtId, setManualModalOtId] = useState<string | null>(null);
@@ -188,13 +191,23 @@ export function ConsolidationView({
             <Download className="w-3.5 h-3.5" />
             Exportar CSV
           </button>
-          <button
-            onClick={() => onOpenOcrForOt(expandedId ?? rows[0]?.ot.id ?? '')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold cursor-pointer"
-          >
-            <ScanLine className="w-3.5 h-3.5" />
-            Imputar Factura con IA
-          </button>
+          {isAiPlan ? (
+            <button
+              onClick={() => onOpenOcrForOt(expandedId ?? rows[0]?.ot.id ?? '')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold cursor-pointer"
+            >
+              <ScanLine className="w-3.5 h-3.5" />
+              Imputar Factura con IA
+            </button>
+          ) : (
+            <button
+              onClick={() => setManualModalOtId(expandedId ?? rows[0]?.ot.id ?? null)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              Registrar gasto manual
+            </button>
+          )}
         </div>
       </div>
 
@@ -380,12 +393,14 @@ export function ConsolidationView({
                                   >
                                     <Plus className="w-3 h-3" /> Gasto manual
                                   </button>
-                                  <button
-                                    onClick={() => onOpenOcrForOt(ot.id)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#B85A28] text-white text-[11px] font-semibold hover:bg-[#9E4B20] cursor-pointer"
-                                  >
-                                    <ScanLine className="w-3 h-3" /> Escanear factura IA
-                                  </button>
+                                  {isAiPlan && (
+                                    <button
+                                      onClick={() => onOpenOcrForOt(ot.id)}
+                                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#B85A28] text-white text-[11px] font-semibold hover:bg-[#9E4B20] cursor-pointer"
+                                    >
+                                      <ScanLine className="w-3 h-3" /> Escanear factura IA
+                                    </button>
+                                  )}
                                 </div>
                               </div>
 
@@ -426,12 +441,12 @@ export function ConsolidationView({
                                           <td className="py-2.5 px-3">
                                             <span
                                               className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                                                doc.origen === 'ocr_ia'
+                                                isAiPlan && doc.origen === 'ocr_ia'
                                                   ? 'bg-[#F9ECE5] text-[#B85A28]'
                                                   : 'bg-[#ECEEF1] text-[#5B6472]'
                                               }`}
                                             >
-                                              {doc.origen === 'ocr_ia' ? 'OCR IA' : 'Manual'}
+                                              {isAiPlan && doc.origen === 'ocr_ia' ? 'OCR IA' : 'Manual'}
                                             </span>
                                           </td>
                                           <td className="py-2.5 px-3 text-right font-mono-num font-semibold">
@@ -491,7 +506,7 @@ export function ConsolidationView({
                                 </div>
                                 {fin.enRiesgo && (
                                   <div className="mt-2 p-2.5 rounded-lg bg-[#FBEAEA] text-[#A73131] text-[11px]">
-                                    <strong>Diagnóstico IA:</strong> {fin.causaRiesgo}.
+                                    <strong>{isAiPlan ? 'Diagnóstico IA:' : 'Desviación:'}</strong> {fin.causaRiesgo}.
                                     {fin.adicionalSugerido > 0 && (
                                       <div className="mt-1 font-semibold">
                                         Adicional sugerido: {clp(fin.adicionalSugerido)} + IVA

@@ -67,7 +67,9 @@ export function BuildingsView({
   }, [db.buildings, activeTenantId, isHolding, query]);
 
   const selected = selectedBuildingId
-    ? db.buildings.find((b) => b.id === selectedBuildingId)
+    ? db.buildings.find(
+        (b) => b.id === selectedBuildingId && (isHolding || b.tenantId === activeTenantId),
+      ) ?? null
     : null;
 
   const handleCreate = (e: React.FormEvent) => {

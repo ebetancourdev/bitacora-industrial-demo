@@ -8,7 +8,7 @@ import {
   ScanLine,
   Sparkles,
 } from 'lucide-react';
-import type { AppView, Database } from '../types/domain';
+import type { AppView, Database, PlanId } from '../types/domain';
 import {
   clientInvoiceBalance,
   clientInvoiceStatus,
@@ -24,6 +24,7 @@ import { KpiCard, MarginBadge, OtStatusBadge, PriorityBadge, TenantBadge } from 
 export function DashboardView({
   db,
   activeTenantId,
+  previewPlan,
   setActiveTenantId,
   setActiveView,
   onOpenOt,
@@ -31,11 +32,13 @@ export function DashboardView({
 }: {
   db: Database;
   activeTenantId: string;
+  previewPlan: PlanId;
   setActiveTenantId: (id: string) => void;
   setActiveView: (v: AppView) => void;
   onOpenOt: (id: string) => void;
   onOpenOcr: () => void;
 }) {
+  const isAiPlan = previewPlan === 'ia';
   const isHolding = activeTenantId === 'holding';
   const activeTenant = db.tenants.find((t) => t.id === activeTenantId);
 
@@ -172,13 +175,15 @@ export function DashboardView({
             <ClipboardCheck className="w-3.5 h-3.5 text-[#2A5C8F]" />
             Historial visitas
           </button>
-          <button
-            onClick={onOpenOcr}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold cursor-pointer"
-          >
-            <ScanLine className="w-3.5 h-3.5" />
-            Imputar Factura IA
-          </button>
+          {isAiPlan && (
+            <button
+              onClick={onOpenOcr}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold cursor-pointer"
+            >
+              <ScanLine className="w-3.5 h-3.5" />
+              Imputar Factura IA
+            </button>
+          )}
         </div>
       </section>
 
@@ -215,7 +220,7 @@ export function DashboardView({
           accent="#2A5C8F"
         />
         <KpiCard
-          label="Alertas margen IA"
+          label={isAiPlan ? 'Alertas margen IA' : 'OTs bajo meta'}
           value={String(stats.riskOts.length)}
           sub="OTs bajo meta"
           accent={stats.riskOts.length > 0 ? '#C43E3E' : '#1A7F5A'}
@@ -359,20 +364,24 @@ export function DashboardView({
           </div>
         </section>
 
-        {/* AI Margin Alerts Widget */}
+        {/* Margin Alerts / Budget Deviations Widget */}
         <section className="lg:col-span-5 card-work p-6 flex flex-col">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#B85A28]" />
+              {isAiPlan ? (
+                <Sparkles className="w-4 h-4 text-[#B85A28]" />
+              ) : (
+                <AlertTriangle className="w-4 h-4 text-[#C67A13]" />
+              )}
               <h2 className="font-serif-editorial text-xl font-medium">
-                Centinela de Márgenes IA
+                {isAiPlan ? 'Centinela de Márgenes IA' : 'Control de desviaciones'}
               </h2>
             </div>
             <button
-              onClick={() => setActiveView('ia')}
+              onClick={() => setActiveView(isAiPlan ? 'ia' : 'consolidacion')}
               className="text-xs font-semibold text-[#B85A28] hover:underline cursor-pointer"
             >
-              Gestionar
+              {isAiPlan ? 'Gestionar' : 'Ver detalle'}
             </button>
           </div>
 

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Plus, Search, Wrench } from 'lucide-react';
 import type { Database, OtPriority, OtType } from '../types/domain';
 import { clp, computeOtFinancials, derivedStatus, formatDateShort, TODAY_ISO } from '../utils/format';
@@ -42,9 +42,20 @@ export function WorkOrdersView({
   const [riskOnly, setRiskOnly] = useState(false);
   const [newOpen, setNewOpen] = useState(false);
 
-  const defaultBuilding =
-    db.buildings.find((b) => isHolding || b.tenantId === activeTenantId) ?? db.buildings[0];
-  const [fBuilding, setFBuilding] = useState(defaultBuilding.id);
+  const scopedBuildings = useMemo(
+    () =>
+      isHolding
+        ? db.buildings
+        : db.buildings.filter((b) => b.tenantId === activeTenantId),
+    [db.buildings, activeTenantId, isHolding],
+  );
+  const [fBuilding, setFBuilding] = useState(scopedBuildings[0]?.id ?? db.buildings[0].id);
+
+  useEffect(() => {
+    if (!scopedBuildings.some((b) => b.id === fBuilding) && scopedBuildings[0]) {
+      setFBuilding(scopedBuildings[0].id);
+    }
+  }, [activeTenantId, scopedBuildings, fBuilding]);
   const [fTitle, setFTitle] = useState('');
   const [fTipo, setFTipo] = useState<OtType>('correctiva');
   const [fPri, setFPri] = useState<OtPriority>('P2');
@@ -246,7 +257,7 @@ export function WorkOrdersView({
                 onChange={(e) => setFBuilding(e.target.value)}
                 className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-white text-sm"
               >
-                {db.buildings.map((b) => (
+                {scopedBuildings.map((b) => (
                   <option key={b.id} value={b.id}>
                     {b.name}
                   </option>

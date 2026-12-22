@@ -132,7 +132,7 @@ export function ProposalView({
               <div className="mt-4 space-y-3.5 text-sm">
                 <div className="flex justify-between items-baseline border-b border-white/8 pb-3">
                   <span className="text-[#C9C5BC]">Plan inicial operativo</span>
-                  <span className="font-mono-num font-bold text-white">$750.000</span>
+                  <span className="font-mono-num font-bold text-white">$650.000</span>
                 </div>
                 <div className="flex justify-between items-baseline border-b border-white/8 pb-3">
                   <span className="text-[#C9C5BC]">Multi-empresa + Terreno</span>
@@ -448,7 +448,7 @@ export function ProposalView({
             <thead>
               <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.12em] text-[#9B9890]">
                 <th className="py-4 px-5">Módulo / Capacidad</th>
-                <th className="py-4 px-4 text-center">Base · $750k</th>
+                <th className="py-4 px-4 text-center">Base · $650k</th>
                 <th className="py-4 px-4 text-center">Multi-Empresa · $1.25M</th>
                 <th className="py-4 px-4 text-center text-[#E29362]">Suite IA · $1.85M ★</th>
               </tr>

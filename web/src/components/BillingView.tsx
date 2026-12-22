@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Check, Download, Receipt, ScanLine } from 'lucide-react';
-import type { Database } from '../types/domain';
+import type { Database, PlanId } from '../types/domain';
 import {
   clientInvoiceBalance,
   clientInvoicePaid,
@@ -22,6 +22,7 @@ import {
 export function BillingView({
   db,
   activeTenantId,
+  previewPlan,
   onOpenOt,
   onOpenOcr,
   onCreateClientInvoice,
@@ -30,6 +31,7 @@ export function BillingView({
 }: {
   db: Database;
   activeTenantId: string;
+  previewPlan: PlanId;
   onOpenOt: (id: string) => void;
   onOpenOcr: () => void;
   onCreateClientInvoice: (otIds: string[]) => void;
@@ -37,6 +39,7 @@ export function BillingView({
   onToggleSupplierPaid: (id: string) => void;
 }) {
   const isHolding = activeTenantId === 'holding';
+  const isAiPlan = previewPlan === 'ia';
   const [tab, setTab] = useState<'venta' | 'compra'>('venta');
   const [agingFilter, setAgingFilter] = useState<'todas' | 'aldia' | '1-30' | '31-60' | '+60' | 'pagada'>('todas');
   const [payModalId, setPayModalId] = useState<string | null>(null);
@@ -136,12 +139,14 @@ export function BillingView({
           >
             <Download className="w-3.5 h-3.5" /> CSV
           </button>
-          <button
-            onClick={onOpenOcr}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B85A28] text-white text-xs font-semibold cursor-pointer"
-          >
-            <ScanLine className="w-3.5 h-3.5" /> Cargar factura OCR IA
-          </button>
+          {isAiPlan && (
+            <button
+              onClick={onOpenOcr}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#B85A28] text-white text-xs font-semibold cursor-pointer"
+            >
+              <ScanLine className="w-3.5 h-3.5" /> Cargar factura OCR IA
+            </button>
+          )}
         </div>
       </div>
 
@@ -323,12 +328,12 @@ export function BillingView({
                     <td className="py-3 px-3">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          doc.origen === 'ocr_ia'
+                          isAiPlan && doc.origen === 'ocr_ia'
                             ? 'bg-[#F9ECE5] text-[#B85A28]'
                             : 'bg-[#ECEEF1] text-[#5B6472]'
                         }`}
                       >
-                        {doc.origen === 'ocr_ia' ? 'OCR IA' : 'Manual'}
+                        {isAiPlan && doc.origen === 'ocr_ia' ? 'OCR IA' : 'Manual'}
                       </span>
                     </td>
                     <td className="py-3 px-3 text-right font-mono-num">{clp(doc.neto)}</td>

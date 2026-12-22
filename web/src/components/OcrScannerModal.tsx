@@ -6,20 +6,31 @@ import { ModalShell } from './ui';
 
 export function OcrScannerPanel({
   db,
+  activeTenantId = 'holding',
   initialOtId,
   onConfirm,
 }: {
   db: Database;
+  activeTenantId?: string;
   initialOtId: string | null;
   onConfirm: (invoice: Omit<SupplierInvoice, 'id'>) => void;
 }) {
+  const isHolding = activeTenantId === 'holding';
+  const scopedOts = isHolding
+    ? db.workOrders
+    : db.workOrders.filter((o) => o.tenantId === activeTenantId);
   const [selectedSampleId, setSelectedSampleId] = useState(db.ocrSamples[0]?.id ?? '');
   const [customImageUrl, setCustomImageUrl] = useState<string | null>(null);
   const [scanning, setScanning] = useState(false);
   const [extracted, setExtracted] = useState(false);
 
   // Editable extracted fields
-  const [targetOtId, setTargetOtId] = useState(initialOtId || db.ocrSamples[0]?.suggestedWorkOrderId || db.workOrders[0]?.id);
+  const fallbackOtId =
+    initialOtId ||
+    scopedOts.find((o) => o.id === db.ocrSamples[0]?.suggestedWorkOrderId)?.id ||
+    scopedOts[0]?.id ||
+    db.workOrders[0]?.id;
+  const [targetOtId, setTargetOtId] = useState(fallbackOtId);
   const [tipo, setTipo] = useState<SupplierDocType>('factura_compra');
   const [folio, setFolio] = useState('');
   const [proveedor, setProveedor] = useState('');
@@ -27,6 +38,15 @@ export function OcrScannerPanel({
   const [desc, setDesc] = useState('');
   const [neto, setNeto] = useState(0);
   const [confianza, setConfianza] = useState(97);
+
+  useEffect(() => {
+    if (initialOtId) {
+      setTargetOtId(initialOtId);
+    } else if (!scopedOts.some((o) => o.id === targetOtId) && scopedOts[0]) {
+      setTargetOtId(scopedOts[0].id);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialOtId, activeTenantId]);
 
   const sample: OcrSample | undefined = db.ocrSamples.find((s) => s.id === selectedSampleId);
   const previewSrc = customImageUrl ?? sample?.imageUrl ?? '/images/sample-invoice-cl.svg';
@@ -47,7 +67,8 @@ export function OcrScannerPanel({
         setNeto(src.neto);
         setConfianza(src.confianza);
         if (!initialOtId) {
-          setTargetOtId(src.suggestedWorkOrderId);
+          const match = scopedOts.find((o) => o.id === src.suggestedWorkOrderId);
+          setTargetOtId(match ? match.id : scopedOts[0]?.id ?? src.suggestedWorkOrderId);
         }
       }
     }, 950);
@@ -185,11 +206,14 @@ export function OcrScannerPanel({
               onChange={(e) => setTargetOtId(e.target.value)}
               className="w-full px-3 py-2 rounded-lg border border-[#E2DBD0] bg-[#FAF8F3] text-sm font-medium"
             >
-              {db.workOrders.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.code} · {o.title}
-                </option>
-              ))}
+              {scopedOts.map((o) => {
+                const t = db.tenants.find((x) => x.id === o.tenantId);
+                return (
+                  <option key={o.id} value={o.id}>
+                    {o.code} · {isHolding && t ? `[${t.shortName}] ` : ''}{o.title}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -287,12 +311,14 @@ export function OcrScannerModal({
   open,
   onClose,
   db,
+  activeTenantId = 'holding',
   initialOtId,
   onConfirm,
 }: {
   open: boolean;
   onClose: () => void;
   db: Database;
+  activeTenantId?: string;
   initialOtId: string | null;
   onConfirm: (invoice: Omit<SupplierInvoice, 'id'>) => void;
 }) {
@@ -308,6 +334,7 @@ export function OcrScannerModal({
       <div className="p-5 sm:p-6">
         <OcrScannerPanel
           db={db}
+          activeTenantId={activeTenantId}
           initialOtId={initialOtId}
           onConfirm={(inv) => {
             onConfirm(inv);

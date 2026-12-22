@@ -18,21 +18,26 @@ import type {
 } from '../types/domain';
 import { addDays, TODAY_ISO } from '../utils/format';
 
-const LS_KEY = 'bitacora-editorial-v3';
+const LS_KEY = 'bitacora-editorial-v4';
 
 function loadInitialDb(): Database {
+  const freshSeed = structuredClone(seedJson as unknown as Database);
   try {
     const raw = localStorage.getItem(LS_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Database;
       if (parsed?.tenants?.length && parsed?.workOrders?.length && parsed?.supplierInvoices) {
-        return parsed;
+        return {
+          ...parsed,
+          pricingPlans: freshSeed.pricingPlans,
+          ocrSamples: freshSeed.ocrSamples,
+        };
       }
     }
   } catch {
     // Fallback to seed data
   }
-  return structuredClone(seedJson as unknown as Database);
+  return freshSeed;
 }
 
 export function useAppStore() {
@@ -371,6 +376,7 @@ export function useAppStore() {
       checklist: ChecklistItem[];
       diagnostico: string;
       trabajoRealizado: string;
+      observaciones?: string;
       recibidoPor: string;
       cargoReceptor: string;
       firmaDataUrl: string | null;
@@ -416,6 +422,7 @@ export function useAppStore() {
                   checklist: payload.checklist,
                   diagnostico: payload.diagnostico || o.diagnostico || 'Revisión ejecutada en terreno.',
                   trabajoRealizado: payload.trabajoRealizado || o.trabajoRealizado || o.desc,
+                  observaciones: payload.observaciones?.trim() || o.observaciones || null,
                   recibidoPor: payload.recibidoPor || 'Cliente en sitio',
                   cargoReceptor: payload.cargoReceptor || 'Responsable de edificio',
                   firmaDataUrl: payload.firmaDataUrl,
@@ -429,6 +436,36 @@ export function useAppStore() {
         `${targetOt?.code ?? 'OT'} cerrada con firma · disponible en Historial y Consolidación`,
         'ok',
       );
+    },
+    [db.workOrders, notify],
+  );
+
+  const updateOtFieldProgress = useCallback(
+    (otId: string, patch: { estado?: OtStatus; checkin?: string | null }) => {
+      const targetOt = db.workOrders.find((o) => o.id === otId);
+      setDb((prev) => ({
+        ...prev,
+        workOrders: prev.workOrders.map((o) =>
+          o.id === otId
+            ? {
+                ...o,
+                ...(patch.estado ? { estado: patch.estado } : {}),
+                ...(patch.checkin !== undefined ? { checkin: patch.checkin } : {}),
+              }
+            : o,
+        ),
+      }));
+      if (patch.estado) {
+        const label =
+          patch.estado === 'en-curso'
+            ? 'En curso'
+            : patch.estado === 'en-espera'
+              ? 'En espera'
+              : patch.estado === 'programada'
+                ? 'Programada'
+                : 'Cerrada';
+        notify(`${targetOt?.code ?? 'OT'} actualizada a ${label}`, 'ok');
+      }
     },
     [db.workOrders, notify],
   );
@@ -495,6 +532,7 @@ export function useAppStore() {
     createClientInvoiceFromOts,
     recordClientPayment,
     closeOtFromField,
+    updateOtFieldProgress,
     createPortalRequest,
   };
 }

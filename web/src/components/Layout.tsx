@@ -107,10 +107,12 @@ export function Layout({
     [db, visibleOts],
   );
 
+  const maxTenants = previewPlan === 'multi' ? 3 : previewPlan === 'ia' ? 6 : 1;
+
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     if (q.length < 2) return [];
-    return db.workOrders
+    return visibleOts
       .filter((o) => {
         const b = db.buildings.find((x) => x.id === o.buildingId);
         return (
@@ -120,21 +122,30 @@ export function Layout({
         );
       })
       .slice(0, 6);
-  }, [db.buildings, db.workOrders, searchQuery]);
+  }, [db.buildings, visibleOts, searchQuery]);
 
   const currentNav = NAV_ITEMS.find((n) => n.id === activeView);
-  const isLocked = currentNav && PLAN_RANK[previewPlan] < PLAN_RANK[currentNav.minPlan];
+  const visibleNavItems = useMemo(
+    () => NAV_ITEMS.filter((item) => PLAN_RANK[previewPlan] >= PLAN_RANK[item.minPlan]),
+    [previewPlan],
+  );
+  const singleTenant = db.tenants[0];
 
   const handlePlanChange = (next: PlanId) => {
     setPreviewPlan(next);
-    if (next === 'base' && activeTenantId === 'holding') {
+    if (next === 'base') {
       setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');
+    }
+    const targetNav = NAV_ITEMS.find((n) => n.id === activeView);
+    if (targetNav && PLAN_RANK[next] < PLAN_RANK[targetNav.minPlan]) {
+      setActiveView('resumen');
     }
   };
 
   const handleCreateTenant = (e: React.FormEvent) => {
     e.preventDefault();
     if (!ntName.trim() || !ntRut.trim()) return;
+    if (db.tenants.length >= maxTenants) return;
     onAddTenant({
       name: ntName.trim(),
       rut: ntRut.trim(),
@@ -179,7 +190,7 @@ export function Layout({
                 Bitácora
               </div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-[#8E8B83] mt-0.5">
-                Multi-Empresa
+                {previewPlan === 'base' ? 'Mantención industrial' : 'Multi-Empresa'}
               </div>
             </div>
           </button>
@@ -192,7 +203,7 @@ export function Layout({
         </div>
 
         {/* Switcher back to Executive Proposal */}
-        <div className="px-4 pb-3">
+        <div className="px-4 pb-2.5">
           <button
             onClick={onBackToProposal}
             className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-white/12 bg-white/5 hover:bg-white/10 text-[11.5px] font-semibold text-[#F5F2EB] transition cursor-pointer"
@@ -202,10 +213,52 @@ export function Layout({
           </button>
         </div>
 
-        {/* Navigation Links */}
+        {/* Prominent 3-Option Plan Selector in Sidebar (always visible desktop & mobile) */}
+        <div className="px-3 pb-3">
+          <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2">
+            <div className="text-[9.5px] uppercase tracking-[0.16em] text-[#8E8B83] font-bold px-1.5 mb-1.5">
+              Simulador de propuesta
+            </div>
+            <div className="space-y-1">
+              {(
+                [
+                  { id: 'base', name: 'Base Operativa', price: '$650k', desc: '1 empresa · operación' },
+                  { id: 'multi', name: 'Multi-Empresa', price: '$1.25M', desc: 'Holding + Terreno + Portal' },
+                  { id: 'ia', name: 'Suite IA ★', price: '$1.85M', desc: 'Todo + OCR y Márgenes' },
+                ] as { id: PlanId; name: string; price: string; desc: string }[]
+              ).map((opt) => {
+                const on = previewPlan === opt.id;
+                return (
+                  <button
+                    key={opt.id}
+                    onClick={() => handlePlanChange(opt.id)}
+                    className={`w-full text-left px-2.5 py-2 rounded-lg border transition cursor-pointer ${
+                      on
+                        ? 'bg-[#C86D3B]/22 border-[#C86D3B]/65 text-white'
+                        : 'bg-transparent border-transparent text-[#B8B4AC] hover:bg-white/6 hover:text-white'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className="text-[11.5px] font-bold leading-none">{opt.name}</span>
+                      <span
+                        className={`font-mono-num text-[10.5px] font-bold ${
+                          on ? 'text-[#F0B48F]' : 'text-[#8E8B83]'
+                        }`}
+                      >
+                        {opt.price}
+                      </span>
+                    </div>
+                    <div className="text-[10px] text-[#8E8B83] mt-0.5 leading-tight">{opt.desc}</div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Navigation Links — strictly shows only modules included in active plan */}
         <nav className="flex-1 overflow-y-auto scroll-thin px-3 pb-4">
-          {NAV_ITEMS.map((item) => {
-            const locked = PLAN_RANK[previewPlan] < PLAN_RANK[item.minPlan];
+          {visibleNavItems.map((item) => {
             const active = activeView === item.id;
             return (
               <React.Fragment key={item.id}>
@@ -231,13 +284,11 @@ export function Layout({
                     }`}
                   />
                   <span className="truncate">{item.label}</span>
-                  {locked ? (
-                    <Lock className="w-3 h-3 ml-auto text-[#7B7870]" />
-                  ) : item.id === 'ordenes' && overdueCount > 0 ? (
+                  {item.id === 'ordenes' && overdueCount > 0 ? (
                     <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#C43E3E]/25 text-[#F6A5A5] text-[10px] font-bold font-mono-num">
                       {overdueCount}
                     </span>
-                  ) : item.id === 'ia' && riskCount > 0 ? (
+                  ) : item.id === 'ia' && previewPlan === 'ia' && riskCount > 0 ? (
                     <span className="ml-auto px-1.5 py-0.5 rounded-full bg-[#C86D3B]/30 text-[#F4BFA0] text-[10px] font-bold font-mono-num">
                       {riskCount}
                     </span>
@@ -250,18 +301,20 @@ export function Layout({
 
         {/* Bottom Utility Actions */}
         <div className="p-3 border-t border-white/8 space-y-2">
-          <button
-            onClick={onOpenFieldMode}
-            className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E334A] to-[#26415E] border border-[#3B618A]/50 text-white text-xs font-semibold hover:brightness-110 transition cursor-pointer"
-          >
-            <Smartphone className="w-4 h-4 text-[#93C5FD]" />
-            <div className="text-left leading-tight">
-              <div>Modo Terreno (PWA)</div>
-              <div className="text-[10px] font-normal text-[#BBD2EE]">
-                Check-in, firma y gastos
+          {previewPlan !== 'base' && (
+            <button
+              onClick={onOpenFieldMode}
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E334A] to-[#26415E] border border-[#3B618A]/50 text-white text-xs font-semibold hover:brightness-110 transition cursor-pointer"
+            >
+              <Smartphone className="w-4 h-4 text-[#93C5FD]" />
+              <div className="text-left leading-tight flex-1 min-w-0">
+                <div>Modo Terreno (PWA)</div>
+                <div className="text-[10px] font-normal text-[#BBD2EE]">
+                  Agenda mensual, horas y firma
+                </div>
               </div>
-            </div>
-          </button>
+            </button>
+          )}
 
           <div className="flex items-center justify-between px-2 pt-1 text-[11px] text-[#8E8B83]">
             <span className="truncate">{db.holding.owner}</span>
@@ -290,53 +343,55 @@ export function Layout({
               <Menu className="w-4 h-4" />
             </button>
 
-            {/* Multi-Tenant Selector */}
+            {/* Single company label in Base vs Multi-Tenant selector in Multi/IA */}
             <div className="flex items-center gap-1.5">
-              <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DBD0]">
-                <Building2 className="w-3.5 h-3.5 text-[#B85A28]" />
-                <select
-                  value={activeTenantId}
-                  onChange={(e) => setActiveTenantId(e.target.value)}
-                  className="bg-transparent text-xs font-semibold text-[#17191C] outline-none cursor-pointer pr-1"
-                  aria-label="Seleccionar empresa"
-                >
-                  {previewPlan !== 'base' && (
-                    <option value="holding">Holding · Todas ({db.tenants.length})</option>
+              {previewPlan === 'base' ? (
+                <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DBD0] text-xs font-semibold text-[#17191C]">
+                  <Building2 className="w-3.5 h-3.5 text-[#B85A28]" />
+                  <span>{singleTenant?.name}</span>
+                  <span className="font-mono-num text-[11px] font-normal text-[#6D6A63] hidden sm:inline">
+                    · {singleTenant?.rut}
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DBD0]">
+                    <Building2 className="w-3.5 h-3.5 text-[#B85A28]" />
+                    <select
+                      value={activeTenantId}
+                      onChange={(e) => setActiveTenantId(e.target.value)}
+                      className="bg-transparent text-xs font-semibold text-[#17191C] outline-none cursor-pointer pr-1"
+                      aria-label="Seleccionar empresa"
+                    >
+                      <option value="holding">Holding · Todas ({db.tenants.length})</option>
+                      {db.tenants.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.shortName} · {t.rut}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {db.tenants.length < maxTenants && (
+                    <button
+                      onClick={() => setNewTenantModal(true)}
+                      title={`Agregar empresa (${db.tenants.length} / ${maxTenants} en tu plan)`}
+                      className="w-8 h-8 rounded-lg border border-[#E2DBD0] bg-white hover:border-[#B85A28] hover:text-[#B85A28] flex items-center justify-center transition cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                    </button>
                   )}
-                  {db.tenants.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.shortName} · {t.rut}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              {previewPlan !== 'base' && (
-                <button
-                  onClick={() => setNewTenantModal(true)}
-                  title="Crear nueva empresa en el Holding"
-                  className="w-8 h-8 rounded-lg border border-[#E2DBD0] bg-white hover:border-[#B85A28] hover:text-[#B85A28] flex items-center justify-center transition cursor-pointer"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
+                </>
               )}
             </div>
 
-            {/* Plan Simulator Pill */}
-            <div className="hidden xl:flex items-center gap-1 p-1 rounded-lg bg-[#EFECE4] border border-[#E2DBD0] text-[11px]">
-              <span className="px-2 text-[#6D6A63] font-medium">Simular plan:</span>
-              {(['base', 'multi', 'ia'] as PlanId[]).map((p) => (
-                <button
-                  key={p}
-                  onClick={() => handlePlanChange(p)}
-                  className={`px-2.5 py-1 rounded-md font-semibold transition cursor-pointer ${
-                    previewPlan === p
-                      ? 'bg-[#17191C] text-white'
-                      : 'text-[#5B6472] hover:text-[#17191C]'
-                  }`}
-                >
-                  {p === 'base' ? 'Base $750k' : p === 'multi' ? 'Multi $1.25M' : 'IA $1.85M'}
-                </button>
-              ))}
+            {/* Active Plan Badge (clean topbar — switching happens in sidebar) */}
+            <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#E2DBD0] text-[11px] font-semibold text-[#3B3E45]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#B85A28]" />
+              {previewPlan === 'base'
+                ? 'Plan Base · $650.000'
+                : previewPlan === 'multi'
+                  ? 'Plan Multi-Empresa · $1.250.000'
+                  : 'Plan Suite IA · $1.850.000'}
             </div>
 
             {/* Right Controls: Search + AI OCR 1-click */}
@@ -347,7 +402,7 @@ export function Layout({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar OT o edificio…"
-                  className="w-44 lg:w-56 pl-8 pr-3 py-1.5 rounded-lg bg-white border border-[#E2DBD0] text-xs outline-none focus:border-[#B85A28]"
+                  className="w-40 lg:w-48 pl-8 pr-3 py-1.5 rounded-lg bg-white border border-[#E2DBD0] text-xs outline-none focus:border-[#B85A28]"
                 />
                 {searchResults.length > 0 && (
                   <div className="absolute right-0 mt-1.5 w-80 bg-white border border-[#E2DBD0] rounded-xl shadow-xl overflow-hidden z-40">
@@ -376,53 +431,22 @@ export function Layout({
                 )}
               </div>
 
-              <button
-                onClick={onOpenOcr}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold transition cursor-pointer"
-              >
-                <ScanLine className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Escanear Factura IA</span>
-              </button>
+              {previewPlan === 'ia' && (
+                <button
+                  onClick={onOpenOcr}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#B85A28] hover:bg-[#9E4B20] text-white text-xs font-semibold transition cursor-pointer whitespace-nowrap"
+                >
+                  <ScanLine className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Escanear Factura IA</span>
+                </button>
+              )}
             </div>
           </div>
         </header>
 
         {/* Main View Content */}
         <main className="flex-1 p-4 sm:p-6 lg:p-7 max-w-[1460px] w-full mx-auto">
-          {isLocked ? (
-            <div className="card-work p-10 max-w-2xl mx-auto text-center mt-8 animate-rise">
-              <div className="w-12 h-12 rounded-2xl bg-[#F9ECE5] text-[#B85A28] flex items-center justify-center mx-auto mb-4">
-                <Lock className="w-6 h-6" />
-              </div>
-              <h2 className="font-serif-editorial text-2xl font-medium">
-                {currentNav?.label} está incluido en{' '}
-                {currentNav?.minPlan === 'ia'
-                  ? 'Plan 3 · Suite Inteligente IA ($1.850.000)'
-                  : 'Plan 2 · Gestión Multi-Empresa ($1.250.000)'}
-              </h2>
-              <p className="mt-3 text-sm text-[#6D6A63] leading-relaxed">
-                Actualmente estás simulando el{' '}
-                <strong>{previewPlan === 'base' ? 'Plan 1 · Base Operativa' : 'Plan 2 · Multi-Empresa'}</strong>.
-                Puedes activar la vista completa en un clic para evaluar el valor incremental de este módulo.
-              </p>
-              <div className="mt-6 flex flex-wrap justify-center gap-3">
-                <button
-                  onClick={() => handlePlanChange(currentNav?.minPlan ?? 'ia')}
-                  className="px-5 py-2.5 rounded-xl bg-[#B85A28] text-white text-sm font-semibold hover:bg-[#9E4B20] transition cursor-pointer"
-                >
-                  Activar simulación {currentNav?.minPlan === 'ia' ? 'Suite IA' : 'Multi-Empresa'}
-                </button>
-                <button
-                  onClick={onBackToProposal}
-                  className="px-5 py-2.5 rounded-xl border border-[#E2DBD0] bg-white text-sm font-semibold text-[#17191C] hover:bg-[#EFECE4] transition cursor-pointer"
-                >
-                  Ver comparativa de planes
-                </button>
-              </div>
-            </div>
-          ) : (
-            children
-          )}
+          {children}
         </main>
       </div>
 
@@ -431,7 +455,7 @@ export function Layout({
         open={newTenantModal}
         onClose={() => setNewTenantModal(false)}
         title="Agregar nueva empresa al Holding"
-        subtitle="Demostración en vivo de arquitectura Multi-Tenant aislada por RUT"
+        subtitle={`Empresas activas en tu plan: ${db.tenants.length} / ${maxTenants} · aislamiento por RUT`}
         icon={<Building2 className="w-5 h-5 text-[#B85A28]" />}
       >
         <form onSubmit={handleCreateTenant} className="p-5 space-y-4">
