@@ -186,8 +186,8 @@ export function DashboardView({
               }`}
             >
               {isAiPlan
-                ? 'Full Suite + IA ($1.40M · +App PWA)'
-                : 'Plan Base MVP ($800k · Versión Web)'}
+                ? 'Versión Completa + IA ($1.40M · +IA y PWA)'
+                : 'Plan Base MVP ($800k · 2 empresas · Web)'}
             </span>
           </div>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium mt-1.5 leading-tight">

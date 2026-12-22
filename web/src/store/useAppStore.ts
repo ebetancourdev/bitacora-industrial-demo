@@ -131,11 +131,7 @@ export function useAppStore() {
       } else {
         setActiveRole((prev) => (prev === 'tecnico' ? 'jefatura' : prev));
       }
-      if (plan === 'base') {
-        setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');
-      } else {
-        setActiveTenantId((prev) => (prev === db.tenants[0]?.id ? 'holding' : prev || 'holding'));
-      }
+      setActiveTenantId((prev) => prev || 'holding');
       setActiveMode('app');
       setActiveView(targetView);
       window.scrollTo({ top: 0, behavior: 'smooth' });

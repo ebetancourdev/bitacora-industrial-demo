@@ -142,9 +142,9 @@ export function Layout({
     [db, visibleOts],
   );
 
-  const hasMultiTenant = previewPlan === 'full';
-  const hasFieldMode = previewPlan === 'full'; // App Móvil Terreno (PWA) incluida en Full Suite + IA (en Base usan versión web)
-  const maxTenants = previewPlan === 'base' ? 1 : 3;
+  const hasMultiTenant = true;
+  const hasFieldMode = previewPlan === 'full'; // App Móvil Terreno (PWA) incluida en Versión Completa + IA (en Base usan versión web)
+  const maxTenants = 2;
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -181,13 +181,7 @@ export function Layout({
   );
 
   const handlePlanChange = (next: PlanId) => {
-    const wasBase = previewPlan === 'base';
     setPreviewPlan(next);
-    if (next === 'base') {
-      setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');
-    } else if (wasBase) {
-      setActiveTenantId('holding');
-    }
     const targetNav = NAV_ITEMS.find((n) => n.id === activeView);
     if (targetNav && PLAN_RANK[next] < PLAN_RANK[targetNav.minPlan]) {
       setActiveView('resumen');
@@ -242,7 +236,7 @@ export function Layout({
                 Bitácora
               </div>
               <div className="text-[10px] uppercase tracking-[0.16em] text-[#8E8B83] mt-0.5">
-                {previewPlan === 'base' ? 'Plan Base MVP' : 'Full Suite + IA'}
+                {previewPlan === 'base' ? 'Plan Base MVP' : 'Completa + IA'}
               </div>
             </div>
           </button>
@@ -274,8 +268,8 @@ export function Layout({
             <div className="space-y-1">
               {(
                 [
-                  { id: 'base', name: '1 · Plan Base MVP', price: '$800k', desc: '9 módulos web + 3 roles + Créditos' },
-                  { id: 'full', name: '2 · Full Suite + IA ★', price: '$1.40M', desc: 'Base + App PWA + IA + OCR + Portal' },
+                  { id: 'base', name: '1 · Plan Base MVP', price: '$800k', desc: '2 empresas · 9 módulos web · sin IA' },
+                  { id: 'full', name: '2 · Completa + IA ★', price: '$1.40M', desc: '2 empresas + IA + App PWA + Portal' },
                 ] as { id: PlanId; name: string; price: string; desc: string }[]
               ).map((opt) => {
                 const on = previewPlan === opt.id;
@@ -498,8 +492,8 @@ export function Layout({
             <div className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#E2DBD0] text-[11px] font-semibold text-[#3B3E45]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B85A28]" />
               {previewPlan === 'base'
-                ? 'Plan Base MVP · $800.000'
-                : 'Modelo Full Suite + IA · $1.400.000'}
+                ? 'Plan Base MVP (2 emp.) · $800.000'
+                : 'Versión Completa + IA · $1.400.000'}
             </div>
 
             {/* Right Controls: Search + AI OCR 1-click */}

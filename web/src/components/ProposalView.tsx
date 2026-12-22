@@ -16,16 +16,14 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
-import type { AppView, PlanId, PricingAddon, PricingPlan, UserRole } from '../types/domain';
+import type { AppView, PlanId, PricingPlan, UserRole } from '../types/domain';
 import { clp } from '../utils/format';
 
 export function ProposalView({
   plans,
-  addons,
   onEnterDemo,
 }: {
   plans: PricingPlan[];
-  addons: PricingAddon[];
   onEnterDemo: (plan: PlanId, view?: AppView, role?: UserRole) => void;
 }) {
   const [monthlyOts, setMonthlyOts] = useState(40);
@@ -68,7 +66,7 @@ export function ProposalView({
 
           <nav className="hidden md:flex items-center gap-7 text-xs font-medium text-[#B8B4AC]">
             <a href="#modulos" className="hover:text-white transition">Qué incluye la Base</a>
-            <a href="#planes" className="hover:text-white transition">Planes y Extras</a>
+            <a href="#planes" className="hover:text-white transition">Planes</a>
             <a href="#roi" className="hover:text-white transition">Retorno IA</a>
             <a href="#comparativa" className="hover:text-white transition">Comparativa</a>
           </nav>
@@ -159,25 +157,25 @@ export function ProposalView({
                     <span className="font-mono-num font-bold text-[#9FE6C7]">$800.000</span>
                   </div>
                   <div className="text-[11px] text-[#8E8B83] mt-0.5">
-                    2 semanas · 9 módulos versión web · 3 perfiles
+                    2 semanas · 2 empresas · versión web · sin IA
                   </div>
                 </div>
                 <div className="border-b border-white/8 pb-2.5">
                   <div className="flex justify-between items-baseline">
-                    <span className="text-[#E29362] font-medium">Modelo Full Suite + IA ★</span>
+                    <span className="text-[#E29362] font-medium">Versión Completa + IA ★</span>
                     <span className="font-mono-num font-bold text-[#E29362]">$1.400.000</span>
                   </div>
                   <div className="text-[11px] text-[#B89882] mt-0.5">
-                    1 mes (2 + 2 sem.) · +App Móvil PWA + IA + Portal
+                    1 mes (2 + 2 sem.) · 2 empresas + IA + App PWA + Portal
                   </div>
                 </div>
                 <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5 text-xs">
-                  <span className="text-[#A9A69E]">Upgrade incremental Base → Full</span>
+                  <span className="text-[#A9A69E]">Upgrade incremental Base → Completa</span>
                   <span className="font-mono-num font-semibold text-white">+$600.000</span>
                 </div>
                 <div className="flex justify-between items-baseline text-xs">
-                  <span className="text-[#A9A69E]">Ahorro pack vs. extras sueltos</span>
-                  <span className="font-mono-num font-semibold text-[#27A876]">$200.000</span>
+                  <span className="text-[#A9A69E]">Empresas incluidas</span>
+                  <span className="font-mono-num font-semibold text-[#27A876]">Hasta 2 + Holding</span>
                 </div>
               </div>
               <div className="mt-4 text-[11px] text-[#9B9890]">
@@ -198,13 +196,13 @@ export function ProposalView({
             Los 9 módulos operativos completos del Plan Base.
           </h2>
           <p className="mt-2.5 text-sm text-[#A9A69E]">
-            Todo lo que necesitas desde el primer día en versión web para Condominios, Mercado Público, técnicos, facturación al día 15, finanzas con crédito y bodega.
+            Todo lo que necesitas desde el primer día para <strong className="text-white">hasta 2 empresas en versión web</strong> (sin IA, sin App PWA ni Portal Cliente).
           </p>
         </div>
 
         <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { icon: Landmark, title: '1. Condominios y Mercado Público', desc: 'Etiquetado claro, contratos, ID licitación, monto oferta, link directo y subida de documentos de postulación.', accent: '#5B9BD5', view: 'edificios' as AppView },
+            { icon: Landmark, title: '1. Multi-Empresa, Condominios y MP', desc: 'Hasta 2 empresas aisladas por RUT + Vista Holding, contratos, ID licitación, oferta, link y docs MP.', accent: '#5B9BD5', view: 'edificios' as AppView },
             { icon: Building2, title: '2. Inventario Técnico por Cliente', desc: 'Fichas de bombas, válvulas, tableros e historial de cambios; creables por técnico, jefatura o admin.', accent: '#C86D3B', view: 'edificios' as AppView },
             { icon: CalendarClock, title: '3. Agenda Mensual, Diaria y Drag & Drop', desc: 'Preventivas ordenadas por mes, vista diaria modificable (fecha, hora y técnico) y tablero semanal HH.', accent: '#27A876', view: 'agenda' as AppView },
             { icon: ClipboardCheck, title: '4. Planes de Trabajo Dinámicos', desc: 'Pauta paso a paso distinta por visita y cliente. La crea jefatura o el técnico para ese día.', accent: '#27A876', view: 'ordenes' as AppView },
@@ -309,7 +307,7 @@ export function ProposalView({
               Parte con la Base MVP y haz upgrade cuando quieras.
             </h2>
             <p className="mt-3 text-sm text-[#A9A69E]">
-              Ambas alternativas comparten la misma base de datos y arquitectura. Puedes iniciar en <strong>$800.000</strong> y sumar extras uno a uno o saltar a <strong>Full Suite + IA</strong> pagando solo la diferencia (+$600.000).
+              Dos alternativas claras sobre la misma base de datos para tus <strong>2 empresas</strong>. Parte en <strong>$800.000</strong> (versión web sin IA) y escala cuando quieras a la <strong>Versión Completa + IA</strong> pagando solo la diferencia (<strong>+$600.000</strong>).
             </p>
           </div>
           <div className="text-xs text-[#9B9890] font-mono-num text-left md:text-right">
@@ -330,7 +328,7 @@ export function ProposalView({
             >
               {plan.recommended ? (
                 <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-[#C86D3B] text-white text-[10px] font-bold uppercase tracking-[0.12em]">
-                  Recomendado · Ahorra $200.000
+                  Recomendado · Completa + IA
                 </div>
               ) : (
                 <div className="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-[#1A7F5A] text-white text-[10px] font-bold uppercase tracking-[0.12em]">
@@ -394,7 +392,7 @@ export function ProposalView({
                       : 'border border-white/20 bg-white/5 hover:bg-white/10 text-white'
                   }`}
                 >
-                  Explorar demo como {plan.id === 'base' ? 'Plan Base MVP' : 'Full Suite + IA'}
+                  Explorar demo como {plan.id === 'base' ? 'Plan Base MVP' : 'Completa + IA'}
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -402,56 +400,56 @@ export function ProposalView({
           ))}
         </div>
 
-        {/* Optional Addons Strip */}
+        {/* What Plan 2 adds (+$600.000) — clean, no individual addon pricing clutter */}
         <div className="mt-14">
           <div className="text-[11px] uppercase tracking-[0.18em] text-[#E29362] font-semibold">
-            Módulos Extra Opcionales · Contratación Individual
+            Qué suma pasar a la Versión Completa + IA (+$600.000 CLP)
           </div>
           <h3 className="font-serif-editorial text-2xl font-medium mt-1 text-white">
-            Suma capacidades puntuales sobre el Plan Base MVP cuando las necesites
+            4 capacidades avanzadas incluidas en el Plan 2 (no incluidas en el Base)
           </h3>
-          <div className="mt-6 grid md:grid-cols-3 gap-5">
-            {addons.map((addon) => (
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                tag: 'IA · 01',
+                title: 'Informes PDF con IA Iterativa',
+                desc: 'Toma fotos, ficha de atención y cotización para redactar y pulir informes PDF (v1 → v2 → v3) vía API externa.',
+                note: '* Consumo API IA aparte.',
+              },
+              {
+                tag: 'IA · 02',
+                title: 'Escáner OCR IA + Centinela',
+                desc: 'Lee RUT, folio, neto, IVA y total de boletas/facturas directo a la OT y alerta desvíos de margen antes del cierre.',
+                note: '* Consumo API IA aparte.',
+              },
+              {
+                tag: 'TERRENO · 03',
+                title: 'App Móvil Terreno (PWA)',
+                desc: 'Aplicación dedicada para teléfono de los técnicos con check-in/out, pauta, fotos, boletas y firma táctil.',
+                note: 'En Base usan versión web.',
+              },
+              {
+                tag: 'CLIENTES · 04',
+                title: 'Portal Cliente (solo lectura)',
+                desc: 'Acceso web opcional para administradores de condominios para ver visitas e informes sin costos ni márgenes.',
+                note: 'No incluido en Plan Base.',
+              },
+            ].map((item) => (
               <div
-                key={addon.id}
+                key={item.title}
                 className="rounded-2xl border border-white/10 bg-[#181B1F] p-5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E29362]">
-                      {addon.code}
-                    </span>
-                    <div className="text-right leading-tight">
-                      <div className="font-mono-num text-sm font-bold text-[#9FE6C7]">
-                        +{clp(addon.priceClp)}
-                      </div>
-                      {addon.timeline && (
-                        <div className="text-[10px] font-mono-num text-[#9B9890] mt-0.5">
-                          Plazo: {addon.timeline}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <h4 className="font-serif-editorial text-xl text-white mt-2">{addon.name}</h4>
-                  <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">{addon.tagline}</p>
-                  <ul className="mt-4 space-y-2 text-xs text-[#D7D4CC]">
-                    {addon.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-[#27A876] mt-0.5 flex-none" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E29362]">
+                    {item.tag}
+                  </span>
+                  <h4 className="font-serif-editorial text-lg text-white mt-2 leading-snug">
+                    {item.title}
+                  </h4>
+                  <p className="text-xs text-[#A9A69E] mt-2 leading-relaxed">{item.desc}</p>
                 </div>
-                <div className="mt-5 pt-3 border-t border-white/8 text-[11px] text-[#9B9890]">
-                  <div>
-                    Incluido sin costo adicional en <strong className="text-[#E29362]">Full Suite + IA</strong>
-                  </div>
-                  {(addon.id === 'addon-ia-informes' || addon.id === 'addon-ocr-centinela') && (
-                    <div className="mt-1 text-[10.5px] text-[#F0B48F]">
-                      * Gastos de consumo de API de IA son aparte.
-                    </div>
-                  )}
+                <div className="mt-4 pt-3 border-t border-white/8 text-[10.5px] text-[#9B9890]">
+                  {item.note}
                 </div>
               </div>
             ))}
@@ -460,11 +458,10 @@ export function ProposalView({
           <div className="mt-6 rounded-2xl border border-[#C86D3B]/40 bg-[#C86D3B]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="text-sm text-[#DEDBD4] leading-relaxed">
               <strong className="text-white font-serif-editorial text-base">
-                Pack Modelo Full Suite + IA ({clp(1400000)} CLP):
+                Upgrade incremental — +$600.000 CLP:
               </strong>{' '}
-              incluye los 3 extras ($800k por separado) más la{' '}
-              <strong className="text-[#F0B48F]">App Móvil Terreno (PWA) dedicada para teléfono</strong>, con un ahorro directo de{' '}
-              <strong className="text-[#9FE6C7]">$200.000 CLP</strong> (upgrade único desde Base MVP: <strong>+$600.000</strong>).
+              puedes elegir la <strong className="text-white">Versión Completa + IA ({clp(1400000)} CLP)</strong> desde el inicio, o partir en el{' '}
+              <strong className="text-[#9FE6C7]">Plan Base MVP ($800.000 CLP)</strong> para tus 2 empresas y activar estas 4 capacidades después pagando solo la diferencia.
               <span className="block text-xs text-[#C9C5BC] mt-1">
                 * Los gastos de consumo de la API de Inteligencia Artificial van aparte (se pagan directo al proveedor según uso real).
               </span>
@@ -473,7 +470,7 @@ export function ProposalView({
               onClick={() => onEnterDemo('full', 'resumen', 'jefatura')}
               className="flex-none inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C86D3B] hover:bg-[#D77A46] text-white text-xs font-semibold transition cursor-pointer"
             >
-              Ver Full Suite + IA
+              Ver Completa + IA
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -488,7 +485,7 @@ export function ProposalView({
               Simulador de Retorno · Upgrade +$600.000
             </div>
             <h2 className="font-serif-editorial text-3xl sm:text-4xl font-medium mt-2 leading-tight">
-              ¿En cuánto se paga pasar a Full Suite + IA?
+              ¿En cuánto se paga pasar a la Versión Completa + IA?
             </h2>
             <p className="mt-3 text-sm text-[#A9A69E] leading-relaxed">
               Ajusta tu volumen mensual para estimar el tiempo ahorrado redactando informes PDF para clientes con IA, digitando boletas a crédito y recuperando márgenes desviados.
@@ -618,12 +615,13 @@ export function ProposalView({
             <thead>
               <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.12em] text-[#9B9890]">
                 <th className="py-4 px-5">Módulo / Requerimiento</th>
-                <th className="py-4 px-4 text-center text-[#9FE6C7]">Plan Base MVP · $800.000</th>
-                <th className="py-4 px-4 text-center text-[#E29362]">Full Suite + IA · $1.400.000 ★</th>
+                <th className="py-4 px-4 text-center text-[#9FE6C7]">Plan 1 · Base MVP · $800.000</th>
+                <th className="py-4 px-4 text-center text-[#E29362]">Plan 2 · Completa + IA · $1.400.000 ★</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/8 text-[13px]">
               {[
+                ['Multi-Empresa (hasta 2 razones sociales + Holding)', '✓ Hasta 2 emp.', '✓ Hasta 2 emp.'],
                 ['Condominios + Mercado Público (oferta, link y docs)', '✓ Incluido', '✓ Incluido'],
                 ['Preventivas: planificación mensual + diaria modificable', '✓ Incluido', '✓ Incluido'],
                 ['Agenda semanal Drag & Drop por capacidad HH', '✓ Incluido', '✓ Incluido'],
@@ -636,14 +634,14 @@ export function ProposalView({
                 ['Centro de costos + Créditos y cuotas en Finanzas', '✓ Gral. / Cliente / OT', '✓ Gral. / Cliente / OT'],
                 ['Estado de Resultados mensual y exportación CSV contador', '✓ Incluido', '✓ Incluido'],
                 ['Bodega central y camionetas (alertas stock mínimo)', '✓ Incluido', '✓ Incluido'],
-                ['3 perfiles (Jefatura, Finanzas/Fact. y Técnicos con vistas propias)', '✓ Incluido', '✓ Incluido'],
+                ['3 perfiles web (Jefatura, Finanzas/Fact. y Técnicos)', '✓ Incluido', '✓ Incluido'],
                 ['App Móvil Terreno (PWA) dedicada para teléfono', 'Solo versión web', '✓ Incluida (PWA)'],
-                ['Extra 1 · Informes PDF para Clientes con IA Iterativa (API)', 'Opcional (+$350.000)', '✓ Incluido'],
-                ['Extra 2 · Escáner OCR IA de Boletas + Centinela Márgenes', 'Opcional (+$250.000)', '✓ Incluido'],
-                ['Extra 3 · Portal Cliente + Multi-Empresa / Holding', 'Opcional (+$200.000)', '✓ Incluido'],
+                ['Informes PDF para Clientes con IA Iterativa (API)', 'No incluido', '✓ Incluido'],
+                ['Escáner OCR IA de Boletas + Centinela Márgenes', 'No incluido', '✓ Incluido'],
+                ['Portal Cliente (solo lectura para administradores)', 'No incluido', '✓ Incluido'],
+                ['Consumo de API externa de IA (p. ej. Gemini)', 'No aplica', 'Aparte (según uso real)'],
                 ['Hosting Netlify + BD Supabase ($0/mes) · Garantía 6 meses', '✓ Incluido $0', '✓ Incluido $0'],
                 ['Soporte opcional desde el mes 7 (post-garantía)', '$45.000 / mes', '$45.000 / mes'],
-                ['Consumo de API externa de IA (p. ej. Gemini)', 'No aplica', 'Aparte (según uso real)'],
                 ['Plazo estimado de entrega', '2 semanas', '1 mes (2 sem. Base + 2 sem. resto)'],
               ].map(([feat, b, f]) => (
                 <tr key={feat} className="hover:bg-white/[0.02]">
@@ -700,7 +698,7 @@ export function ProposalView({
               Gastos de API IA aparte
             </h3>
             <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
-              Los módulos con IA incluyen toda la integración técnica; el consumo de la API (p. ej. Gemini) va aparte y se paga directo al proveedor con llave propia del cliente.
+              La Versión Completa + IA incluye toda la integración técnica; el consumo de la API (p. ej. Gemini) va aparte y se paga directo al proveedor con llave propia del cliente.
             </p>
           </div>
         </div>

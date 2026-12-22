@@ -239,8 +239,8 @@ export function AiHubView({
       {/* Tabs */}
       <div className="no-print flex flex-wrap gap-2 border-b border-[#E2DBD0]">
         {[
-          { k: 'informes', l: '1 · Informes PDF con IA Iterativa (Extra 1)', icon: FileText },
-          { k: 'ocr', l: '2 · Escáner OCR Boletas/Facturas (Extra 2)', icon: ScanLine },
+          { k: 'informes', l: '1 · Informes PDF con IA Iterativa', icon: FileText },
+          { k: 'ocr', l: '2 · Escáner OCR Boletas/Facturas', icon: ScanLine },
           { k: 'margenes', l: `3 · Centinela de Márgenes (${riskOts.length})`, icon: AlertTriangle },
         ].map((item) => (
           <button

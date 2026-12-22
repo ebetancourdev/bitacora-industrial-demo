@@ -461,10 +461,9 @@ def build_page_1() -> list:
     story.append(Paragraph("Resumen ejecutivo", S["h2"]))
     story.append(Paragraph(
         "Esta propuesta consolida <b>todas las funcionalidades base de Bitácora Industrial</b> junto con "
-        "los requerimientos levantados en reunión. La arquitectura es modular y escalable: puedes partir con el "
-        "<b>Plan Base Operativo MVP ($800.000 CLP)</b> —con los 9 módulos operativos completos— y luego "
-        "incorporar módulos extra individuales o pasar al <b>Modelo Full Suite + IA ($1.400.000 CLP)</b> "
-        "pagando únicamente la diferencia, sin perder datos ni rehacer el sistema.",
+        "los requerimientos levantados en reunión en <b>dos opciones directas</b>: parte con el "
+        "<b>Plan Base Operativo MVP ($800.000 CLP)</b> —para <b>2 empresas</b> en versión web, sin IA— o elige la "
+        "<b>Versión Completa + IA ($1.400.000 CLP)</b> pagando únicamente la diferencia (+$600.000) si escalas después.",
         ParagraphStyle("lead1", fontName="SegoeUI", fontSize=8.3, leading=11.8, textColor=C_BODY),
     ))
     story.append(Spacer(1, 11))
@@ -476,16 +475,16 @@ def build_page_1() -> list:
         width=card_w,
         eyebrow="OPCIÓN 1",
         title="Plan Base Operativo MVP",
-        subtitle="Operación completa lista para trabajar desde el día 1 con Condominios y Mercado Público.",
+        subtitle="Versión inicial para 2 empresas en versión web (sin IA, sin App PWA ni Portal Cliente).",
         price="$800.000",
         timeline="2 semanas",
         payment="<b>Pago 50% / 50%:</b> $400.000 inicio · $400.000 entrega",
-        note="Upgrade posterior a Full Suite + IA: +$600.000",
+        note="Upgrade posterior a Completa + IA: +$600.000",
         highlights=[
-            "Los <b>9 módulos operativos completos</b> (detallados en páginas 2 y 3).",
-            "<b>3 perfiles diferenciados:</b> Jefatura/Admin, Finanzas/Facturación y Técnicos.",
-            "Versión web completa para técnicos, Corte Día 15, créditos/cuotas y bodega.",
-            "Base de datos lista para sumar IA, OCR o Portal Cliente después.",
+            "<b>Hasta 2 empresas separadas por RUT</b> + Vista Consolidada Holding.",
+            "Los <b>9 módulos operativos completos</b> en versión web (págs. 2 y 3).",
+            "<b>3 perfiles web:</b> Jefatura/Admin, Finanzas/Facturación y Técnicos.",
+            "No incluye IA, App Móvil PWA ni Portal Cliente (escalable luego).",
         ],
         accent=C_EMERALD,
         tint_bg=C_EMERALD_TINT,
@@ -496,17 +495,17 @@ def build_page_1() -> list:
     spec_full = dict(
         width=card_w,
         eyebrow="OPCIÓN 2",
-        title="Modelo Full Suite + IA",
-        subtitle="Toda la operación Base MVP más App Móvil Terreno (PWA) y los 3 módulos extra de IA y Portal Cliente.",
+        title="Versión Completa + IA",
+        subtitle="Todo el Plan Base (2 empresas) más Inteligencia Artificial, App Móvil PWA y Portal Cliente.",
         price="$1.400.000",
         timeline="1 mes (2 sem. Base + 2 sem. resto)",
         payment="<b>Pago 50% / 50%:</b> $700.000 inicio · $700.000 entrega",
-        note="Ahorras $200.000 frente a los 3 extras por separado",
+        note="Upgrade incremental desde Plan Base: +$600.000",
         highlights=[
-            "<b>100% del Plan Base MVP + App Móvil Terreno (PWA)</b> dedicada para técnicos.",
-            "<b>Extra 1 · Informes PDF con IA Iterativa</b> (fotos + ficha · API aparte).",
-            "<b>Extra 2 · Escáner OCR IA de boletas/facturas</b> + Centinela de márgenes.",
-            "<b>Extra 3 · Portal Cliente solo lectura</b> + Multi-Empresa (hasta 3 RUTs).",
+            "<b>100% del Plan Base</b> (2 empresas, 9 módulos web y 3 perfiles).",
+            "<b>Informes PDF con IA Iterativa</b> (fotos + ficha · API aparte).",
+            "<b>Escáner OCR IA de boletas/facturas</b> + Centinela de márgenes.",
+            "<b>App Móvil Terreno (PWA)</b> técnicos + <b>Portal Cliente</b> solo lectura.",
         ],
         accent=C_TERRA,
         tint_bg=C_TERRA_TINT,
@@ -659,18 +658,19 @@ def build_page_2() -> list:
 
     story.append(build_module_block(
         "01",
-        "Clientes diferenciados: Condominios y Mercado Público",
+        "Multi-Empresa (2 RUTs), Condominios y Mercado Público",
         "INCLUIDO EN BASE",
         [
-            "<b>Condominios</b> (reemplaza la etiqueta «edificios»): administración de comunidad/cliente, comuna, "
-            "condiciones contractuales (mensualidad neta, visitas al mes, bolsa de horas, vigencia) y acuerdos SLA (P1/P2).",
+            "<b>Hasta 2 empresas separadas por RUT + Vista Consolidada Holding:</b> selector superior para operar "
+            "ambas razones sociales aisladas o revisar totales consolidados en una sola pantalla.",
+            "<b>Condominios:</b> administración de comunidad/cliente, comuna, condiciones contractuales "
+            "(mensualidad neta, visitas al mes, bolsa de horas, vigencia) y acuerdos SLA (P1/P2).",
             "<b>Línea de tiempo / bitácora viva por cliente:</b> historial unificado de mantenciones preventivas, "
             "correctivas, equipos intervenidos, facturas emitidas y margen acumulado.",
             "<b>Clientes y postulaciones de Mercado Público:</b> ficha dedicada con ID de licitación, organismo mandante, "
             "estado de postulación, fecha, número de Orden de Compra (OC) y <b>monto de la oferta</b>.",
             "<b>Acceso directo y repositorio documental MP:</b> enlace clicable al portal oficial de Mercado Público "
             "y carga de documentos de la postulación (bases, oferta económica, anexos técnicos, OC y resoluciones).",
-            "Filtros instantáneos por categoría (Todos / Condominios / Mercado Público) y búsqueda por nombre o ID de licitación.",
         ],
         accent=C_NAVY,
     ))
@@ -755,7 +755,7 @@ def build_page_3() -> list:
     story.append(Paragraph("Terreno, facturación Corte Día 15, créditos y bodega", S["h1"]))
     story.append(Paragraph(
         "Continuación del alcance incluido en el <b>Plan Base Operativo MVP</b> (módulos 06 al 09). "
-        "En la página siguiente encontrarás los <b>3 módulos extra opcionales</b>, el <b>Modelo Full Suite + IA</b> "
+        "En la página siguiente encontrarás qué suma la <b>Versión Completa + IA (+$600.000 CLP)</b> "
         "y la estimación de retorno.",
         S["lead"],
     ))
@@ -845,35 +845,35 @@ def build_page_3() -> list:
         ]),
     ))
 
-    # --- PÁGINA 4: Módulos Extra Opcionales + Pack Full Suite + IA + Retorno ---
+    # --- PÁGINA 4: Qué suma la Versión Completa + IA (+$600.000) + Retorno ---
     story.append(PageBreak())
-    story.append(Paragraph("ESCALABILIDAD MODULAR  ·  OPCIONALES SOBRE PLAN BASE MVP", S["eyebrow"]))
-    story.append(Paragraph("Módulos Extra y Modelo Full Suite + IA", S["h1"]))
+    story.append(Paragraph("VERSIÓN COMPLETA + IA  ·  UPGRADE INCREMENTAL +$600.000 CLP", S["eyebrow"]))
+    story.append(Paragraph("Qué suma la Versión Completa + IA", S["h1"]))
     story.append(Paragraph(
-        "Puedes partir con el <b>Plan Base Operativo MVP ($800.000 CLP)</b> e ir activando estos módulos extra "
-        "de manera individual, o elegir directamente el <b>Pack Modelo Full Suite + IA ($1.400.000 CLP)</b> "
-        "ahorrando $200.000 CLP.",
+        "Partiendo desde el <b>Plan Base Operativo MVP ($800.000 CLP)</b> para 2 empresas en versión web, "
+        "la <b>Versión Completa + IA ($1.400.000 CLP)</b> agrega Inteligencia Artificial, App Móvil para técnicos "
+        "y Portal Cliente pagando únicamente la diferencia (<b>+$600.000 CLP</b>).",
         S["lead"],
     ))
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 12))
 
-    def addon_row(code: str, title: str, price: str, desc: str, accent: colors.Color) -> Table:
+    def addon_row(code: str, title: str, tag: str, desc: str, accent: colors.Color) -> Table:
         inner_w = CONTENT_W - 24.0
         t = Table(
             [[
                 Paragraph(
                     f"<font name='Consolas-Bold' size='7.0' color='{accent.hexval()}'>{code}</font>  "
-                    f"<font name='Georgia-Bold' size='9.8' color='{C_INK.hexval()}'>{title}</font><br/>"
-                    f"<font name='SegoeUI' size='7.9' color='{C_BODY.hexval()}'>{desc}</font>",
-                    ParagraphStyle("ar1", leading=11.4),
+                    f"<font name='Georgia-Bold' size='9.6' color='{C_INK.hexval()}'>{title}</font><br/>"
+                    f"<font name='SegoeUI' size='7.7' color='{C_BODY.hexval()}'>{desc}</font>",
+                    ParagraphStyle("ar1", leading=11.0),
                 ),
                 Paragraph(
-                    f"<font name='Consolas-Bold' size='10.2' color='{accent.hexval()}'>{price}</font><br/>"
-                    f"<font name='SegoeUI' size='6.9' color='{C_MUTED.hexval()}'>opcional individual</font>",
-                    ParagraphStyle("ar2", alignment=TA_RIGHT, leading=11.2),
+                    f"<font name='Consolas-Bold' size='7.4' color='{accent.hexval()}'>{tag}</font><br/>"
+                    f"<font name='SegoeUI' size='6.8' color='{C_MUTED.hexval()}'>en Plan 2</font>",
+                    ParagraphStyle("ar2", alignment=TA_RIGHT, leading=10.6),
                 ),
             ]],
-            colWidths=[inner_w * 0.77, inner_w * 0.23],
+            colWidths=[inner_w * 0.80, inner_w * 0.20],
         )
         t.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, -1), C_WHITE),
@@ -881,16 +881,16 @@ def build_page_3() -> list:
             ("LINEBEFORE", (0, 0), (0, -1), 2.6, accent),
             ("LEFTPADDING", (0, 0), (-1, -1), 12),
             ("RIGHTPADDING", (0, 0), (-1, -1), 12),
-            ("TOPPADDING", (0, 0), (-1, -1), 7.5),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 7.5),
+            ("TOPPADDING", (0, 0), (-1, -1), 6.8),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 6.8),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ]))
         return t
 
     story.append(addon_row(
-        "EXTRA 1",
+        "IA · 01",
         "Informes PDF para Clientes con IA Iterativa (API)",
-        "+$350.000",
+        "INCLUIDO",
         "Integración vía API de IA (p. ej. Gemini) que toma fotografías, ficha de atención técnica y cotización asociada "
         "para redactar un borrador profesional e iterar mediante instrucciones (v1 → v2 → v3) hasta exportar un reporte PDF "
         "listo para enviar al cliente (sin costos internos).",
@@ -898,33 +898,42 @@ def build_page_3() -> list:
     ))
     story.append(Spacer(1, 6))
     story.append(addon_row(
-        "EXTRA 2",
+        "IA · 02",
         "Escáner OCR IA de Boletas/Facturas + Centinela de Márgenes",
-        "+$250.000",
+        "INCLUIDO",
         "Digitalización automática desde foto o PDF extrayendo RUT, folio, ítems, neto, IVA y total imputados directo "
         "al centro de costos / OT. Incluye alertas tempranas cuando una intervención se desvía del presupuesto y adicional sugerido.",
         C_NAVY,
     ))
     story.append(Spacer(1, 6))
     story.append(addon_row(
-        "EXTRA 3",
-        "Portal Cliente (solo lectura) + Multi-Empresa / Holding",
-        "+$200.000",
-        "Portal web de solo lectura para administradores de condominios y mandantes (visitas, pautas, informes PDF e ingreso "
-        "de solicitudes, sin costos internos) más soporte hasta 3 empresas aisladas por RUT con Vista Consolidada Holding.",
+        "TERRENO · 03",
+        "App Móvil Terreno (PWA) dedicada para Técnicos",
+        "INCLUIDO",
+        "Interfaz móvil optimizada para teléfono con check-in/check-out real, pauta paso a paso editable en terreno, "
+        "registro de fotografías, boletas/crédito y firma táctil del receptor en pantalla.",
         C_EMERALD,
     ))
-    story.append(Spacer(1, 8))
+    story.append(Spacer(1, 6))
+    story.append(addon_row(
+        "CLIENTES · 04",
+        "Portal Cliente (acceso web de solo lectura)",
+        "INCLUIDO",
+        "Acceso web opcional para administradores de condominios o mandantes donde pueden consultar el avance de sus visitas, "
+        "informes PDF e ingresar solicitudes correctivas, sin visualizar costos ni márgenes internos.",
+        C_NAVY,
+    ))
+    story.append(Spacer(1, 9))
 
-    # Callout Pack Full Suite + IA (fondo terracota muy suave, SIN negro)
+    # Callout Upgrade Incremental (fondo terracota muy suave, SIN negro)
     pack_tbl = Table(
         [[Paragraph(
-            f"<font name='Georgia-Bold' size='9.8' color='{C_INK.hexval()}'>Pack Modelo Full Suite + IA — "
-            f"<font name='Consolas-Bold' color='{C_TERRA.hexval()}'>$1.400.000 CLP</font></font><br/>"
+            f"<font name='Georgia-Bold' size='9.8' color='{C_INK.hexval()}'>Upgrade incremental a Versión Completa + IA — "
+            f"<font name='Consolas-Bold' color='{C_TERRA.hexval()}'>+$600.000 CLP</font></font><br/>"
             f"<font name='SegoeUI' size='8.0' color='{C_BODY.hexval()}'>"
-            "Contratando los 3 módulos extra por separado el total sería $1.600.000 CLP ($800.000 Base + $800.000 Extras). "
-            "Con el <b>Modelo Full Suite + IA</b> obtienes el 100% de la plataforma —<b>más la App Móvil Terreno (PWA) dedicada para teléfono</b>— "
-            "con un <b>ahorro directo de $200.000 CLP</b> (upgrade único desde Base MVP: <b>+$600.000 CLP</b>).</font>",
+            "Puedes elegir directamente el <b>Plan 2 ($1.400.000 CLP)</b> desde el inicio, o partir con el "
+            "<b>Plan 1 · Base Operativo MVP ($800.000 CLP)</b> para tus 2 empresas y activar la Versión Completa + IA "
+            "más adelante pagando solo la diferencia (<b>+$600.000 CLP</b>), sin perder datos ni rehacer pantallas.</font>",
             ParagraphStyle("pk", leading=12.0),
         )]],
         colWidths=[CONTENT_W],
@@ -1003,9 +1012,9 @@ def build_page_3() -> list:
     story.append(KeepTogether([roi_box]))
     story.append(Spacer(1, 9))
     story.append(Paragraph(
-        "<b>* Gastos de API de Inteligencia Artificial aparte:</b> los módulos con IA (Extra 1, Extra 2 y Full Suite + IA) "
-        "incluyen la integración completa; el consumo de la API externa (p. ej. Gemini) va aparte y se paga directamente "
-        "al proveedor con llave propia del cliente según uso real.",
+        "<b>* Gastos de API de Inteligencia Artificial aparte:</b> la Versión Completa + IA incluye la integración completa; "
+        "el consumo de la API externa (p. ej. Gemini) va aparte y se paga directamente al proveedor con llave propia "
+        "del cliente según uso real.",
         ParagraphStyle("disc", fontName="SegoeUI-Italic", fontSize=7.3, leading=10.4, textColor=C_MUTED),
     ))
 
@@ -1038,9 +1047,10 @@ def build_page_4() -> list:
     data = [
         [
             Paragraph("MÓDULO / FUNCIONALIDAD", S["th_left"]),
-            Paragraph("PLAN BASE MVP<br/><font size='6.9' color='#157347'>$800.000 CLP</font>", S["th_center"]),
-            Paragraph("FULL SUITE + IA<br/><font size='6.9' color='#B4532A'>$1.400.000 CLP</font>", S["th_center"]),
+            Paragraph("PLAN 1 · BASE MVP<br/><font size='6.9' color='#157347'>$800.000 CLP</font>", S["th_center"]),
+            Paragraph("PLAN 2 · COMPLETA + IA<br/><font size='6.9' color='#B4532A'>$1.400.000 CLP</font>", S["th_center"]),
         ],
+        [Paragraph("<b>01 · Multi-Empresa</b> (razones sociales aisladas + Holding)", S["td_left"]), ok("Hasta 2 emp."), tr("Hasta 2 emp.")],
         [Paragraph("<b>01 · Condominios</b> (contratos, SLA y bitácora viva)", S["td_left"]), ok(), tr()],
         [Paragraph("<b>01 · Mercado Público</b> (ID licitación, oferta, OC, link y docs)", S["td_left"]), ok(), tr()],
         [Paragraph("<b>02 · Inventario técnico cliente</b> (bombas, válvulas, tableros, historial)", S["td_left"]), ok("Téc./Jef./Admin."), tr("Téc./Jef./Admin.")],
@@ -1057,13 +1067,12 @@ def build_page_4() -> list:
         [Paragraph("<b>08 · Compras a crédito y cuotas</b> (mes actual vs. anteriores)", S["td_left"]), ok("Gral./Cliente/OT"), tr("Gral./Cliente/OT")],
         [Paragraph("<b>08 · Estado de Resultados mensual</b> y CSV contador", S["td_left"]), ok(), tr()],
         [Paragraph("<b>09 · Bodega central y camionetas</b> (alertas stock mínimo)", S["td_left"]), ok(), tr()],
-        [Paragraph("<b>09 · 3 perfiles con privacidad</b> (Jefatura, Finanzas y Técnicos)", S["td_left"]), ok("Pestañas por rol"), tr("Pestañas por rol")],
+        [Paragraph("<b>09 · 3 perfiles web con privacidad</b> (Jefatura, Finanzas y Técnicos)", S["td_left"]), ok("Pestañas por rol"), tr("Pestañas por rol")],
         [Paragraph("<b>App Móvil Terreno (PWA)</b> dedicada para teléfono", S["td_left"]), opt("Solo versión web"), tr("Incluida (PWA)")],
-        [Paragraph("<b>Extra 1 · Informes PDF con IA Iterativa</b> (fotos + ficha + cotiz.)", S["td_left"]), opt("Opcional +$350k"), tr("Incluido")],
-        [Paragraph("<b>Extra 2 · Escáner OCR IA</b> de boletas/facturas a OT", S["td_left"]), opt("Opcional +$250k*"), tr("Incluido")],
-        [Paragraph("<b>Extra 2 · Centinela IA</b> de desviación de presupuesto y margen", S["td_left"]), opt("*En Extra 2"), tr("Incluido")],
-        [Paragraph("<b>Extra 3 · Portal Cliente</b> solo lectura (sin costos internos)", S["td_left"]), opt("Opcional +$200k*"), tr("Incluido")],
-        [Paragraph("<b>Extra 3 · Multi-Empresa / Holding</b> (hasta 3 RUTs + RLS)", S["td_left"]), opt("*En Extra 3"), tr("Incluido")],
+        [Paragraph("<b>Informes PDF con IA Iterativa</b> (fotos + ficha + cotiz.)", S["td_left"]), opt("No incluido"), tr("Incluido")],
+        [Paragraph("<b>Escáner OCR IA</b> de boletas/facturas a OT", S["td_left"]), opt("No incluido"), tr("Incluido")],
+        [Paragraph("<b>Centinela IA</b> de desviación de presupuesto y margen", S["td_left"]), opt("No incluido"), tr("Incluido")],
+        [Paragraph("<b>Portal Cliente</b> solo lectura (sin costos internos)", S["td_left"]), opt("No incluido"), tr("Incluido")],
         [Paragraph("Hosting Netlify + BD Supabase ($0/mes) · Garantía 6 meses", S["td_left"]), ok("Incluido $0"), tr("Incluido $0")],
         [Paragraph("Soporte opcional desde el mes 7 (post-garantía)", S["td_left"]), Paragraph("$45.000 / mes", S["td_center"]), Paragraph("$45.000 / mes", S["td_terra"])],
     ]
@@ -1074,7 +1083,7 @@ def build_page_4() -> list:
         ("BOX", (0, 0), (-1, -1), 0.75, C_LINE_STRONG),
         ("LINEBELOW", (0, 0), (-1, 0), 1.0, C_LINE_STRONG),
         ("INNERGRID", (0, 1), (-1, -1), 0.4, C_LINE),
-        ("LINEABOVE", (0, 18), (-1, 18), 0.9, C_TERRA_BORDER),
+        ("LINEABOVE", (0, 19), (-1, 19), 0.9, C_TERRA_BORDER),
         ("LINEABOVE", (0, 24), (-1, 24), 0.9, C_LINE_STRONG),
         ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ("RIGHTPADDING", (0, 0), (-1, -1), 8),
@@ -1086,15 +1095,13 @@ def build_page_4() -> list:
     ]
     for r in range(1, len(data)):
         cmds.append(("BACKGROUND", (0, r), (1, r), C_WHITE if r % 2 == 1 else C_TINT_SOFT))
-        cmds.append(("BACKGROUND", (2, r), (2, r), C_TERRA_TINT if r >= 18 and r <= 23 else (C_WHITE if r % 2 == 1 else C_TINT_SOFT)))
+        cmds.append(("BACKGROUND", (2, r), (2, r), C_TERRA_TINT if r >= 19 and r <= 23 else (C_WHITE if r % 2 == 1 else C_TINT_SOFT)))
     matrix.setStyle(TableStyle(cmds))
     story.append(matrix)
     story.append(Spacer(1, 12))
     story.append(Paragraph(
-        "Nota: Cada módulo numerado (01 al 09) está completamente desglosado en las páginas 2 y 3. "
-        "Los módulos Extra 1, 2 y 3 pueden agregarse de forma individual en cualquier momento sobre el Plan Base MVP "
-        "o contratarse en pack con el Modelo Full Suite + IA. <b>En los módulos con IA (Extra 1, Extra 2 y Full Suite + IA), "
-        "los gastos de consumo de la API externa son aparte y se pagan directamente al proveedor según uso real.</b>",
+        "Nota: Cada módulo numerado (01 al 09) está completamente desglosado en las páginas 2 y 3 e incluye hasta 2 empresas. "
+        "<b>En la Versión Completa + IA, los gastos de consumo de la API externa son aparte y se pagan directamente al proveedor según uso real.</b>",
         ParagraphStyle("m4note", fontName="SegoeUI-Italic", fontSize=7.4, leading=10.6, textColor=C_MUTED),
     ))
 
@@ -1182,10 +1189,9 @@ def build_page_5() -> list:
                 ),
                 "",
                 term_card(
-                    "04", "Upgrade Modular", "SOLO DIF.",
-                    "Parte con <b>Plan Base MVP ($800.000)</b> y suma extras cuando los necesites "
-                    "(<b>+$350k / +$250k / +$200k</b>) o da el salto completo a <b>Full Suite + IA (+$600.000)</b> "
-                    "conservando el 100% de tus datos.",
+                    "04", "Upgrade Incremental", "+$600.000",
+                    "Parte con <b>Plan Base MVP ($800.000)</b> para 2 empresas y activa la <b>Versión Completa + IA</b> "
+                    "cuando lo necesites pagando únicamente la diferencia (<b>+$600.000</b>), conservando el 100% de tus datos.",
                     C_MUTED,
                 ),
             ],
@@ -1207,7 +1213,7 @@ def build_page_5() -> list:
     p_cols = [CONTENT_W * 0.31, CONTENT_W * 0.14, CONTENT_W * 0.14, CONTENT_W * 0.14, CONTENT_W * 0.12, CONTENT_W * 0.15]
     pay_data = [
         [
-            Paragraph("OPCIÓN / MÓDULO", S["th_left"]),
+            Paragraph("OPCIÓN", S["th_left"]),
             Paragraph("TOTAL FINAL", S["th_right"]),
             Paragraph("50% INICIO", S["th_right"]),
             Paragraph("50% ENTREGA", S["th_right"]),
@@ -1215,7 +1221,7 @@ def build_page_5() -> list:
             Paragraph("SOPORTE M7+", S["th_right"]),
         ],
         [
-            Paragraph("<b>Plan 1 · Base Operativo MVP</b><br/><font size='6.8' color='#71717A'>9 módulos web + 3 perfiles</font>", S["td_left"]),
+            Paragraph("<b>Plan 1 · Base Operativo MVP</b><br/><font size='6.8' color='#71717A'>2 empresas · 9 módulos web · sin IA</font>", S["td_left"]),
             Paragraph(f"<font color='{C_EMERALD.hexval()}'>$800.000</font>", S["td_mono_bold"]),
             Paragraph("$400.000", S["td_mono"]),
             Paragraph("$400.000", S["td_mono"]),
@@ -1223,7 +1229,7 @@ def build_page_5() -> list:
             Paragraph("$45.000/mes", S["td_mono"]),
         ],
         [
-            Paragraph("<b>Plan 2 · Full Suite + IA</b><br/><font size='6.8' color='#B4532A'>Recomendada · +App PWA · Ahorro $200k</font>", S["td_left"]),
+            Paragraph("<b>Plan 2 · Versión Completa + IA</b><br/><font size='6.8' color='#B4532A'>2 empresas · IA + App PWA + Portal</font>", S["td_left"]),
             Paragraph(f"<font color='{C_TERRA.hexval()}'>$1.400.000</font>", S["td_mono_bold"]),
             Paragraph("$700.000", S["td_mono_bold"]),
             Paragraph("$700.000", S["td_mono_bold"]),
@@ -1231,27 +1237,11 @@ def build_page_5() -> list:
             Paragraph("$45.000/mes", S["td_mono"]),
         ],
         [
-            Paragraph("Extra 1 · Informes PDF IA Iterativa", S["td_left"]),
-            Paragraph("+$350.000", S["td_mono"]),
-            Paragraph("$175.000", S["td_mono"]),
-            Paragraph("$175.000", S["td_mono"]),
-            Paragraph("1 sem.", S["td_center"]),
-            Paragraph("En plan", S["td_center"]),
-        ],
-        [
-            Paragraph("Extra 2 · OCR IA + Centinela Márgenes", S["td_left"]),
-            Paragraph("+$250.000", S["td_mono"]),
-            Paragraph("$125.000", S["td_mono"]),
-            Paragraph("$125.000", S["td_mono"]),
-            Paragraph("3–5 días", S["td_center"]),
-            Paragraph("En plan", S["td_center"]),
-        ],
-        [
-            Paragraph("Extra 3 · Portal Cliente + Multi-Emp.", S["td_left"]),
-            Paragraph("+$200.000", S["td_mono"]),
-            Paragraph("$100.000", S["td_mono"]),
-            Paragraph("$100.000", S["td_mono"]),
-            Paragraph("3–5 días", S["td_center"]),
+            Paragraph("<b>Upgrade posterior (Plan 1 → Plan 2)</b><br/><font size='6.8' color='#71717A'>Solo si partes en Base y escalas luego</font>", S["td_left"]),
+            Paragraph("+$600.000", S["td_mono"]),
+            Paragraph("$300.000", S["td_mono"]),
+            Paragraph("$300.000", S["td_mono"]),
+            Paragraph("2 sem.", S["td_center"]),
             Paragraph("En plan", S["td_center"]),
         ],
     ]
@@ -1260,9 +1250,7 @@ def build_page_5() -> list:
         ("BACKGROUND", (0, 0), (-1, 0), C_TINT),
         ("BACKGROUND", (0, 1), (-1, 1), C_EMERALD_TINT),
         ("BACKGROUND", (0, 2), (-1, 2), C_TERRA_TINT),
-        ("BACKGROUND", (0, 3), (-1, 3), C_WHITE),
-        ("BACKGROUND", (0, 4), (-1, 4), C_TINT_SOFT),
-        ("BACKGROUND", (0, 5), (-1, 5), C_WHITE),
+        ("BACKGROUND", (0, 3), (-1, 3), C_TINT_SOFT),
         ("BOX", (0, 0), (-1, -1), 0.75, C_LINE_STRONG),
         ("LINEBELOW", (0, 0), (-1, 0), 1.0, C_LINE_STRONG),
         ("INNERGRID", (0, 1), (-1, -1), 0.45, C_LINE),
@@ -1270,8 +1258,8 @@ def build_page_5() -> list:
         ("RIGHTPADDING", (0, 0), (-1, -1), 7.5),
         ("TOPPADDING", (0, 0), (-1, 0), 4.5),
         ("BOTTOMPADDING", (0, 0), (-1, 0), 4.5),
-        ("TOPPADDING", (0, 1), (-1, -1), 3.6),
-        ("BOTTOMPADDING", (0, 1), (-1, -1), 3.6),
+        ("TOPPADDING", (0, 1), (-1, -1), 5.0),
+        ("BOTTOMPADDING", (0, 1), (-1, -1), 5.0),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]))
     story.append(pay_tbl)
@@ -1358,24 +1346,16 @@ def build_page_5() -> list:
     cb_grid = Table(
         [
             [
-                checkbox_opt("Plan 1 · Base Operativo MVP ($800.000)", "#157347", True, cb_inner * 0.45),
-                checkbox_opt("Plan 2 · Modelo Full Suite + IA ($1.400.000)", "#B4532A", True, cb_inner * 0.45),
-            ],
-            [
-                checkbox_opt("+ Extra 1: Informes PDF IA (+$350.000)", "#3F3F46", False, cb_inner * 0.45),
-                checkbox_opt("+ Extra 2: OCR + Centinela (+$250.000)", "#3F3F46", False, cb_inner * 0.45),
-            ],
-            [
-                checkbox_opt("+ Extra 3: Portal + Multi-Emp. (+$200.000)", "#3F3F46", False, cb_inner * 0.45),
-                Paragraph("", S["body_sm"]),
+                checkbox_opt("Plan 1 · Base Operativo MVP — 2 Empresas ($800.000)", "#157347", True, cb_inner * 0.46),
+                checkbox_opt("Plan 2 · Versión Completa + IA ($1.400.000)", "#B4532A", True, cb_inner * 0.46),
             ],
         ],
         colWidths=[cb_inner * 0.50, cb_inner * 0.50],
         style=TableStyle([
             ("LEFTPADDING", (0, 0), (-1, -1), 0),
             ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 2.2),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 2.2),
+            ("TOPPADDING", (0, 0), (-1, -1), 5.0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5.0),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ]),
     )

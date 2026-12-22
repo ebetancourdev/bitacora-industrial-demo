@@ -27,7 +27,6 @@ export default function App() {
       {s.activeMode === 'propuesta' ? (
         <ProposalView
           plans={s.db.pricingPlans}
-          addons={s.db.pricingAddons}
           onEnterDemo={s.enterDemoWithPlan}
         />
       ) : (

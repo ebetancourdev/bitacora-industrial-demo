@@ -3622,88 +3622,46 @@
     {
       "id": "base",
       "name": "Plan 1 · Base Operativo MVP",
-      "tagline": "Todo lo levantado en reunión en versión web para 3 perfiles: Condominios, Mercado Público, inventario técnico, planificación diaria, corte día 15, créditos en Finanzas y bodega.",
+      "tagline": "Versión inicial para 2 empresas en versión web (sin funciones de IA, sin App PWA ni Portal Cliente).",
       "priceClp": 800000,
       "timeline": "2 semanas",
-      "upgradeText": "Upgrade a Full Suite + IA: +$600.000 (ahorras $200.000)",
+      "upgradeText": "Upgrade posterior a Versión Completa + IA: +$600.000",
       "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
+        "Hasta 2 empresas aisladas por RUT + Vista Consolidada Holding",
         "Condominios y Mercado Público (ID licitación, oferta, link y carga de documentos)",
         "Preventivas con planificación mensual y vista diaria fácilmente modificable + Drag & Drop",
         "Correctivas (solicitud o detectadas en preventiva) con HH + materiales → cotización",
         "Inventario técnico por cliente (bombas, válvulas, tableros, historial — técnico/jefatura/admin)",
         "Planes de trabajo paso a paso dinámicos por mantención (jefatura o técnico)",
         "Ficha de atención técnica (versión web) con parámetros medidos, fotos, recepción e historial PDF",
-        "Facturación diferenciada (preventivas directas vs. estados correctivas) + Corte Día 15",
-        "Centro de costos + Planillas de Créditos y Cuotas (mes actual vs. anteriores) en Finanzas",
-        "3 perfiles en versión web: Jefatura/Admin, Finanzas/Facturación (dinero y Corte 15) y Técnicos con pestañas propias (fichas, visitas, inventario y boletas sin ver márgenes)",
-        "Bodega central y camionetas con alertas stock mínimo + Cobranza (Aging) y Estado de Resultados"
+        "Facturación diferenciada (preventivas directas vs. estados correctivas) + Corte Día 15 + Aging",
+        "Centro de costos + Planillas de Créditos y Cuotas (mes actual vs. anteriores) + Estado de Resultados",
+        "Bodega central y camionetas con alertas stock mínimo",
+        "3 perfiles en versión web: Jefatura/Admin, Finanzas/Facturación y Técnicos (sin ver márgenes)",
+        "No incluye funciones de IA, App Móvil PWA ni Portal Cliente"
       ]
     },
     {
       "id": "full",
-      "name": "Plan 2 · Modelo Full Suite + IA",
-      "tagline": "Incluye el 100% del Plan Base MVP más la App Móvil Terreno (PWA) para técnicos y los 3 módulos extra: Informes PDF con IA iterativa, OCR de boletas y Portal Cliente.",
+      "name": "Plan 2 · Versión Completa + IA",
+      "tagline": "Todo el Plan Base MVP (2 empresas) más Inteligencia Artificial, App Móvil Terreno (PWA) para técnicos y Portal Cliente.",
       "priceClp": 1400000,
       "timeline": "1 mes (2 sem. Base + 2 sem. resto)",
-      "upgradeText": "Incluye App Móvil PWA + los 3 extras ($800k sep.) · Ahorro de $200.000",
+      "upgradeText": "Upgrade incremental desde Plan Base: +$600.000",
       "supportMonthlyClp": 45000,
       "recommended": true,
       "features": [
-        "Todo lo incluido en el Plan 1 · Base Operativo MVP (9 módulos web + 3 perfiles)",
-        "App Móvil Terreno (PWA) dedicada para teléfono (check-in/out, pauta, boletas y firma táctil)",
-        "Extra 1 · Informes PDF para Clientes con IA Iterativa (API + fotos + ficha + cotización)",
-        "Extra 2 · Escáner OCR IA de Boletas y Facturas imputado directo al centro de costos / OT",
-        "Extra 2 · Centinela IA de Presupuestos y Márgenes con adicional sugerido",
-        "Extra 3 · Portal Cliente de solo lectura (sin costos ni márgenes internos)",
-        "Extra 3 · Multi-Empresa / Holding (hasta 3 razones sociales + Vista Consolidada)",
-        "Capacitación completa a jefatura, cuadrillas y secretaría/finanzas"
+        "100% del Plan 1 · Base Operativo MVP (2 empresas, 9 módulos web y 3 perfiles)",
+        "Informes PDF para Clientes con IA Iterativa (fotos + ficha + cotización · API aparte)",
+        "Escáner OCR IA de Boletas y Facturas imputado directo al centro de costos / OT",
+        "Centinela IA de Presupuestos y Márgenes con alerta y adicional sugerido",
+        "App Móvil Terreno (PWA) dedicada para técnicos (check-in/out, pauta, boletas y firma táctil)",
+        "Portal Cliente (acceso web solo lectura para administradores, sin costos ni márgenes internos)",
+        "Capacitación completa a jefatura, técnicos y secretaría/finanzas"
       ]
     }
   ],
-  "pricingAddons": [
-    {
-      "id": "addon-ia-informes",
-      "code": "EXTRA 1",
-      "name": "Informes PDF para Clientes con IA Iterativa",
-      "priceClp": 350000,
-      "timeline": "1 sem.",
-      "tagline": "Integración vía API de IA para redactar y pulir iterativamente informes PDF a partir de fotos, ficha de atención y cotización.",
-      "features": [
-        "Carga automática de ficha técnica, pasos, parámetros y cotización",
-        "Refinamiento iterativo con instrucciones o prompts rápidos (v1 → v2 → v3)",
-        "Vista previa profesional sin costos internos + exportación a PDF",
-        "Conectable a API de IA (Gemini u otra) con llave propia del cliente"
-      ]
-    },
-    {
-      "id": "addon-ocr-centinela",
-      "code": "EXTRA 2",
-      "name": "Escáner OCR IA + Centinela de Márgenes",
-      "priceClp": 250000,
-      "timeline": "3–5 días",
-      "tagline": "Digitaliza boletas y facturas desde foto/PDF directo a la OT y alerta desviaciones antes del cierre.",
-      "features": [
-        "Extracción de RUT, folio, ítems, neto, IVA y total en segundos",
-        "Imputación directa a centro de costos / presupuesto / crédito",
-        "Alertas tempranas cuando una OT baja de la meta de margen",
-        "Cálculo automático de adicional sugerido a cotizar"
-      ]
-    },
-    {
-      "id": "addon-portal-multi",
-      "code": "EXTRA 3",
-      "name": "Portal Cliente + Multi-Empresa / Holding",
-      "priceClp": 200000,
-      "timeline": "3–5 días",
-      "tagline": "Transparencia para administradores de condominios y soporte para hasta 3 razones sociales.",
-      "features": [
-        "Portal de solo lectura para condominios y mandantes (sin costos internos)",
-        "Ingreso de solicitudes correctivas directamente desde el portal",
-        "Hasta 3 empresas aisladas por RUT con selector superior y Vista Holding",
-        "Auditoría y reportes consolidados por empresa"
-      ]
-    }
-  ]
+  "pricingAddons": []
 }
