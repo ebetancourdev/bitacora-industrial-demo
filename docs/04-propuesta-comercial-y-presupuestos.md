@@ -33,6 +33,7 @@ Tras la reunión de levantamiento operativo, se estructuró una propuesta a medi
 | **Extra 1 · Informes PDF para Clientes con IA Iterativa** *(API + fotos + ficha + cotización)* | Opcional (`+$350.000`) | **Incluido** |
 | **Extra 2 · Escáner OCR IA de Boletas/Facturas + Centinela de Márgenes** | Opcional (`+$250.000`) | **Incluido** |
 | **Extra 3 · Portal Cliente (solo lectura) + Multi-Empresa / Holding** | Opcional (`+$200.000`) | **Incluido** |
+| **Consumo de API externa de IA (p. ej. Gemini)** | No aplica | **Aparte** *(pago directo al proveedor según uso)* |
 
 ---
 
@@ -95,6 +96,8 @@ Puedes partir con el **Plan Base MVP (`$800.000`)** y sumar uno o varios extras 
 | **Extra 3 · Portal Cliente + Multi-Empresa / Holding** | **+$200.000 CLP** | Acceso de solo lectura para administradores de condominios/mandantes (sin costos ni márgenes internos) + soporte hasta 3 empresas aisladas por RUT con Vista Consolidada Holding. |
 
 > **Beneficio Pack Full Suite + IA:** Contratando los 3 extras por separado el total sería `$800.000 + $800.000 = $1.600.000 CLP`. Con el **Modelo Full Suite + IA (`$1.400.000 CLP`)** ahorras **`$200.000 CLP`** (upgrade único desde Base MVP: **`+$600.000 CLP`**) y además se incluye la **App Móvil Terreno (PWA)** dedicada para los técnicos en teléfono.
+>
+> **Nota sobre Inteligencia Artificial:** Los módulos con IA incluyen toda la integración técnica; los **gastos de consumo de la API externa** (p. ej. Google Gemini) son **aparte** y se pagan directamente al proveedor con llave propia del cliente según uso real.
 
 ---
 
@@ -112,6 +115,7 @@ Para iniciar el desarrollo en cualquiera de las opciones:
 - **Hosting y base de datos incluidos sin costo mensual (`$0/mes`):** publicación en **Netlify** con base de datos PostgreSQL en **Supabase** (plan gratuito), cuentas directamente a nombre del cliente.
 - **Garantía incluida por 6 meses (`$0`):** corrección de eventuales fallas técnicas y acompañamiento inicial sobre los módulos entregados.
 - **Soporte opcional desde el mes 7 (post-garantía):** **`$45.000 CLP / mes`** — mantenimiento preventivo, monitoreo y ajustes menores prioritarios.
+- **Consumo de API de Inteligencia Artificial (aparte):** en los módulos con IA (Extra 1, Extra 2 o Full Suite + IA), los gastos de uso de la API externa se pagan aparte directamente al proveedor (p. ej. Google Gemini) según consumo real.
 
 ---
 

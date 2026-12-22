@@ -10,11 +10,13 @@ import {
   FileText,
   Landmark,
   Layers,
+  Package,
   ScanLine,
   Sparkles,
   TrendingUp,
+  Users,
 } from 'lucide-react';
-import type { AppView, PlanId, PricingAddon, PricingPlan } from '../types/domain';
+import type { AppView, PlanId, PricingAddon, PricingPlan, UserRole } from '../types/domain';
 import { clp } from '../utils/format';
 
 export function ProposalView({
@@ -24,7 +26,7 @@ export function ProposalView({
 }: {
   plans: PricingPlan[];
   addons: PricingAddon[];
-  onEnterDemo: (plan: PlanId, view?: AppView) => void;
+  onEnterDemo: (plan: PlanId, view?: AppView, role?: UserRole) => void;
 }) {
   const [monthlyOts, setMonthlyOts] = useState(40);
   const [monthlyInvoices, setMonthlyInvoices] = useState(55);
@@ -151,13 +153,23 @@ export function ProposalView({
                 Resumen de inversión
               </div>
               <div className="mt-4 space-y-3 text-sm">
-                <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5">
-                  <span className="text-[#C9C5BC]">Plan Base Operativo MVP</span>
-                  <span className="font-mono-num font-bold text-[#9FE6C7]">$800.000</span>
+                <div className="border-b border-white/8 pb-2.5">
+                  <div className="flex justify-between items-baseline">
+                    <span className="text-[#C9C5BC]">Plan Base Operativo MVP</span>
+                    <span className="font-mono-num font-bold text-[#9FE6C7]">$800.000</span>
+                  </div>
+                  <div className="text-[11px] text-[#8E8B83] mt-0.5">
+                    2 semanas · 9 módulos versión web · 3 perfiles
+                  </div>
                 </div>
-                <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5">
-                  <span className="text-[#E29362] font-medium">Modelo Full Suite + IA ★</span>
-                  <span className="font-mono-num font-bold text-[#E29362]">$1.400.000</span>
+                <div className="border-b border-white/8 pb-2.5">
+                  <div className="flex justify-between items-baseline">
+                    <span className="text-[#E29362] font-medium">Modelo Full Suite + IA ★</span>
+                    <span className="font-mono-num font-bold text-[#E29362]">$1.400.000</span>
+                  </div>
+                  <div className="text-[11px] text-[#B89882] mt-0.5">
+                    1 mes (2 + 2 sem.) · +App Móvil PWA + IA + Portal
+                  </div>
                 </div>
                 <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5 text-xs">
                   <span className="text-[#A9A69E]">Upgrade incremental Base → Full</span>
@@ -176,30 +188,31 @@ export function ProposalView({
         </div>
       </section>
 
-      {/* 8-Module Breakdown of Base MVP */}
+      {/* 9-Module Breakdown of Base MVP */}
       <section id="modulos" className="max-w-7xl mx-auto px-5 sm:px-8 py-20 border-b border-white/10">
         <div className="max-w-3xl">
           <div className="text-[11px] uppercase tracking-[0.18em] text-[#27A876] font-semibold">
             Desglose Transparente · Plan Base MVP ($800.000 CLP)
           </div>
           <h2 className="font-serif-editorial text-3xl sm:text-4xl font-medium mt-2 leading-tight">
-            Los 8 módulos exactos levantados en nuestra reunión.
+            Los 9 módulos operativos completos del Plan Base.
           </h2>
           <p className="mt-2.5 text-sm text-[#A9A69E]">
-            Todo lo que necesitas desde el primer día para operar Condominios, licitaciones de Mercado Público, técnicos en terreno, facturación al día 15 y finanzas con crédito.
+            Todo lo que necesitas desde el primer día en versión web para Condominios, Mercado Público, técnicos, facturación al día 15, finanzas con crédito y bodega.
           </p>
         </div>
 
-        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {[
-            { icon: Landmark, title: '1. Condominios y Mercado Público', desc: 'Etiquetado claro, ID licitación, monto oferta, link directo y subida de documentos de postulación.', accent: '#5B9BD5', view: 'edificios' as AppView },
-            { icon: CalendarClock, title: '2. Agenda Mensual y Diaria', desc: 'Preventivas ordenadas por mes y vista diaria modificable al instante (fecha, hora y técnico) + Drag & Drop.', accent: '#27A876', view: 'agenda' as AppView },
-            { icon: Layers, title: '3. Correctivas y Cotización', desc: 'Solicitadas por cliente o detectadas en preventiva: asigna HH y materiales para cotizar en segundos.', accent: '#E29362', view: 'ordenes' as AppView },
-            { icon: Building2, title: '4. Inventario Técnico Cliente', desc: 'Fichas de bombas, válvulas, tableros e historial de cambios; creables por técnico, jefatura o admin.', accent: '#C86D3B', view: 'edificios' as AppView },
-            { icon: ClipboardCheck, title: '5. Plan de Trabajo Dinámico', desc: 'Pauta paso a paso distinta por visita y cliente. La crea jefatura o el técnico para ese día.', accent: '#27A876', view: 'ordenes' as AppView },
-            { icon: FileText, title: '6. Ficha de Atención Técnica', desc: 'Versión web completa con parámetros medidos, pasos ejecutados, fotos, recepción e historial PDF.', accent: '#5B9BD5', view: 'historial' as AppView },
-            { icon: ScanLine, title: '7. Facturación y Corte Día 15', desc: 'Preventivas directas, correctivas con control de estados y nómina lista para entregar cada día 15.', accent: '#E29362', view: 'facturacion' as AppView },
-            { icon: CreditCard, title: '8. Centro Costos y Créditos', desc: 'Boletas, contado vs. crédito en cuotas: planilla del mes, cuotas anteriores, por cliente y presupuesto.', accent: '#C86D3B', view: 'finanzas' as AppView },
+            { icon: Landmark, title: '1. Condominios y Mercado Público', desc: 'Etiquetado claro, contratos, ID licitación, monto oferta, link directo y subida de documentos de postulación.', accent: '#5B9BD5', view: 'edificios' as AppView },
+            { icon: Building2, title: '2. Inventario Técnico por Cliente', desc: 'Fichas de bombas, válvulas, tableros e historial de cambios; creables por técnico, jefatura o admin.', accent: '#C86D3B', view: 'edificios' as AppView },
+            { icon: CalendarClock, title: '3. Agenda Mensual, Diaria y Drag & Drop', desc: 'Preventivas ordenadas por mes, vista diaria modificable (fecha, hora y técnico) y tablero semanal HH.', accent: '#27A876', view: 'agenda' as AppView },
+            { icon: ClipboardCheck, title: '4. Planes de Trabajo Dinámicos', desc: 'Pauta paso a paso distinta por visita y cliente. La crea jefatura o el técnico para ese día.', accent: '#27A876', view: 'ordenes' as AppView },
+            { icon: Layers, title: '5. Correctivas y Cotización HH/Mat.', desc: 'Solicitadas por cliente o detectadas en preventiva: asigna HH y materiales para cotizar en segundos.', accent: '#E29362', view: 'ordenes' as AppView },
+            { icon: FileText, title: '6. Ficha de Atención e Historial (Web)', desc: 'Versión web completa con parámetros medidos, pasos ejecutados, fotos, recepción e historial PDF sin costos.', accent: '#5B9BD5', view: 'historial' as AppView },
+            { icon: ScanLine, title: '7. Facturación, Corte Día 15 y Aging', desc: 'Preventivas directas, 8 estados correctivas, nómina día 15 para secretaría y cobranza por vencimiento.', accent: '#E29362', view: 'facturacion' as AppView },
+            { icon: CreditCard, title: '8. Centro de Costos y Créditos/Cuotas', desc: 'Consolidación por OT, boletas a crédito en cuotas (mes actual vs. anteriores) y Estado de Resultados.', accent: '#C86D3B', view: 'finanzas' as AppView },
+            { icon: Package, title: '9. Bodega, Camionetas y 3 Perfiles', desc: 'Existencias por bodega y móvil con alertas stock mínimo, dashboards y privacidad estricta por rol.', accent: '#5B9BD5', view: 'inventario' as AppView },
           ].map((item) => (
             <button
               key={item.title}
@@ -223,6 +236,65 @@ export function ProposalView({
               </div>
             </button>
           ))}
+        </div>
+
+        {/* 3 User Roles Strip */}
+        <div className="mt-12 rounded-2xl border border-white/10 bg-[#15181C] p-6">
+          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-[#5B9BD5] font-semibold">
+            <Users className="w-3.5 h-3.5" />
+            3 Perfiles de Usuario incluidos desde la Base (Versión Web)
+          </div>
+          <div className="mt-4 grid md:grid-cols-3 gap-4">
+            {[
+              {
+                title: '1. Jefatura / Administración',
+                badge: 'Acceso total',
+                badgeCls: 'text-[#9FE6C7] bg-[#27A876]/15 border-[#27A876]/35',
+                desc: 'Control integral de Condominios, licitaciones Mercado Público, planificación, órdenes, inventario técnico, facturación y finanzas.',
+                cta: 'Probar vista Jefatura →',
+                onClick: () => onEnterDemo('base', 'resumen', 'jefatura'),
+              },
+              {
+                title: '2. Finanzas y Facturación',
+                badge: 'Enfoque dinero',
+                badgeCls: 'text-[#BFDBFE] bg-[#5B9BD5]/15 border-[#5B9BD5]/35',
+                desc: 'Área enfocada al dinero: Corte Día 15, estados de correctivas, cobranza (Aging), planillas de créditos/cuotas y Estado de Resultados.',
+                cta: 'Probar vista Finanzas →',
+                onClick: () => onEnterDemo('base', 'facturacion', 'finanzas'),
+              },
+              {
+                title: '3. Técnicos',
+                badge: 'Sin costos ni márgenes',
+                badgeCls: 'text-[#F0B48F] bg-[#C86D3B]/15 border-[#C86D3B]/35',
+                desc: 'Espacio web exclusivo: Mis visitas y fichas, Planificar visitas, Inventario por cliente, Mis compras y boletas y bodega/camioneta.',
+                cta: 'Probar Espacio Técnico →',
+                onClick: () => onEnterDemo('base', 'tech-fichas', 'tecnico'),
+              },
+            ].map((role) => (
+              <div
+                key={role.title}
+                className="rounded-xl border border-white/8 bg-[#1A1E24] p-4 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <h4 className="font-serif-editorial text-base font-medium text-white">
+                      {role.title}
+                    </h4>
+                    <span className={`px-2 py-0.5 rounded-full border text-[10px] font-semibold ${role.badgeCls}`}>
+                      {role.badge}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs text-[#A9A69E] leading-relaxed">{role.desc}</p>
+                </div>
+                <button
+                  onClick={role.onClick}
+                  className="mt-3.5 text-left text-[11px] font-semibold text-[#E29362] hover:text-white transition cursor-pointer"
+                >
+                  {role.cta}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -250,7 +322,7 @@ export function ProposalView({
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-2xl p-7 flex flex-col relative transition ${
+              className={`rounded-2xl p-7 flex flex-col justify-between relative transition ${
                 plan.recommended
                   ? 'bg-gradient-to-b from-[#231B16] to-[#181B1F] border-2 border-[#C86D3B] shadow-[0_24px_60px_-24px_rgba(200,109,59,0.5)]'
                   : 'bg-[#181B1F] border border-[#27A876]/45'
@@ -292,6 +364,11 @@ export function ProposalView({
                   <div className="mt-0.5 text-[11px] text-[#A9A69E]">
                     Hosting $0/mes · Garantía 6 meses ($0) · Soporte opcional mes 7+: {clp(plan.supportMonthlyClp)}/mes
                   </div>
+                  {plan.id === 'full' && (
+                    <div className="mt-1 text-[11px] text-[#F0B48F]">
+                      * Gastos de consumo de API de IA son aparte (pago directo al proveedor según uso).
+                    </div>
+                  )}
                 </div>
 
                 <ul className="mt-6 space-y-3 text-sm text-[#DEDBD4]">
@@ -340,13 +417,20 @@ export function ProposalView({
                 className="rounded-2xl border border-white/10 bg-[#181B1F] p-5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-start justify-between gap-2">
                     <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#E29362]">
                       {addon.code}
                     </span>
-                    <span className="font-mono-num text-sm font-bold text-[#9FE6C7]">
-                      +{clp(addon.priceClp)}
-                    </span>
+                    <div className="text-right leading-tight">
+                      <div className="font-mono-num text-sm font-bold text-[#9FE6C7]">
+                        +{clp(addon.priceClp)}
+                      </div>
+                      {addon.timeline && (
+                        <div className="text-[10px] font-mono-num text-[#9B9890] mt-0.5">
+                          Plazo: {addon.timeline}
+                        </div>
+                      )}
+                    </div>
                   </div>
                   <h4 className="font-serif-editorial text-xl text-white mt-2">{addon.name}</h4>
                   <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">{addon.tagline}</p>
@@ -360,10 +444,38 @@ export function ProposalView({
                   </ul>
                 </div>
                 <div className="mt-5 pt-3 border-t border-white/8 text-[11px] text-[#9B9890]">
-                  Incluido sin costo adicional en <strong className="text-[#E29362]">Full Suite + IA</strong>
+                  <div>
+                    Incluido sin costo adicional en <strong className="text-[#E29362]">Full Suite + IA</strong>
+                  </div>
+                  {(addon.id === 'addon-ia-informes' || addon.id === 'addon-ocr-centinela') && (
+                    <div className="mt-1 text-[10.5px] text-[#F0B48F]">
+                      * Gastos de consumo de API de IA son aparte.
+                    </div>
+                  )}
                 </div>
               </div>
             ))}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-[#C86D3B]/40 bg-[#C86D3B]/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="text-sm text-[#DEDBD4] leading-relaxed">
+              <strong className="text-white font-serif-editorial text-base">
+                Pack Modelo Full Suite + IA ({clp(1400000)} CLP):
+              </strong>{' '}
+              incluye los 3 extras ($800k por separado) más la{' '}
+              <strong className="text-[#F0B48F]">App Móvil Terreno (PWA) dedicada para teléfono</strong>, con un ahorro directo de{' '}
+              <strong className="text-[#9FE6C7]">$200.000 CLP</strong> (upgrade único desde Base MVP: <strong>+$600.000</strong>).
+              <span className="block text-xs text-[#C9C5BC] mt-1">
+                * Los gastos de consumo de la API de Inteligencia Artificial van aparte (se pagan directo al proveedor según uso real).
+              </span>
+            </div>
+            <button
+              onClick={() => onEnterDemo('full', 'resumen', 'jefatura')}
+              className="flex-none inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#C86D3B] hover:bg-[#D77A46] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              Ver Full Suite + IA
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </div>
       </section>
@@ -520,12 +632,18 @@ export function ProposalView({
                 ['Planes de trabajo paso a paso dinámicos por visita', '✓ Jefatura / Técnico', '✓ Jefatura / Técnico'],
                 ['Ficha de atención técnica e historial PDF (versión web)', '✓ Incluido', '✓ Incluido'],
                 ['Facturación diferenciada + Corte Día 15 (Secretaría)', '✓ Incluido', '✓ Incluido'],
+                ['Cobranza y Aging (al día, 1–30, 31–60, +60 d y abonos)', '✓ Incluido', '✓ Incluido'],
                 ['Centro de costos + Créditos y cuotas en Finanzas', '✓ Gral. / Cliente / OT', '✓ Gral. / Cliente / OT'],
+                ['Estado de Resultados mensual y exportación CSV contador', '✓ Incluido', '✓ Incluido'],
+                ['Bodega central y camionetas (alertas stock mínimo)', '✓ Incluido', '✓ Incluido'],
                 ['3 perfiles (Jefatura, Finanzas/Fact. y Técnicos con vistas propias)', '✓ Incluido', '✓ Incluido'],
                 ['App Móvil Terreno (PWA) dedicada para teléfono', 'Solo versión web', '✓ Incluida (PWA)'],
                 ['Extra 1 · Informes PDF para Clientes con IA Iterativa (API)', 'Opcional (+$350.000)', '✓ Incluido'],
                 ['Extra 2 · Escáner OCR IA de Boletas + Centinela Márgenes', 'Opcional (+$250.000)', '✓ Incluido'],
                 ['Extra 3 · Portal Cliente + Multi-Empresa / Holding', 'Opcional (+$200.000)', '✓ Incluido'],
+                ['Hosting Netlify + BD Supabase ($0/mes) · Garantía 6 meses', '✓ Incluido $0', '✓ Incluido $0'],
+                ['Soporte opcional desde el mes 7 (post-garantía)', '$45.000 / mes', '$45.000 / mes'],
+                ['Consumo de API externa de IA (p. ej. Gemini)', 'No aplica', 'Aparte (según uso real)'],
                 ['Plazo estimado de entrega', '2 semanas', '1 mes (2 sem. Base + 2 sem. resto)'],
               ].map(([feat, b, f]) => (
                 <tr key={feat} className="hover:bg-white/[0.02]">
@@ -541,7 +659,7 @@ export function ProposalView({
         </div>
 
         {/* Commercial Terms Strip */}
-        <div className="mt-10 grid md:grid-cols-3 gap-4">
+        <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl border border-white/10 bg-[#181B1F] p-5">
             <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#27A876] font-bold">
               Hosting online incluido · $0/mes
@@ -572,6 +690,17 @@ export function ProposalView({
             </h3>
             <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
               50% por adelantado para iniciar el desarrollo y 50% restante contra entrega funcionando en producción y capacitación del equipo.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#C86D3B]/35 bg-[#181B1F] p-5">
+            <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#F0B48F] font-bold">
+              Inteligencia Artificial · API externa
+            </div>
+            <h3 className="font-serif-editorial text-lg text-white mt-1">
+              Gastos de API IA aparte
+            </h3>
+            <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
+              Los módulos con IA incluyen toda la integración técnica; el consumo de la API (p. ej. Gemini) va aparte y se paga directo al proveedor con llave propia del cliente.
             </p>
           </div>
         </div>

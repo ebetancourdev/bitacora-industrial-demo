@@ -3622,7 +3622,7 @@
     {
       "id": "base",
       "name": "Plan 1 · Base Operativo MVP",
-      "tagline": "Todo lo levantado en reunión: Condominios, Mercado Público, inventario técnico, planificación diaria, corte día 15 y créditos en Finanzas.",
+      "tagline": "Todo lo levantado en reunión en versión web para 3 perfiles: Condominios, Mercado Público, inventario técnico, planificación diaria, corte día 15, créditos en Finanzas y bodega.",
       "priceClp": 800000,
       "timeline": "2 semanas",
       "upgradeText": "Upgrade a Full Suite + IA: +$600.000 (ahorras $200.000)",
@@ -3637,7 +3637,8 @@
         "Ficha de atención técnica (versión web) con parámetros medidos, fotos, recepción e historial PDF",
         "Facturación diferenciada (preventivas directas vs. estados correctivas) + Corte Día 15",
         "Centro de costos + Planillas de Créditos y Cuotas (mes actual vs. anteriores) en Finanzas",
-        "3 perfiles en versión web: Jefatura/Admin, Finanzas/Facturación (dinero y Corte 15) y Técnicos con pestañas propias (fichas, visitas, inventario y boletas sin ver márgenes)"
+        "3 perfiles en versión web: Jefatura/Admin, Finanzas/Facturación (dinero y Corte 15) y Técnicos con pestañas propias (fichas, visitas, inventario y boletas sin ver márgenes)",
+        "Bodega central y camionetas con alertas stock mínimo + Cobranza (Aging) y Estado de Resultados"
       ]
     },
     {
@@ -3646,7 +3647,7 @@
       "tagline": "Incluye el 100% del Plan Base MVP más la App Móvil Terreno (PWA) para técnicos y los 3 módulos extra: Informes PDF con IA iterativa, OCR de boletas y Portal Cliente.",
       "priceClp": 1400000,
       "timeline": "1 mes (2 sem. Base + 2 sem. resto)",
-      "upgradeText": "Incluye los 3 extras ($800k sep.) · Ahorro de $200.000",
+      "upgradeText": "Incluye App Móvil PWA + los 3 extras ($800k sep.) · Ahorro de $200.000",
       "supportMonthlyClp": 45000,
       "recommended": true,
       "features": [
@@ -3667,6 +3668,7 @@
       "code": "EXTRA 1",
       "name": "Informes PDF para Clientes con IA Iterativa",
       "priceClp": 350000,
+      "timeline": "1 sem.",
       "tagline": "Integración vía API de IA para redactar y pulir iterativamente informes PDF a partir de fotos, ficha de atención y cotización.",
       "features": [
         "Carga automática de ficha técnica, pasos, parámetros y cotización",
@@ -3680,6 +3682,7 @@
       "code": "EXTRA 2",
       "name": "Escáner OCR IA + Centinela de Márgenes",
       "priceClp": 250000,
+      "timeline": "3–5 días",
       "tagline": "Digitaliza boletas y facturas desde foto/PDF directo a la OT y alerta desviaciones antes del cierre.",
       "features": [
         "Extracción de RUT, folio, ítems, neto, IVA y total en segundos",
@@ -3693,6 +3696,7 @@
       "code": "EXTRA 3",
       "name": "Portal Cliente + Multi-Empresa / Holding",
       "priceClp": 200000,
+      "timeline": "3–5 días",
       "tagline": "Transparencia para administradores de condominios y soporte para hasta 3 razones sociales.",
       "features": [
         "Portal de solo lectura para condominios y mandantes (sin costos internos)",

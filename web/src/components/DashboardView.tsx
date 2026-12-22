@@ -4,7 +4,11 @@ import {
   ArrowRight,
   Building2,
   ClipboardCheck,
+  CreditCard,
   FileSpreadsheet,
+  Landmark,
+  Package,
+  Receipt,
   ScanLine,
   Sparkles,
 } from 'lucide-react';
@@ -14,7 +18,9 @@ import {
   clientInvoiceStatus,
   clp,
   clpMM,
+  computeCreditSummary,
   computeOtFinancials,
+  CURRENT_MONTH,
   derivedStatus,
   formatDateShort,
   pct,
@@ -65,6 +71,33 @@ export function DashboardView({
         : db.supplierInvoices.filter((i) => i.tenantId === activeTenantId),
     [db.supplierInvoices, activeTenantId, isHolding],
   );
+
+  const scopedBuildings = useMemo(
+    () =>
+      isHolding
+        ? db.buildings
+        : db.buildings.filter((b) => b.tenantId === activeTenantId),
+    [db.buildings, activeTenantId, isHolding],
+  );
+
+  const scopedInventory = useMemo(
+    () =>
+      isHolding
+        ? db.inventory
+        : db.inventory.filter((i) => i.tenantId === activeTenantId),
+    [db.inventory, activeTenantId, isHolding],
+  );
+
+  const operationalSummary = useMemo(() => {
+    const condoCount = scopedBuildings.filter((b) => b.clientCategory === 'condominio').length;
+    const mpCount = scopedBuildings.filter((b) => b.clientCategory === 'mercado_publico').length;
+    const pendingDay15Count = scopedOts.filter(
+      (o) => o.estado === 'cerrada' && !o.deliveredToSecretary,
+    ).length;
+    const creditSummary = computeCreditSummary(db, activeTenantId, CURRENT_MONTH);
+    const lowStockCount = scopedInventory.filter((i) => i.stock <= i.min).length;
+    return { condoCount, mpCount, pendingDay15Count, creditSummary, lowStockCount };
+  }, [db, activeTenantId, scopedBuildings, scopedOts, scopedInventory]);
 
   const stats = useMemo(() => {
     const finList = scopedOts.map((o) => ({ ot: o, fin: computeOtFinancials(db, o) }));
@@ -139,10 +172,23 @@ export function DashboardView({
       {/* Editorial Header */}
       <section className="card-work p-6 sm:p-7 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B85A28]">
-            {isHolding
-              ? `${db.holding.name} · Consolidado Multi-Empresa`
-              : `${activeTenant?.rut} · ${activeTenant?.giro}`}
+          <div className="flex items-center gap-2 flex-wrap">
+            <div className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#B85A28]">
+              {isHolding
+                ? `${db.holding.name} · Consolidado Multi-Empresa`
+                : `${activeTenant?.rut} · ${activeTenant?.giro}`}
+            </div>
+            <span
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
+                isAiPlan
+                  ? 'bg-[#FBF1EB] text-[#9E4B20] border-[#E6C9B5]'
+                  : 'bg-[#E4F3EC] text-[#15694A] border-[#9CD1BA]'
+              }`}
+            >
+              {isAiPlan
+                ? 'Full Suite + IA ($1.40M · +App PWA)'
+                : 'Plan Base MVP ($800k · Versión Web)'}
+            </span>
           </div>
           <h1 className="font-serif-editorial text-3xl sm:text-4xl font-medium mt-1.5 leading-tight">
             {isHolding ? (
@@ -161,6 +207,20 @@ export function DashboardView({
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
+          <button
+            onClick={() => setActiveView('facturacion')}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E2DBD0] bg-white hover:bg-[#EFECE4] text-xs font-semibold cursor-pointer"
+          >
+            <Receipt className="w-3.5 h-3.5 text-[#B85A28]" />
+            Corte Día 15
+          </button>
+          <button
+            onClick={() => setActiveView('finanzas')}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E2DBD0] bg-white hover:bg-[#EFECE4] text-xs font-semibold cursor-pointer"
+          >
+            <CreditCard className="w-3.5 h-3.5 text-[#1A7F5A]" />
+            Créditos y Cuotas
+          </button>
           <button
             onClick={() => setActiveView('consolidacion')}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-[#E2DBD0] bg-white hover:bg-[#EFECE4] text-xs font-semibold cursor-pointer"
@@ -225,6 +285,89 @@ export function DashboardView({
           sub="OTs bajo meta"
           accent={stats.riskOts.length > 0 ? '#C43E3E' : '#1A7F5A'}
         />
+      </div>
+
+      {/* Operational Quick Summary Strip aligned with final quote */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <button
+          onClick={() => setActiveView('edificios')}
+          className="text-left card-work p-4 hover:border-[#2A5C8F]/50 transition cursor-pointer flex items-start gap-3"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E8F0F8] text-[#2A5C8F] flex items-center justify-center flex-none">
+            <Landmark className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6D6A63]">
+              Condominios y Mercado Público
+            </div>
+            <div className="text-sm font-bold text-[#17191C] mt-0.5 font-mono-num">
+              {operationalSummary.condoCount} condominios · {operationalSummary.mpCount} MP
+            </div>
+            <div className="text-[11px] text-[#2A5C8F] font-semibold mt-0.5">
+              Ver cartera e inventario →
+            </div>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveView('facturacion')}
+          className="text-left card-work p-4 hover:border-[#B85A28]/50 transition cursor-pointer flex items-start gap-3"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#FBF1EB] text-[#B85A28] flex items-center justify-center flex-none">
+            <Receipt className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6D6A63]">
+              Corte Día 15 (Secretaría)
+            </div>
+            <div className="text-sm font-bold text-[#17191C] mt-0.5 font-mono-num">
+              {operationalSummary.pendingDay15Count} pendientes de entrega
+            </div>
+            <div className="text-[11px] text-[#B85A28] font-semibold mt-0.5">
+              Abrir nómina de facturación →
+            </div>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveView('finanzas')}
+          className="text-left card-work p-4 hover:border-[#1A7F5A]/50 transition cursor-pointer flex items-start gap-3"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#E4F3EC] text-[#1A7F5A] flex items-center justify-center flex-none">
+            <CreditCard className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6D6A63]">
+              Crédito del mes (Finanzas)
+            </div>
+            <div className="text-sm font-bold text-[#17191C] mt-0.5 font-mono-num">
+              {clp(operationalSummary.creditSummary.creditoDelMes)}
+            </div>
+            <div className="text-[11px] text-[#1A7F5A] font-semibold mt-0.5">
+              Pendiente: {clp(operationalSummary.creditSummary.pendienteDelMes)} →
+            </div>
+          </div>
+        </button>
+
+        <button
+          onClick={() => setActiveView('inventario')}
+          className="text-left card-work p-4 hover:border-[#C67A13]/50 transition cursor-pointer flex items-start gap-3"
+        >
+          <div className="w-9 h-9 rounded-xl bg-[#FDF4E5] text-[#C67A13] flex items-center justify-center flex-none">
+            <Package className="w-4 h-4" />
+          </div>
+          <div className="min-w-0">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#6D6A63]">
+              Bodega y camionetas
+            </div>
+            <div className="text-sm font-bold text-[#17191C] mt-0.5 font-mono-num">
+              {operationalSummary.lowStockCount} alertas stock mínimo
+            </div>
+            <div className="text-[11px] text-[#C67A13] font-semibold mt-0.5">
+              Revisar existencias →
+            </div>
+          </div>
+        </button>
       </div>
 
       {/* Holding Multi-Company Comparison */}

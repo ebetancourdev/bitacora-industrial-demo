@@ -120,10 +120,16 @@ export function useAppStore() {
   );
 
   const enterDemoWithPlan = useCallback(
-    (plan: PlanId, targetView: AppView = 'resumen') => {
+    (plan: PlanId, targetView: AppView = 'resumen', targetRole?: UserRole) => {
       setPreviewPlan(plan);
-      if (targetView === 'tech-fichas' || targetView === 'tech-compras') {
+      if (targetRole) {
+        setActiveRole(targetRole);
+      } else if (targetView === 'tech-fichas' || targetView === 'tech-compras') {
         setActiveRole('tecnico');
+      } else if (targetView === 'finanzas' || targetView === 'facturacion') {
+        setActiveRole((prev) => (prev === 'tecnico' ? 'finanzas' : prev));
+      } else {
+        setActiveRole((prev) => (prev === 'tecnico' ? 'jefatura' : prev));
       }
       if (plan === 'base') {
         setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');

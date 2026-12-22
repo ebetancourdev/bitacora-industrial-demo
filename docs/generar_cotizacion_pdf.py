@@ -504,7 +504,7 @@ def build_page_1() -> list:
         note="Ahorras $200.000 frente a los 3 extras por separado",
         highlights=[
             "<b>100% del Plan Base MVP + App Móvil Terreno (PWA)</b> dedicada para técnicos.",
-            "<b>Extra 1 · Informes PDF con IA Iterativa</b> (fotos + ficha + cotización).",
+            "<b>Extra 1 · Informes PDF con IA Iterativa</b> (fotos + ficha · API aparte).",
             "<b>Extra 2 · Escáner OCR IA de boletas/facturas</b> + Centinela de márgenes.",
             "<b>Extra 3 · Portal Cliente solo lectura</b> + Multi-Empresa (hasta 3 RUTs).",
         ],
@@ -1003,8 +1003,9 @@ def build_page_3() -> list:
     story.append(KeepTogether([roi_box]))
     story.append(Spacer(1, 9))
     story.append(Paragraph(
-        "* El consumo de API externa de IA (p. ej. Gemini) se conecta directamente con la llave de API del cliente "
-        "y se paga según uso real a Google/proveedor. El simulador interactivo en la web permite ajustar tus volúmenes.",
+        "<b>* Gastos de API de Inteligencia Artificial aparte:</b> los módulos con IA (Extra 1, Extra 2 y Full Suite + IA) "
+        "incluyen la integración completa; el consumo de la API externa (p. ej. Gemini) va aparte y se paga directamente "
+        "al proveedor con llave propia del cliente según uso real.",
         ParagraphStyle("disc", fontName="SegoeUI-Italic", fontSize=7.3, leading=10.4, textColor=C_MUTED),
     ))
 
@@ -1092,7 +1093,8 @@ def build_page_4() -> list:
     story.append(Paragraph(
         "Nota: Cada módulo numerado (01 al 09) está completamente desglosado en las páginas 2 y 3. "
         "Los módulos Extra 1, 2 y 3 pueden agregarse de forma individual en cualquier momento sobre el Plan Base MVP "
-        "o contratarse en pack con el Modelo Full Suite + IA.",
+        "o contratarse en pack con el Modelo Full Suite + IA. <b>En los módulos con IA (Extra 1, Extra 2 y Full Suite + IA), "
+        "los gastos de consumo de la API externa son aparte y se pagan directamente al proveedor según uso real.</b>",
         ParagraphStyle("m4note", fontName="SegoeUI-Italic", fontSize=7.4, leading=10.6, textColor=C_MUTED),
     ))
 
@@ -1277,7 +1279,7 @@ def build_page_5() -> list:
     story.append(Paragraph(
         "Todos los montos son valores finales en pesos chilenos (CLP), pagaderos vía transferencia bancaria o boleta de honorarios. "
         "El 50% de inicio habilita el kick-off y la configuración online; el 50% restante se paga contra entrega operativa. "
-        f"Vigencia: {VALIDITY_STR}.",
+        f"Vigencia: {VALIDITY_STR}. En módulos con IA, los gastos de consumo de la API externa son aparte (pago directo al proveedor según uso).",
         ParagraphStyle("notes5", fontName="SegoeUI", fontSize=6.8, leading=9.3, textColor=C_MUTED),
     ))
     story.append(Spacer(1, 8))

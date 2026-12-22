@@ -340,6 +340,7 @@ export interface PricingAddon {
   code: string;
   name: string;
   priceClp: number;
+  timeline?: string;
   tagline: string;
   features: string[];
 }
