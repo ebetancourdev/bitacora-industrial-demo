@@ -4,6 +4,7 @@ import {
   Building2,
   Check,
   ClipboardCheck,
+  Download,
   FileSpreadsheet,
   ScanLine,
   ShieldCheck,
@@ -66,13 +67,23 @@ export function ProposalView({
             <a href="#comparativa" className="hover:text-white transition">Comparativa</a>
           </nav>
 
-          <button
-            onClick={() => onEnterDemo('ia', 'resumen')}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C86D3B] hover:bg-[#D77A46] text-white text-xs font-semibold transition cursor-pointer"
-          >
-            Abrir Demo Interactiva
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="/Cotizacion-Bitacora-Industrial.pdf"
+              download="Cotizacion-Bitacora-Industrial.pdf"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-white/18 bg-white/5 hover:bg-white/10 text-[#F5F2EB] text-xs font-semibold transition"
+            >
+              <Download className="w-3.5 h-3.5 text-[#E29362]" />
+              Cotización PDF
+            </a>
+            <button
+              onClick={() => onEnterDemo('ia', 'resumen')}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#C86D3B] hover:bg-[#D77A46] text-white text-xs font-semibold transition cursor-pointer"
+            >
+              Abrir Demo Interactiva
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </header>
 
@@ -129,17 +140,21 @@ export function ProposalView({
               <div className="text-[10.5px] uppercase tracking-[0.16em] text-[#9B9890] font-semibold">
                 Resumen de la propuesta
               </div>
-              <div className="mt-4 space-y-3.5 text-sm">
-                <div className="flex justify-between items-baseline border-b border-white/8 pb-3">
-                  <span className="text-[#C9C5BC]">Plan inicial operativo</span>
+              <div className="mt-4 space-y-3 text-sm">
+                <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5">
+                  <span className="text-[#C9C5BC]">Plan 1 · Base operativa</span>
                   <span className="font-mono-num font-bold text-white">$650.000</span>
                 </div>
-                <div className="flex justify-between items-baseline border-b border-white/8 pb-3">
-                  <span className="text-[#C9C5BC]">Multi-empresa + Terreno</span>
+                <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5">
+                  <span className="text-[#C9C5BC]">Plan 1B · Base + Multi-empresa</span>
+                  <span className="font-mono-num font-bold text-white">$800.000</span>
+                </div>
+                <div className="flex justify-between items-baseline border-b border-white/8 pb-2.5">
+                  <span className="text-[#C9C5BC]">Plan 2 · Multi + Terreno</span>
                   <span className="font-mono-num font-bold text-white">$1.250.000</span>
                 </div>
                 <div className="flex justify-between items-baseline">
-                  <span className="text-[#E29362] font-medium">Suite completa con IA ★</span>
+                  <span className="text-[#E29362] font-medium">Plan 3 · Suite con IA ★</span>
                   <span className="font-mono-num font-bold text-[#E29362]">$1.850.000</span>
                 </div>
               </div>
@@ -221,27 +236,35 @@ export function ProposalView({
               Empieza donde aportas más valor hoy y escala sin rehacer nada.
             </h2>
             <p className="mt-3 text-sm text-[#A9A69E]">
-              Los tres planes comparten exactamente la misma base multi-tenant. Puedes subir de nivel pagando solo la diferencia incremental.
+              Los cuatro planes comparten exactamente la misma base multi-tenant. Puedes partir con 1 empresa o multi-empresa y subir de nivel pagando solo la diferencia incremental.
             </p>
           </div>
-          <div className="text-xs text-[#9B9890] font-mono-num">
-            Pago por hitos: 35% inicio · 35% demo operativa · 30% producción
+          <div className="text-xs text-[#9B9890] font-mono-num text-left md:text-right">
+            <div>Forma de pago: 50% adelanto · 50% contra entrega</div>
+            <div className="text-[#27A876] mt-0.5">Hosting Netlify + Supabase incluido · 6 meses garantía</div>
           </div>
         </div>
 
-        <div className="mt-12 grid lg:grid-cols-3 gap-6 items-stretch">
+        <div className="mt-12 grid md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-2xl p-7 flex flex-col relative transition ${
+              className={`rounded-2xl p-6 flex flex-col relative transition ${
                 plan.recommended
                   ? 'bg-gradient-to-b from-[#231B16] to-[#181B1F] border-2 border-[#C86D3B] shadow-[0_24px_60px_-24px_rgba(200,109,59,0.5)]'
-                  : 'bg-[#181B1F] border border-white/12'
+                  : plan.id === 'base-multi'
+                    ? 'bg-[#181B1F] border border-[#27A876]/45'
+                    : 'bg-[#181B1F] border border-white/12'
               }`}
             >
               {plan.recommended && (
-                <div className="absolute -top-3.5 left-7 px-3 py-1 rounded-full bg-[#C86D3B] text-white text-[10.5px] font-bold uppercase tracking-[0.12em]">
+                <div className="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-[#C86D3B] text-white text-[10px] font-bold uppercase tracking-[0.12em]">
                   Recomendado · Mayor Retorno
+                </div>
+              )}
+              {plan.id === 'base-multi' && (
+                <div className="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-[#1A7F5A] text-white text-[10px] font-bold uppercase tracking-[0.12em]">
+                  Inicio Multi-Empresa
                 </div>
               )}
 
@@ -270,7 +293,10 @@ export function ProposalView({
                     {plan.upgradeText}
                   </div>
                   <div className="mt-1 text-[11px] text-[#8E8B83]">
-                    Soporte y hosting opcional: {clp(plan.supportMonthlyClp)} + IVA / mes
+                    Hosting incluido (Netlify + Supabase) · Garantía 6 meses
+                  </div>
+                  <div className="mt-0.5 text-[11px] text-[#A9A69E]">
+                    Soporte opcional desde el mes 7: {clp(plan.supportMonthlyClp)} + IVA / mes
                   </div>
                 </div>
 
@@ -444,34 +470,36 @@ export function ProposalView({
         </h2>
 
         <div className="mt-8 overflow-x-auto rounded-2xl border border-white/10 bg-[#181B1F]">
-          <table className="w-full text-sm min-w-[680px]">
+          <table className="w-full text-sm min-w-[760px]">
             <thead>
               <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.12em] text-[#9B9890]">
                 <th className="py-4 px-5">Módulo / Capacidad</th>
-                <th className="py-4 px-4 text-center">Base · $650k</th>
-                <th className="py-4 px-4 text-center">Multi-Empresa · $1.25M</th>
-                <th className="py-4 px-4 text-center text-[#E29362]">Suite IA · $1.85M ★</th>
+                <th className="py-4 px-3 text-center">Base · $650k</th>
+                <th className="py-4 px-3 text-center text-[#9FE6C7]">Base Multi · $800k</th>
+                <th className="py-4 px-3 text-center">Multi + Terreno · $1.25M</th>
+                <th className="py-4 px-3 text-center text-[#E29362]">Suite IA · $1.85M ★</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/8 text-[13px]">
               {[
-                ['Empresas activas (Multi-Tenant)', '1 empresa', 'Hasta 3 + Holding', 'Hasta 6 + Holding'],
-                ['Maestros, activos y bitácora por edificio', '✓', '✓', '✓'],
-                ['Historial completo de visitas e informe PDF', '✓', '✓', '✓'],
-                ['Consolidación de gastos, facturas y beneficio por OT', '✓ Manual', '✓ Multi-empresa', '✓ + Alertas IA'],
-                ['Cuentas por cobrar con Aging y CSV contador', '✓', '✓', '✓'],
-                ['App Móvil Terreno (PWA) con firma digital', '—', '✓', '✓ + Foto OCR'],
-                ['Agenda Drag & Drop por capacidad HH', '✓', '✓', '✓'],
-                ['Inventario por bodega y vehículo', '✓', '✓ (+ terreno)', '✓ (+ terreno)'],
-                ['Portal de clientes (bitácora y solicitudes)', '—', '✓', '✓'],
-                ['Escáner OCR de Facturas y Boletas con IA', '—', '—', '✓'],
-                ['Centinela IA de Presupuestos y Márgenes Bajos', '—', '—', '✓'],
-              ].map(([feat, b, m, i]) => (
+                ['Empresas activas (Multi-Tenant)', '1 empresa', 'Hasta 3 + Holding', 'Hasta 3 + Holding', 'Hasta 6 + Holding'],
+                ['Maestros, activos y bitácora por edificio', '✓', '✓', '✓', '✓'],
+                ['Historial completo de visitas e informe PDF', '✓', '✓', '✓', '✓'],
+                ['Consolidación de gastos, facturas y beneficio por OT', '✓ Manual', '✓ Multi-empresa', '✓ Multi-empresa', '✓ + Alertas IA'],
+                ['Cuentas por cobrar con Aging y CSV contador', '✓', '✓', '✓', '✓'],
+                ['Agenda Drag & Drop por capacidad HH', '✓', '✓', '✓', '✓'],
+                ['Inventario por bodega y vehículo', '✓', '✓', '✓ (+ terreno)', '✓ (+ terreno)'],
+                ['App Móvil Terreno (PWA) con firma digital', '—', '—', '✓', '✓ + Foto OCR'],
+                ['Portal de clientes (solo lectura, sin márgenes)', '—', '—', '✓', '✓'],
+                ['Escáner OCR de Facturas y Boletas con IA', '—', '—', '—', '✓'],
+                ['Centinela IA de Presupuestos y Márgenes Bajos', '—', '—', '—', '✓'],
+              ].map(([feat, b, bm, m, i]) => (
                 <tr key={feat} className="hover:bg-white/[0.02]">
                   <td className="py-3.5 px-5 text-[#E5E2DB] font-medium">{feat}</td>
-                  <td className="py-3.5 px-4 text-center text-[#A9A69E]">{b}</td>
-                  <td className="py-3.5 px-4 text-center text-[#C9C5BC]">{m}</td>
-                  <td className="py-3.5 px-4 text-center font-semibold text-[#F0B48F] bg-[#C86D3B]/6">
+                  <td className="py-3.5 px-3 text-center text-[#A9A69E]">{b}</td>
+                  <td className="py-3.5 px-3 text-center text-[#C9C5BC] bg-[#27A876]/5">{bm}</td>
+                  <td className="py-3.5 px-3 text-center text-[#C9C5BC]">{m}</td>
+                  <td className="py-3.5 px-3 text-center font-semibold text-[#F0B48F] bg-[#C86D3B]/6">
                     {i}
                   </td>
                 </tr>
@@ -480,14 +508,61 @@ export function ProposalView({
           </table>
         </div>
 
-        <footer className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#8E8B83]">
+        {/* Commercial Terms Strip */}
+        <div className="mt-10 grid md:grid-cols-3 gap-4">
+          <div className="rounded-2xl border border-white/10 bg-[#181B1F] p-5">
+            <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#27A876] font-bold">
+              Hosting online incluido · $0/mes
+            </div>
+            <h3 className="font-serif-editorial text-lg text-white mt-1">
+              Netlify + Supabase
+            </h3>
+            <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
+              Publicación en la nube y base de datos PostgreSQL en capa gratuita para que la plataforma opere online desde el primer día sin cobro fijo de hosting.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-[#181B1F] p-5">
+            <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#E29362] font-bold">
+              Garantía y soporte
+            </div>
+            <h3 className="font-serif-editorial text-lg text-white mt-1">
+              6 meses de garantía incluidos
+            </h3>
+            <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
+              Cobertura técnica sin costo durante los primeros 6 meses. A partir del mes 7, soporte opcional por <strong className="text-white font-mono-num">$45.000 + IVA / mes</strong>.
+            </p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-[#181B1F] p-5">
+            <div className="text-[10.5px] uppercase tracking-[0.14em] text-[#5B9BD5] font-bold">
+              Condiciones de pago
+            </div>
+            <h3 className="font-serif-editorial text-lg text-white mt-1">
+              50% adelanto · 50% entrega
+            </h3>
+            <p className="text-xs text-[#A9A69E] mt-1.5 leading-relaxed">
+              50% por adelantado para iniciar el desarrollo y 50% restante contra entrega funcionando en producción y capacitación del equipo.
+            </p>
+          </div>
+        </div>
+
+        <footer className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-[#8E8B83]">
           <div>Bitácora Industrial · Propuesta comercial incremental · Vigencia 30 días</div>
-          <button
-            onClick={() => onEnterDemo('ia', 'resumen')}
-            className="text-[#E29362] hover:text-white font-semibold transition cursor-pointer"
-          >
-            Entrar a la Demo Interactiva →
-          </button>
+          <div className="flex items-center gap-5">
+            <a
+              href="/Cotizacion-Bitacora-Industrial.pdf"
+              download="Cotizacion-Bitacora-Industrial.pdf"
+              className="text-[#C9C5BC] hover:text-white font-semibold inline-flex items-center gap-1.5 transition"
+            >
+              <Download className="w-3.5 h-3.5 text-[#E29362]" />
+              Descargar PDF
+            </a>
+            <button
+              onClick={() => onEnterDemo('ia', 'resumen')}
+              className="text-[#E29362] hover:text-white font-semibold transition cursor-pointer"
+            >
+              Entrar a la Demo Interactiva →
+            </button>
+          </div>
         </footer>
       </section>
     </div>

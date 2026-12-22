@@ -1118,7 +1118,7 @@
       "priceClp": 650000,
       "timeline": "4 semanas",
       "upgradeText": "Punto de partida (núcleo listo para crecer)",
-      "supportMonthlyClp": 95000,
+      "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
         "1 empresa activa (base preparada multi-tenant)",
@@ -1131,20 +1131,37 @@
       ]
     },
     {
-      "id": "multi",
-      "name": "Plan 2 · Gestión Multi-Empresa",
-      "tagline": "Opera varias razones sociales y coordina cuadrillas y clientes desde un solo lugar.",
-      "priceClp": 1250000,
-      "timeline": "6 semanas",
-      "upgradeText": "Upgrade desde Plan 1: +$600.000 + IVA",
-      "supportMonthlyClp": 135000,
+      "id": "base-multi",
+      "name": "Plan 1B · Base Multi-Empresa",
+      "tagline": "Toda la operación base más gestión multi-empresa (hasta 3 razones sociales) y Vista Holding.",
+      "priceClp": 800000,
+      "timeline": "4–5 semanas",
+      "upgradeText": "Upgrade desde Plan 1: +$150.000 + IVA",
+      "supportMonthlyClp": 45000,
       "recommended": false,
       "features": [
         "Todo lo incluido en el Plan 1 · Base Operativa",
-        "Hasta 3 empresas con aislamiento RLS + Vista Consolidada Holding",
+        "Hasta 3 empresas aisladas por RUT con seguridad RLS",
+        "Selector superior de empresas y Vista Consolidada Holding",
+        "Consolidación de costos, facturas y beneficio por empresa y Holding",
+        "Edificios, agenda Drag & Drop, inventario y reportes separados por RUT",
+        "Base lista para sumar App Terreno, Portal Cliente o IA cuando lo necesites"
+      ]
+    },
+    {
+      "id": "multi",
+      "name": "Plan 2 · Multi-Empresa + Terreno",
+      "tagline": "Opera varias razones sociales y coordina cuadrillas y clientes desde un solo lugar.",
+      "priceClp": 1250000,
+      "timeline": "6 semanas",
+      "upgradeText": "Upgrade desde Plan 1B: +$450.000 + IVA",
+      "supportMonthlyClp": 45000,
+      "recommended": false,
+      "features": [
+        "Todo lo incluido en el Plan 1B · Base Multi-Empresa",
         "Roles y permisos diferenciados (Gerencia, Coord., Admin., Técnico, Cliente)",
-        "App Móvil Terreno (PWA) con check-in/out, checklist, fotos y firma digital",
-        "Portal de clientes (bitácora, informes PDF y solicitudes)",
+        "App Móvil Terreno (PWA) con agenda mensual, horas, trabajo realizado y firma digital",
+        "Portal de clientes de solo lectura (sin costos ni márgenes internos)",
         "Descuento automático de inventario desde terreno",
         "Reporte mensual editorial imprimible en PDF"
       ]
@@ -1156,7 +1173,7 @@
       "priceClp": 1850000,
       "timeline": "8 semanas",
       "upgradeText": "Upgrade desde Plan 2: +$600.000 + IVA",
-      "supportMonthlyClp": 175000,
+      "supportMonthlyClp": 45000,
       "recommended": true,
       "features": [
         "Todo lo incluido en los Planes 1 y 2",

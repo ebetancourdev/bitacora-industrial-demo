@@ -78,6 +78,8 @@ export function useAppStore() {
       setPreviewPlan(plan);
       if (plan === 'base') {
         setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');
+      } else {
+        setActiveTenantId((prev) => (prev === db.tenants[0]?.id ? 'holding' : prev || 'holding'));
       }
       setActiveMode('app');
       setActiveView(targetView);

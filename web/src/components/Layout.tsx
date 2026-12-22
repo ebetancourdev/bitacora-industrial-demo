@@ -48,7 +48,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: 'ia', label: 'Inteligencia Artificial', icon: Sparkles, section: 'Inteligencia', minPlan: 'ia' },
 ];
 
-const PLAN_RANK: Record<PlanId, number> = { base: 1, multi: 2, ia: 3 };
+const PLAN_RANK: Record<PlanId, number> = { base: 1, 'base-multi': 2, multi: 3, ia: 4 };
 
 export function Layout({
   db,
@@ -107,7 +107,9 @@ export function Layout({
     [db, visibleOts],
   );
 
-  const maxTenants = previewPlan === 'multi' ? 3 : previewPlan === 'ia' ? 6 : 1;
+  const hasMultiTenant = previewPlan !== 'base';
+  const hasFieldAndPortal = previewPlan === 'multi' || previewPlan === 'ia';
+  const maxTenants = previewPlan === 'base' ? 1 : previewPlan === 'ia' ? 6 : 3;
 
   const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -132,9 +134,12 @@ export function Layout({
   const singleTenant = db.tenants[0];
 
   const handlePlanChange = (next: PlanId) => {
+    const wasBase = previewPlan === 'base';
     setPreviewPlan(next);
     if (next === 'base') {
       setActiveTenantId(db.tenants[0]?.id ?? 't-hvac');
+    } else if (wasBase) {
+      setActiveTenantId('holding');
     }
     const targetNav = NAV_ITEMS.find((n) => n.id === activeView);
     if (targetNav && PLAN_RANK[next] < PLAN_RANK[targetNav.minPlan]) {
@@ -213,7 +218,7 @@ export function Layout({
           </button>
         </div>
 
-        {/* Prominent 3-Option Plan Selector in Sidebar (always visible desktop & mobile) */}
+        {/* Prominent 4-Option Plan Selector in Sidebar (always visible desktop & mobile) */}
         <div className="px-3 pb-3">
           <div className="rounded-xl border border-white/10 bg-white/[0.03] p-2">
             <div className="text-[9.5px] uppercase tracking-[0.16em] text-[#8E8B83] font-bold px-1.5 mb-1.5">
@@ -222,9 +227,10 @@ export function Layout({
             <div className="space-y-1">
               {(
                 [
-                  { id: 'base', name: 'Base Operativa', price: '$650k', desc: '1 empresa · operación' },
-                  { id: 'multi', name: 'Multi-Empresa', price: '$1.25M', desc: 'Holding + Terreno + Portal' },
-                  { id: 'ia', name: 'Suite IA ★', price: '$1.85M', desc: 'Todo + OCR y Márgenes' },
+                  { id: 'base', name: '1 · Base Operativa', price: '$650k', desc: '1 empresa · operación' },
+                  { id: 'base-multi', name: '1B · Base Multi', price: '$800k', desc: 'Hasta 3 emp. · solo multi' },
+                  { id: 'multi', name: '2 · Multi + Terreno', price: '$1.25M', desc: 'Holding + Terreno + Portal' },
+                  { id: 'ia', name: '3 · Suite IA ★', price: '$1.85M', desc: 'Hasta 6 emp. + OCR e IA' },
                 ] as { id: PlanId; name: string; price: string; desc: string }[]
               ).map((opt) => {
                 const on = previewPlan === opt.id;
@@ -232,23 +238,23 @@ export function Layout({
                   <button
                     key={opt.id}
                     onClick={() => handlePlanChange(opt.id)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg border transition cursor-pointer ${
+                    className={`w-full text-left px-2.5 py-1.5 rounded-lg border transition cursor-pointer ${
                       on
                         ? 'bg-[#C86D3B]/22 border-[#C86D3B]/65 text-white'
                         : 'bg-transparent border-transparent text-[#B8B4AC] hover:bg-white/6 hover:text-white'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-[11.5px] font-bold leading-none">{opt.name}</span>
+                      <span className="text-[11px] font-bold leading-none">{opt.name}</span>
                       <span
-                        className={`font-mono-num text-[10.5px] font-bold ${
+                        className={`font-mono-num text-[10px] font-bold ${
                           on ? 'text-[#F0B48F]' : 'text-[#8E8B83]'
                         }`}
                       >
                         {opt.price}
                       </span>
                     </div>
-                    <div className="text-[10px] text-[#8E8B83] mt-0.5 leading-tight">{opt.desc}</div>
+                    <div className="text-[9.5px] text-[#8E8B83] mt-0.5 leading-tight">{opt.desc}</div>
                   </button>
                 );
               })}
@@ -301,7 +307,7 @@ export function Layout({
 
         {/* Bottom Utility Actions */}
         <div className="p-3 border-t border-white/8 space-y-2">
-          {previewPlan !== 'base' && (
+          {hasFieldAndPortal && (
             <button
               onClick={onOpenFieldMode}
               className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-gradient-to-r from-[#1E334A] to-[#26415E] border border-[#3B618A]/50 text-white text-xs font-semibold hover:brightness-110 transition cursor-pointer"
@@ -343,9 +349,9 @@ export function Layout({
               <Menu className="w-4 h-4" />
             </button>
 
-            {/* Single company label in Base vs Multi-Tenant selector in Multi/IA */}
+            {/* Single company label in Base vs Multi-Tenant selector in Base Multi/Multi/IA */}
             <div className="flex items-center gap-1.5">
-              {previewPlan === 'base' ? (
+              {!hasMultiTenant ? (
                 <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white border border-[#E2DBD0] text-xs font-semibold text-[#17191C]">
                   <Building2 className="w-3.5 h-3.5 text-[#B85A28]" />
                   <span>{singleTenant?.name}</span>
@@ -388,10 +394,12 @@ export function Layout({
             <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EFECE4] border border-[#E2DBD0] text-[11px] font-semibold text-[#3B3E45]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#B85A28]" />
               {previewPlan === 'base'
-                ? 'Plan Base · $650.000'
-                : previewPlan === 'multi'
-                  ? 'Plan Multi-Empresa · $1.250.000'
-                  : 'Plan Suite IA · $1.850.000'}
+                ? 'Plan 1 Base · $650.000'
+                : previewPlan === 'base-multi'
+                  ? 'Plan 1B Base Multi · $800.000'
+                  : previewPlan === 'multi'
+                    ? 'Plan 2 Multi + Terreno · $1.250.000'
+                    : 'Plan 3 Suite IA · $1.850.000'}
             </div>
 
             {/* Right Controls: Search + AI OCR 1-click */}

@@ -1,4 +1,4 @@
-export type PlanId = 'base' | 'multi' | 'ia';
+export type PlanId = 'base' | 'base-multi' | 'multi' | 'ia';
 export type AppMode = 'propuesta' | 'app';
 export type AppView =
   | 'resumen'
